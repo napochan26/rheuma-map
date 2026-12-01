@@ -807,6 +807,13 @@ main.mapwrap{position:relative;min-height:0;min-width:0}
 .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;background:var(--surface);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn svg{width:15px;height:15px}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 4px}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{flex:none;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.dtab .n{margin-left:5px;font-size:11px;opacity:.75}
+.dtab:hover{color:var(--ink)}
+.dtab[aria-selected="true"]{background:var(--c-naika);border-color:var(--c-naika);color:var(--surface)}
+.dtab:focus-visible{outline:2px solid var(--c-naika);outline-offset:2px}
 .docs{list-style:none;margin:0;padding:8px 0}
 .docs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px dashed var(--line)}
 .docs li:last-child{border-bottom:0}
@@ -1145,11 +1152,17 @@ async function select(id,fly){
   const gq=encodeURIComponent(f.n+' '+f.a.replace(/\s/g,''));
   const el=$('#detail');el.hidden=false;if(innerWidth<=860&&fly)window.scrollTo({top:0,behavior:'smooth'});
   if(!docsReady){el.innerHTML='<header><h2>'+esc(f.n)+'</h2><div class="meta">医師情報を読み込んでいます…</div></header>';await docsP;if(state.sel!==id)return}
+  const dcnt={};f.d.forEach(x=>{const k=x[1]||'記載なし';dcnt[k]=(dcnt[k]||0)+1});
+  const dtabs=Object.entries(dcnt).sort((a,b)=>b[1]-a[1]||(a[0]==='記載なし')-(b[0]==='記載なし'));
   el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップ</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Apple マップ</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>経路を調べる</a>
    ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>施設のサイト</a>`:''}</div></header>
-   <ul class="docs">${f.d.map(x=>`<li><div><div class="nm">${esc(x[0])}</div><div class="dp">${esc(x[1]?'所属: '+x[1]:'所属診療科の記載なし')}</div></div>${x[2]?'<span class="badge">指導医</span>':''}</li>`).join('')}</ul>
+   ${dtabs.length>1?`<div class="dtabs" role="tablist" aria-label="標榜科">${[['',f.d.length,'すべて'],...dtabs.map(([k,n])=>[k,n,k])].map(([k,n,l],i)=>`<button type="button" class="dtab" role="tab" aria-selected="${i===0}" data-dp="${esc(k)}">${esc(l)}<span class="n">${n}</span></button>`).join('')}</div>`:''}
+   <ul class="docs">${f.d.map(x=>`<li data-dp="${esc(x[1]||'記載なし')}"><div><div class="nm">${esc(x[0])}</div><div class="dp">${esc(x[1]?'所属: '+x[1]:'所属診療科の記載なし')}</div></div>${x[2]?'<span class="badge">指導医</span>':''}</li>`).join('')}</ul>
    <div class="note">専門医 ${f.cnt} 名${f.sd?`（うち指導医 ${f.sd} 名）`:''}。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正のご依頼</button></div>`;
+  el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.dp;
+    el.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',x===t));
+    el.querySelectorAll('.docs li').forEach(li=>li.hidden=!!k&&li.dataset.dp!==k)});
   el.querySelector('.x').onclick=()=>{el.hidden=true;const m=markers.get(state.sel);const ff=F.find(x=>x.id===state.sel);state.sel=null;if(m)m.setIcon(pinIcon(ff,false));renderList()};
   renderList();
 }
