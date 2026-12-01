@@ -930,22 +930,25 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
   </div>
 </dialog>
 
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/leaflet-maplibre-gl.js"></script>
 <script>
 (async function(){
+// Tabs shown to users: everything except pediatrics is grouped under リウマチ・膠原病内科.
 const CATS=[
-  {k:'naika',label:'内科・膠原病',v:'--c-naika'},
-  {k:'seikei',label:'整形外科',v:'--c-seikei'},
-  {k:'shoni',label:'小児科',v:'--c-shoni'},
-  {k:'other',label:'リウマチ科・その他',v:'--c-other'}
+  {k:'naika',label:'リウマチ・膠原病内科',v:'--c-naika'},
+  {k:'shoni',label:'小児科',v:'--c-shoni'}
 ];
+const CMAP={naika:'naika',seikei:'naika',other:'naika',shoni:'shoni'};
 const PREFS=["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Site settings: fill in before public launch.
-const SITE={operator:'', email:'garapiko314@gmail.com', formUrl:'', mapCredit:'背景地図: 国土地理院（地理院タイル：淡色地図・標準地図・写真）'};
+const SITE={operator:'', email:'garapiko314@gmail.com', formUrl:'', mapCredit:'背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）'};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
@@ -954,13 +957,13 @@ const dataP=fetch('map.json').then(r=>r.json());
 const docsP=dataP.then(()=>fetch('doctors.json')).then(r=>r.json());
 const data=await dataP;
 const CK=['naika','seikei','shoni','other'];
-const F=data.f.map((r,id)=>{const c=CK.filter((k,i)=>r[5]&(1<<i));return {id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],c,cnt:r[6],sd:r[7],dl:r[8].map(i=>data.depts[i]),u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase()}});
+const F=data.f.map((r,id)=>{const c=[...new Set(CK.filter((k,i)=>r[5]&(1<<i)).map(k=>CMAP[k]))];return {id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],c,cnt:r[6],sd:r[7],dl:r[8].map(i=>data.depts[i]),u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase()}});
 $('#asof').textContent=data.asof;document.querySelectorAll('.asof2').forEach(e=>e.textContent=data.asof);
 let docsReady=false;
 
 // state
 const saved=store.get('rmap')||{};
-const state={q:'',pref:'',cats:new Set(saved.cats||['naika']),sido:false,inView:true,sort:'count',sel:null,limit:60};
+const state={q:'',pref:'',cats:new Set((saved.cats||[]).filter(k=>CATS.some(c=>c.k===k)).length?saved.cats.filter(k=>CATS.some(c=>c.k===k)):['naika']),sido:false,inView:true,sort:'count',sel:null,limit:60};
 
 // prefectures
 PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=p;$('#pref').append(o)});
@@ -982,12 +985,37 @@ $('#legend').insertAdjacentHTML('beforeend',`<span class="sizekey"><b style="wid
 const map=L.map('map',{zoomControl:true,minZoom:4,maxZoom:18,attributionControl:true,preferCanvas:true,zoomSnap:.5}).setView([36.5,137.5],5);
 map.attributionControl.setPrefix(false);
 const GSI='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>';
-const BASES={
-  '淡色':L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:18,attribution:GSI}),
-  '標準':L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:18,attribution:GSI}),
-  '航空写真':L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{maxNativeZoom:18,maxZoom:18,attribution:GSI})
-};
-BASES['淡色'].addTo(map);
+const gsi=(k,ext)=>L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/'+k+'/{z}/{x}/{y}.'+ext,{maxNativeZoom:18,maxZoom:18,attribution:GSI});
+// Modern vector basemap (OpenFreeMap "liberty", free, no key) with railways and stations emphasised.
+const JA=['coalesce',['get','name:ja'],['get','name']];
+const RAIL='#4B5563';
+function tuneStyle(m){
+  for(const ly of (m.getStyle().layers||[])){
+    const id=ly.id, sl=ly['source-layer']||'', f=JSON.stringify(ly.filter||'');
+    try{
+      if(ly.type==='symbol'&&ly.layout&&ly.layout['text-field']&&/name/.test(JSON.stringify(ly.layout['text-field']))&&sl!=='housenumber')m.setLayoutProperty(id,'text-field',JA);
+      if(ly.type==='line'&&sl==='transportation'&&/"(rail|transit)"/.test(f)){
+        m.setLayerZoomRange(id,6,24);
+        if(ly.paint&&ly.paint['line-dasharray'])m.setPaintProperty(id,'line-width',['interpolate',['linear'],['zoom'],9,0,10,.8,14,2.2,18,5]);
+        else{m.setPaintProperty(id,'line-color',RAIL);m.setPaintProperty(id,'line-width',['interpolate',['linear'],['zoom'],6,.6,10,1.8,14,3.6,18,7]);m.setPaintProperty(id,'line-opacity',/tunnel/.test(id)?.45:1)}
+      }
+      if(ly.type==='symbol'&&sl==='poi'&&/railway|station|transit/.test(f+id)){
+        m.setLayerZoomRange(id,12,24);
+        m.setLayoutProperty(id,'text-size',['interpolate',['linear'],['zoom'],12,11.5,16,14.5]);
+        m.setPaintProperty(id,'text-color','#111827');m.setPaintProperty(id,'text-halo-color','#ffffff');m.setPaintProperty(id,'text-halo-width',1.6);
+      }
+    }catch(e){}
+  }
+}
+const BASES={};let modern=null,modernOK=false;
+try{
+  modern=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',localIdeographFontFamily:'"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif',maxZoom:19});
+  modern.on('add',()=>{const gm=modern.getMaplibreMap();if(!gm)return;const go=()=>{modernOK=true;tuneStyle(gm)};if(gm.isStyleLoaded())go();else gm.once('style.load',go)});
+  modern.addTo(map);BASES['標準']=modern;
+}catch(e){console.warn('vector basemap unavailable',e);if(modern&&map.hasLayer(modern))map.removeLayer(modern);modern=null}
+BASES['地理院地図']=gsi('pale','png');BASES['航空写真']=gsi('seamlessphoto','jpg');
+if(!modern)BASES['地理院地図'].addTo(map);
+else setTimeout(()=>{if(!modernOK&&map.hasLayer(modern)){map.removeLayer(modern);BASES['地理院地図'].addTo(map)}},12000);
 L.control.layers(BASES,null,{position:'topleft',collapsed:true}).addTo(map);
 let COL={};function readColors(){COL={border:css('--border'),land:css('--land'),muni:css('--muni'),rail:css('--rail'),rail2:css('--rail2')};CATS.forEach(c=>COL[c.k]=css(c.v))}readColors();
 let prefLayer=null;const landR=L.canvas({padding:.3});
@@ -1102,7 +1130,7 @@ function renderList(){
   ul.append(frag);
   if(arr.length>state.limit){const b=document.createElement('button');b.className='more';b.textContent=`さらに表示（残り ${arr.length-state.limit} 施設）`;b.onclick=()=>{state.limit+=60;renderList()};const li=document.createElement('li');li.append(b);ul.append(li)}
 }
-function deptCat(d){const i=data.depts.indexOf(d);return i<0?'other':CK[Math.log2(data.dc[i])]}
+function deptCat(d){const i=data.depts.indexOf(d);return CMAP[i<0?'other':CK[Math.log2(data.dc[i])]]}
 function updateStats(){
   $('#sFac').textContent=filtered.length.toLocaleString();
   $('#sDoc').textContent=filtered.reduce((s,f)=>s+f.cnt,0).toLocaleString();
