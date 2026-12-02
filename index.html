@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="日本リウマチ学会の公開名簿をもとに、全国のリウマチ専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
-<title>リウマチ専門医マップ</title>
+<meta name="description" content="日本リウマチ学会・日本呼吸器学会の公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
+<title>専門医マップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=IBM+Plex+Mono:wght@500&display=swap&text=%E3%83%AA%E3%82%A6%E3%83%9E%E3%83%81%E5%B0%82%E9%96%80%E5%8C%BB%E3%83%9E%E3%83%83%E3%83%970123456789%2C%E2%80%93" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=IBM+Plex+Mono:wght@500&display=swap&text=%E5%B0%82%E9%96%80%E5%8C%BB%E3%83%9E%E3%83%83%E3%83%970123456789%2C%E2%80%93" media="print" onload="this.media='all'">
 <style>
 /* required styles */
 
@@ -693,7 +693,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#F3F5F4; --surface:#FFFFFF; --ink:#16252D; --muted:#5B6B72; --line:#DCE3E2;
   --accent:#0B6A73; --accent-ink:#FFFFFF; --accent-soft:#E2F0EF;
   --sea:#D5E4EA; --land:#FFFFFF; --border:#9FB2B1; --muni:#C9D5D4; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
-  --c-naika:#0B6A73; --c-seikei:#B4572E; --c-shoni:#6B5BA8; --c-other:#7A8A3A;
+  --s-rheum:#0B6A73; --s-resp:#C8502A; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
   --gold:#A77C14;
   --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
   --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
@@ -704,13 +704,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --c-naika:#4FB8BF; --c-seikei:#E08A5E; --c-shoni:#A596E0; --c-other:#B5C46A; --gold:#E0B44A;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --c-naika:#4FB8BF; --c-seikei:#E08A5E; --c-shoni:#A596E0; --c-other:#B5C46A; --gold:#E0B44A;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
 
 html,body{height:100%;margin:0}
@@ -753,6 +753,23 @@ select.pref{height:36px;border:1px solid var(--line);border-radius:8px;backgroun
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .chip[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--surface)}
 .chip .n{font-family:var(--f-data);font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.stabs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.stab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 4px;border:0;border-radius:9px;background:none;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;line-height:1.3;transition:background .15s,color .15s}
+.stab .t{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stab i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.stab i.mix{background:conic-gradient(var(--s-rheum) 0 50%,var(--s-resp) 50% 100%)}
+.stab .n{font-family:var(--f-data);font-size:11px;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+.stab:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.stab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,37,45,.1),0 0 0 1.5px var(--c,var(--ink)) inset}
+.stab[aria-selected="true"] .t{color:var(--c,var(--ink))}
+.count.multi{display:flex;flex-direction:column;gap:4px;min-width:64px}
+.count.multi .sc{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;font-size:10px;color:var(--c);font-weight:700;white-space:nowrap}
+.count.multi .sc b{font-size:16px;color:var(--c);display:inline}
+.tag.s{color:var(--surface);background:var(--c);border-color:var(--c);font-weight:700}
+.docs .sp{font-size:10.5px;font-weight:700;color:var(--c);margin-right:6px}
+.docsec{padding:10px 20px 0;font-size:12px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px;letter-spacing:.04em}
+.docsec i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.stabtop{display:none}
 .toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
 .toggle input{accent-color:var(--accent);width:16px;height:16px}
 .summary{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -797,8 +814,8 @@ main.mapwrap{position:relative;min-height:0;min-width:0}
 .mlab{font-size:12px;color:var(--muted);white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 2px var(--land);letter-spacing:.04em;font-weight:500}
 .pin{border-radius:50%;border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.3);display:grid;place-items:center;color:#fff;font-family:var(--f-data);font-size:10px;font-weight:500}
 .pin.sel{outline:3px solid var(--ink);outline-offset:1px}
-.cl{border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,transparent)}
-.cl div{border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-data);font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cl{border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--clc,var(--cl)) 22%,transparent)}
+.cl div{border-radius:50%;background:var(--clc,var(--cl));color:var(--cl-ink);display:grid;place-items:center;font-family:var(--f-data);font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 
 /* detail card */
 .detail{position:absolute;right:16px;top:16px;z-index:600;width:min(380px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
@@ -815,8 +832,10 @@ main.mapwrap{position:relative;min-height:0;min-width:0}
 .dtab{flex:none;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
 .dtab .n{margin-left:5px;font-size:11px;opacity:.75}
 .dtab:hover{color:var(--ink)}
-.dtab[aria-selected="true"]{background:var(--c-naika);border-color:var(--c-naika);color:var(--surface)}
-.dtab:focus-visible{outline:2px solid var(--c-naika);outline-offset:2px}
+.dtab i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--ink));margin-right:6px;vertical-align:1px}
+.dtab[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--surface)}
+.dtab[aria-selected="true"] i{background:var(--surface)}
+.dtab:focus-visible{outline:2px solid var(--c,var(--accent));outline-offset:2px}
 .docs{list-style:none;margin:0;padding:8px 0}
 .docs li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px dashed var(--line)}
 .docs li:last-child{border-bottom:0}
@@ -863,8 +882,11 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
   .upd{order:3;flex-basis:100%;margin-left:0;display:flex;flex-wrap:wrap;gap:2px 6px;padding:4px 10px;font-size:11px;border-radius:6px}
   .upd b{margin-right:8px}
   .upd + .stats{margin-left:auto}
-  main.mapwrap{grid-row:2;height:56vh;min-height:320px}
-  aside.panel{grid-row:3;border-right:0}
+  .app{grid-template-rows:auto auto auto auto}
+  .stabtop{display:block;grid-row:2;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left,0px)) 8px max(12px,env(safe-area-inset-right,0px))}
+  .stabtop .stab{min-height:46px}
+  main.mapwrap{grid-row:3;height:52vh;min-height:300px}
+  aside.panel{grid-row:4;border-right:0}
   .controls,.summary,.item,footer.src{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .list{overflow:visible}
   .detail{position:fixed;right:0;left:0;top:auto;bottom:0;width:auto;max-height:55vh;border-radius:16px 16px 0 0;z-index:1100;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -881,10 +903,10 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
   <header class="bar">
     <div class="brand">
       <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--accent)"/><path d="M17 7c-4.4 0-8 3.4-8 7.7 0 5.6 8 12.3 8 12.3s8-6.7 8-12.3C25 10.4 21.4 7 17 7Z" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><path d="M13.5 15h7M17 11.5v7" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>
-      <h1>リウマチ専門医マップ<small>日本リウマチ学会 認定専門医の所属施設</small></h1>
+      <h1>専門医マップ<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
-    <div class="upd" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-      <span>サイト更新</span><b id="updSite">2026年12月1日</b>
+    <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
+      <span>サイト更新</span><b id="updSite">2026年12月2日</b>
       <span>名簿取得</span><b id="updData"></b>
     </div>
     <div class="stats">
@@ -895,8 +917,11 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
     <button type="button" class="aboutbtn" data-about="purpose" aria-label="このサイトについて">このサイトについて</button>
   </header>
 
+  <div class="stabtop" id="stabTop"></div>
+
   <aside class="panel">
     <div class="controls">
+      <div class="stabs" id="stabs" role="tablist" aria-label="専門医の種類"></div>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="病院名・市区町村・医師名で検索" autocomplete="off" aria-label="キーワード検索">
@@ -906,10 +931,6 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
         <select class="pref" id="pref" aria-label="都道府県"><option value="">全国</option></select>
         <label class="toggle"><input type="checkbox" id="inView" checked> 地図の範囲内のみ</label>
       </div>
-      <div hidden>
-        <div class="label" style="margin-bottom:6px">診療科</div>
-        <div class="chips" id="chips"></div>
-      </div>
       <label class="toggle"><input type="checkbox" id="sidoOnly"> 指導医が在籍する施設のみ</label>
     </div>
     <div class="summary"><span><b id="nRes">0</b> 施設</span>
@@ -917,7 +938,7 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
     <ul class="list" id="list" aria-label="検索結果"></ul>
     <footer class="src">
       <div class="srclinks"><button type="button" class="lnk" data-about="purpose">このサイトについて</button><button type="button" class="lnk strong" data-about="optout">掲載の停止・訂正のご依頼</button></div>
-      <p>出典: 日本リウマチ学会公式ホームページ掲載の「リウマチ専門医・指導医・施設検索」システム（<span id="asof"></span>取得）。掲載情報は最新とは限りません。位置は住所から自動推定しています。外来日・在籍状況・紹介状の要否は各施設にご確認ください。非営利の情報提供サイトであり、日本リウマチ学会の運営ではありません。</p>
+      <p>出典: <span id="srcList"></span>。掲載情報は最新とは限りません。位置は住所から自動推定しています。外来日・在籍状況・紹介状の要否は各施設にご確認ください。非営利の情報提供サイトであり、各学会の運営ではありません。</p>
     </footer>
   </aside>
 
@@ -933,16 +954,17 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
   <form method="dialog" class="dlg-head"><h2 id="aboutTitle">このサイトについて</h2><button class="x" aria-label="閉じる">×</button></form>
   <div class="dlg-body">
     <section id="ab-purpose"><h3>公開の目的</h3>
-      <p>このサイトは、患者さんやご家族、紹介先を探している医療機関の方が、身近なリウマチ専門医を探しやすくすることを目的とした<strong>非営利の情報提供サイト</strong>です。</p>
-      <ul><li>広告の掲載、有料掲載、医療機関や医師からの対価の受け取りは行っていません。</li><li>特定の医療機関や医師を推薦・評価するものではありません。</li><li>日本リウマチ学会が運営するサイトではありません。</li></ul></section>
+      <p>このサイトは、患者さんやご家族、紹介先を探している医療機関の方が、身近な専門医（<span id="specNames"></span>）を探しやすくすることを目的とした<strong>非営利の情報提供サイト</strong>です。</p>
+      <ul><li>広告の掲載、有料掲載、医療機関や医師からの対価の受け取りは行っていません。</li><li>特定の医療機関や医師を推薦・評価するものではありません。</li><li>各学会が運営するサイトではありません。</li></ul></section>
     <section><h3>掲載情報の出典</h3>
-      <p>日本リウマチ学会の公式ホームページで公開されている「<a href="http://pro.ryumachi-net.com/" target="_blank" rel="noopener">リウマチ専門医・指導医・施設検索</a>」の情報（<span class="asof2"></span>取得）をもとに、所属施設ごとに整理して地図に表示しています。最新の情報は学会の検索システムでご確認ください。</p>
-      <p>掲載しているのは、医師の氏名、指導医の資格、所属施設の名称・診療科・所在地・ウェブサイトのみです。これ以外の個人情報は収集・掲載していません。</p></section>
+      <p>次の学会の公式ホームページで公開されている専門医の情報をもとに、所属施設ごとに整理して地図に表示しています。同じ医療機関に複数の種類の専門医が在籍している場合は、1つの印にまとめています。最新の情報は各学会の検索システムでご確認ください。</p>
+      <ul id="srcDlg"></ul>
+      <p>掲載しているのは、医師の氏名、専門医の種類、指導医の資格、所属施設の名称・診療科・所在地・ウェブサイトのみです。これ以外の個人情報は収集・掲載していません。</p></section>
     <section id="ab-optout" class="optout"><h3>掲載の停止・訂正のご依頼（オプトアウト）</h3>
       <p>掲載されている医師ご本人、または所属医療機関の方は、掲載の停止や内容の訂正を依頼できます。次の内容を窓口までお知らせください。</p>
       <ol><li>医師のお名前</li><li>所属施設名</li><li>ご依頼の内容（掲載停止／訂正の場合は正しい内容）</li><li>ご連絡先</li></ol>
       <div class="contact" id="contactBox"></div>
-      <p class="small">ご本人または所属医療機関からのご依頼であることを確認のうえ、速やかに反映します。学会の名簿そのものの変更は、日本リウマチ学会事務局へお問い合わせください。</p></section>
+      <p class="small">ご本人または所属医療機関からのご依頼であることを確認のうえ、速やかに反映します。学会の名簿そのものの変更は、各学会の事務局へお問い合わせください。</p></section>
     <section><h3>免責事項</h3>
       <ul><li>位置は住所から自動で推定しているため、実際の場所とずれることがあります。</li><li>在籍状況、外来日、診療内容、紹介状の要否などは、受診前に各医療機関へ直接ご確認ください。</li><li>掲載内容の正確性には努めていますが、本サイトの利用によって生じた損害について運営者は責任を負いかねます。</li><li>病状や治療についての判断は、必ず医師にご相談ください。</li></ul></section>
     <section><h3>地図データ</h3><p id="mapcredit"></p></section>
@@ -956,12 +978,8 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
 <script src="vendor/leaflet-maplibre-gl.js"></script>
 <script>
 (async function(){
-// Everyone listed holds the JCR rheumatology specialist qualification; the department they
-// list (標榜診療科) is not a qualification, so the map does not split doctors by department.
-const CATS=[
-  {k:'all',label:'リウマチ専門医',v:'--c-naika'}
-];
-const CMAP={naika:'all',seikei:'all',other:'all',shoni:'all'};
+// Specialties come from map.json (data.specs). Each has a colour token --s-<key>; facility rows carry
+// per-specialty [count, 指導医 count], so more specialties can be added without changing this code.
 const PREFS=["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"];
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -975,30 +993,57 @@ const geoP=fetch('pref.json').then(r=>r.json());
 const dataP=fetch('map.json').then(r=>r.json());
 const docsP=dataP.then(()=>fetch('doctors.json')).then(r=>r.json());
 const data=await dataP;
-const CK=['naika','seikei','shoni','other'];
-const F=data.f.map((r,id)=>{const c=[...new Set(CK.filter((k,i)=>r[5]&(1<<i)).map(k=>CMAP[k]))];return {id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],c,cnt:r[6],sd:r[7],dl:r[8].map(i=>data.depts[i]),u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase()}});
-$('#asof').textContent=data.asof;$('#updData').textContent=data.asof;document.querySelectorAll('.asof2').forEach(e=>e.textContent=data.asof);
+const FALLBACK=['--s-x1','--s-x2'];
+const SPECS=data.specs.map((sp,i)=>Object.assign(sp,{i,v:css('--s-'+sp.k)?'--s-'+sp.k:FALLBACK[i%2]}));
+const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],sc:r[5],dl:r[6].map(i=>data.depts[i]),u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase()}));
+const md=s=>s.replace(/^\d+年/,'');
 let docsReady=false;
 
-// state
-const saved=store.get('rmap')||{};
-const state={q:'',pref:'',cats:new Set((saved.cats||[]).filter(k=>CATS.some(c=>c.k===k)).length?saved.cats.filter(k=>CATS.some(c=>c.k===k)):['all']),sido:false,inView:true,sort:'count',sel:null,limit:60};
+// state: spec = 'all' or a specialty key. Shareable via #resp etc.
+const saved=store.get('smap')||{};
+const fromHash=location.hash.slice(1);
+const okSpec=k=>k==='all'||SPECS.some(s=>s.k===k);
+const state={q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',sido:false,inView:true,sort:'count',sel:null,limit:60};
+const act=()=>state.spec==='all'?SPECS:SPECS.filter(s=>s.k===state.spec);
+// counts for the specialties currently shown
+function cntOf(f){let n=0;for(const s of act())n+=f.sc[s.i][0];return n}
+function sdOf(f){let n=0;for(const s of act())n+=f.sc[s.i][1];return n}
+function specsAt(f){return act().filter(s=>f.sc[s.i][0]>0)}
 
 // prefectures
 PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=p;$('#pref').append(o)});
 
-// chips
-function catCount(k){return F.filter(f=>f.c.includes(k)).length}
-CATS.forEach(c=>{
-  const b=document.createElement('button');b.className='chip';b.type='button';b.style.setProperty('--c',`var(${c.v})`);
-  b.innerHTML=`<i></i>${c.label}<span class="n">${catCount(c.k)}</span>`;b.dataset.k=c.k;
-  b.setAttribute('aria-pressed',state.cats.has(c.k));
-  b.onclick=()=>{state.cats.has(c.k)?state.cats.delete(c.k):state.cats.add(c.k);if(!state.cats.size)state.cats.add(c.k);
-    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',state.cats.has(x.dataset.k)));store.set('rmap',{cats:[...state.cats]});refresh(true)};
-  $('#chips').append(b);
-  $('#legend').insertAdjacentHTML('beforeend',`<span style="--c:var(${c.v})"><i></i>${c.label}</span>`);
+// specialty tabs
+const mixBg=()=>SPECS.length===2?`conic-gradient(var(${SPECS[0].v}) 0 50%,var(${SPECS[1].v}) 50% 100%)`:'var(--cl)';
+const TABS=[{k:'all',label:'すべて',docs:SPECS.reduce((a,s)=>a+s.mapped,0)},...SPECS.map(s=>({k:s.k,label:s.label,v:s.v,docs:s.mapped}))];
+$('#stabs').style.setProperty('--n',TABS.length);
+const stabHome=$('#stabs').parentElement,stabMQ=matchMedia('(max-width: 860px)');
+function placeTabs(){const el=$('#stabs');if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el)}else if(el.parentElement!==stabHome)stabHome.prepend(el)}
+placeTabs();stabMQ.addEventListener('change',placeTabs);
+TABS.forEach(t=>{
+  const b=document.createElement('button');b.type='button';b.className='stab';b.setAttribute('role','tab');b.dataset.k=t.k;
+  if(t.v)b.style.setProperty('--c',`var(${t.v})`);
+  b.innerHTML=`<span class="t">${t.v?'<i></i>':`<i style="background:${mixBg()}"></i>`}${esc(t.label)}</span><span class="n">${t.docs.toLocaleString()}名</span>`;
+  b.onclick=()=>setSpec(t.k);$('#stabs').append(b);
 });
-$('#legend').insertAdjacentHTML('beforeend',`<span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`);
+function setSpec(k){
+  state.spec=k;store.set('smap',{spec:k});
+  try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k)}catch(e){}
+  document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===k));
+  const a=act();
+  $('#brandSub').textContent=(a.length>1?a.map(s=>s.society).join('・'):a[0].society)+' 認定専門医の所属施設';
+  $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):s.asof)).join('／');
+  $('#updBox').title='サイト更新日：このサイトを最後に更新した日／名簿取得日：'+SPECS.map(s=>s.society+'の検索システムから取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、');
+  const lg=$('#legend');lg.innerHTML=a.map(s=>`<span style="--c:var(${s.v})"><i></i>${esc(s.label)}</span>`).join('')+
+    (a.length>1?`<span><i style="background:${mixBg()}"></i>両方が在籍</span>`:'')+
+    `<span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`;
+  document.documentElement.style.setProperty('--clc',a.length>1?'var(--cl)':`var(${a[0].v})`);
+  if(state.sel!=null&&!cntOf(F[state.sel])){$('#detail').hidden=true;state.sel=null}
+  refresh(true);if(state.sel!=null)select(state.sel,false);
+}
+$('#srcList').innerHTML=SPECS.map(s=>`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`).join('、');
+$('#srcDlg').innerHTML=SPECS.map(s=>`<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）</li>`).join('');
+$('#specNames').textContent=SPECS.map(s=>s.label).join('・');
 
 // map
 const map=L.map('map',{zoomControl:true,minZoom:4,maxZoom:18,attributionControl:true,preferCanvas:true,zoomSnap:.5}).setView([36.5,137.5],5);
@@ -1036,7 +1081,7 @@ BASES['地理院地図']=gsi('pale','png');BASES['航空写真']=gsi('seamlessph
 if(!modern)BASES['地理院地図'].addTo(map);
 else setTimeout(()=>{if(!modernOK&&map.hasLayer(modern)){map.removeLayer(modern);BASES['地理院地図'].addTo(map)}},12000);
 L.control.layers(BASES,null,{position:'topleft',collapsed:true}).addTo(map);
-let COL={};function readColors(){COL={border:css('--border'),land:css('--land'),muni:css('--muni'),rail:css('--rail'),rail2:css('--rail2')};CATS.forEach(c=>COL[c.k]=css(c.v))}readColors();
+let COL={};function readColors(){COL={border:css('--border'),land:css('--land'),muni:css('--muni'),rail:css('--rail'),rail2:css('--rail2')};SPECS.forEach(s=>COL[s.k]=css(s.v))}readColors();
 let prefLayer=null;const landR=L.canvas({padding:.3});
 geoP.then(geo=>{prefLayer=L.geoJSON(geo,{interactive:false});if(state.pref)zoomPref()});
 // Detail basemap: municipality shapes per prefecture, fetched on demand when zoomed in (no tile images are allowed here).
@@ -1104,15 +1149,17 @@ const cluster=L.markerClusterGroup({chunkedLoading:true,removeOutsideVisibleBoun
     return L.divIcon({html:`<div style="width:${d}px;height:${d}px;font-size:${fs}px">${n}</div>`,className:'cl',iconSize:[o,o]})}});
 map.addLayer(cluster);
 const markers=new Map();
-function mainCat(f){for(const c of CATS)if(f.c.includes(c.k)&&state.cats.has(c.k))return c;return CATS.find(c=>f.c.includes(c.k))}
+// Pin colour: one specialty = its colour; several = pie split in proportion to the counts.
+function pinBg(f){const a=specsAt(f);if(a.length===1)return COL[a[0].k];const tot=cntOf(f);let acc=0;
+  return 'conic-gradient('+a.map(s=>{const st=acc;acc+=f.sc[s.i][0]/tot*100;return `${COL[s.k]} ${st.toFixed(1)}% ${acc.toFixed(1)}%`}).join(',')+')'}
 // Circle area grows with the number of specialists (1 → 19px, 10 → 30px, 40 → 47px).
 function pinSize(n){return Math.round(14+5.2*Math.sqrt(n))}
-function pinIcon(f,sel){const sz=pinSize(f.cnt),fs=Math.max(10,Math.round(sz*.4));const col=COL[mainCat(f).k];
-  return L.divIcon({className:'',iconSize:[sz,sz],html:`<div class="pin${sel?' sel':''}" style="width:${sz}px;height:${sz}px;font-size:${fs}px;background:${col}">${f.cnt}</div>`})}
+function pinIcon(f,sel){const n=cntOf(f),sz=pinSize(n),fs=Math.max(10,Math.round(sz*.4));
+  return L.divIcon({className:'',iconSize:[sz,sz],html:`<div class="pin${sel?' sel':''}" style="width:${sz}px;height:${sz}px;font-size:${fs}px;background:${pinBg(f)};text-shadow:0 0 2px rgba(0,0,0,.35)">${n}</div>`})}
 
 function matches(f){
-  if(!f.c.some(c=>state.cats.has(c)))return false;
-  if(state.sido&&!f.sd)return false;
+  if(!cntOf(f))return false;
+  if(state.sido&&!sdOf(f))return false;
   if(state.pref&&f.p!=state.pref)return false;
   if(state.q){const t=state.q.toLowerCase().replace(/\s+/g,' ').split(' ').filter(Boolean);if(!t.every(w=>f.s.includes(w)))return false}
   return true;
@@ -1120,14 +1167,14 @@ function matches(f){
 let filtered=[];
 function drawMarkers(){
   cluster.clearLayers();markers.clear();
-  const arr=filtered.map(f=>{const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,state.sel===f.id),title:`${f.n}（専門医 ${f.cnt}名）`,cnt:f.cnt,zIndexOffset:f.cnt*20});m.on('click',()=>select(f.id,false));markers.set(f.id,m);return m});
+  const arr=filtered.map(f=>{const n=cntOf(f);const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,state.sel===f.id),title:`${f.n}（${specsAt(f).map(s=>s.short+' '+f.sc[s.i][0]+'名').join('・')}）`,cnt:n,zIndexOffset:n*20});m.on('click',()=>select(f.id,false));markers.set(f.id,m);return m});
   cluster.addLayers(arr);
 }
 function visibleList(){
   let arr=filtered;
   if(state.inView){const b=map.getBounds();arr=arr.filter(f=>b.contains([f.lat,f.lng]))}
   const c=map.getCenter();
-  if(state.sort==='count')arr=[...arr].sort((a,b)=>b.cnt-a.cnt||b.sd-a.sd);
+  if(state.sort==='count')arr=[...arr].sort((a,b)=>cntOf(b)-cntOf(a)||sdOf(b)-sdOf(a));
   else if(state.sort==='name')arr=[...arr].sort((a,b)=>a.n.localeCompare(b.n,'ja'));
   else arr=[...arr].sort((a,b)=>map.distance(c,[a.lat,a.lng])-map.distance(c,[b.lat,b.lng]));
   return arr;
@@ -1139,21 +1186,23 @@ function renderList(){
   const frag=document.createDocumentFragment();
   arr.slice(0,state.limit).forEach(f=>{
     const li=document.createElement('li');li.className='item'+(state.sel===f.id?' on':'');li.tabIndex=0;li.dataset.id=f.id;
-    const depts=f.dl;
+    const sa=specsAt(f),n=cntOf(f),sd=sdOf(f);
+    const tags=(state.spec==='all'?sa.map(s=>`<span class="tag s" style="--c:var(${s.v})">${esc(s.short)}</span>`):[]).concat(
+      (state.spec==='rheum'?f.dl:[]).slice(0,4).map(d=>`<span class="tag">${esc(d)}</span>`));
     li.innerHTML=`<h3>${esc(f.n)}</h3><div class="addr">${esc(f.a)}</div>
-      <div class="depts">${depts.map(d=>{const c=CATS.find(c=>c.k===deptCat(d));return `<span class="tag k" style="--c:var(${c.v})">${esc(d)}</span>`}).join('')}</div>
-      <div class="count"><b>${f.cnt}</b><span>専門医</span>${f.sd?`<span class="sd">指導医 ${f.sd}</span>`:''}</div>`;
+      ${tags.length?`<div class="depts">${tags.join('')}</div>`:''}
+      ${sa.length>1?`<div class="count multi">${sa.map(s=>`<span class="sc" style="--c:var(${s.v})">${esc(s.short)}<b>${f.sc[s.i][0]}</b></span>`).join('')}${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`
+        :`<div class="count"><b>${n}</b><span>専門医</span>${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`}`;
     li.onclick=()=>select(f.id,true);li.onkeydown=e=>{if(e.key==='Enter')select(f.id,true)};
     frag.append(li);
   });
   ul.append(frag);
   if(arr.length>state.limit){const b=document.createElement('button');b.className='more';b.textContent=`さらに表示（残り ${arr.length-state.limit} 施設）`;b.onclick=()=>{state.limit+=60;renderList()};const li=document.createElement('li');li.append(b);ul.append(li)}
 }
-function deptCat(d){const i=data.depts.indexOf(d);return CMAP[i<0?'other':CK[Math.log2(data.dc[i])]]}
 function updateStats(){
   $('#sFac').textContent=filtered.length.toLocaleString();
-  $('#sDoc').textContent=filtered.reduce((s,f)=>s+f.cnt,0).toLocaleString();
-  $('#sSido').textContent=filtered.reduce((s,f)=>s+f.sd,0).toLocaleString();
+  $('#sDoc').textContent=filtered.reduce((s,f)=>s+cntOf(f),0).toLocaleString();
+  $('#sSido').textContent=filtered.reduce((s,f)=>s+sdOf(f),0).toLocaleString();
 }
 function refresh(redraw){state.limit=60;filtered=F.filter(matches);updateStats();if(redraw!==false)drawMarkers();renderList()}
 
@@ -1164,17 +1213,16 @@ async function select(id,fly){
   const gq=encodeURIComponent(f.n+' '+f.a.replace(/\s/g,''));
   const el=$('#detail');el.hidden=false;if(innerWidth<=860&&fly)window.scrollTo({top:0,behavior:'smooth'});
   if(!docsReady){el.innerHTML='<header><h2>'+esc(f.n)+'</h2><div class="meta">医師情報を読み込んでいます…</div></header>';await docsP;if(state.sel!==id)return}
-  const dcnt={};f.d.forEach(x=>{const k=x[1]||'記載なし';dcnt[k]=(dcnt[k]||0)+1});
-  const dtabs=Object.entries(dcnt).sort((a,b)=>b[1]-a[1]||(a[0]==='記載なし')-(b[0]==='記載なし'));
+  const sa=specsAt(f),docs=f.d.filter(x=>sa.some(s=>s.i===x[3])),n=cntOf(f),sd=sdOf(f);
   el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップ</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Apple マップ</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>経路を調べる</a>
    ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>施設のサイト</a>`:''}</div></header>
-   ${dtabs.length>1?`<div class="dtabs" role="tablist" aria-label="標榜科">${[['',f.d.length,'すべて'],...dtabs.map(([k,n])=>[k,n,k])].map(([k,n,l],i)=>`<button type="button" class="dtab" role="tab" aria-selected="${i===0}" data-dp="${esc(k)}">${esc(l)}<span class="n">${n}</span></button>`).join('')}</div>`:''}
-   <ul class="docs">${f.d.map(x=>`<li data-dp="${esc(x[1]||'記載なし')}"><div><div class="nm">${esc(x[0])}</div><div class="dp">${esc(x[1]?'所属: '+x[1]:'所属診療科の記載なし')}</div></div>${x[2]?'<span class="badge">指導医</span>':''}</li>`).join('')}</ul>
-   <div class="note">専門医 ${f.cnt} 名${f.sd?`（うち指導医 ${f.sd} 名）`:''}。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正のご依頼</button></div>`;
-  el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.dp;
+   ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="専門医の種類"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">すべて<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.i}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${f.sc[s.i][0]}</span></button>`).join('')}</div>`:''}
+   ${sa.map(s=>`<div class="docgrp" data-sp="${s.i}"><div class="docsec" style="--c:var(${s.v})"><i></i>${esc(s.label)} ${f.sc[s.i][0]}名</div><ul class="docs">${docs.filter(x=>x[3]===s.i).map(x=>`<li><div><div class="nm">${esc(x[0])}</div>${s.k==='rheum'?`<div class="dp">${esc(x[1]?'所属: '+x[1]:'所属診療科の記載なし')}</div>`:''}</div>${x[2]?'<span class="badge">指導医</span>':''}</li>`).join('')}</ul></div>`).join('')}
+   <div class="note">${sa.map(s=>`${esc(s.label)} ${f.sc[s.i][0]} 名${f.sc[s.i][1]?`（うち指導医 ${f.sc[s.i][1]} 名）`:''}`).join('、')}。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正のご依頼</button></div>`;
+  el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.sp;
     el.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',x===t));
-    el.querySelectorAll('.docs li').forEach(li=>li.hidden=!!k&&li.dataset.dp!==k)});
+    el.querySelectorAll('.docgrp').forEach(g=>g.hidden=!!k&&g.dataset.sp!==k)});
   el.querySelector('.x').onclick=()=>{el.hidden=true;const m=markers.get(state.sel);const ff=F.find(x=>x.id===state.sel);state.sel=null;if(m)m.setIcon(pinIcon(ff,false));renderList()};
   renderList();
 }
@@ -1192,7 +1240,8 @@ $('#sort').onchange=e=>{state.sort=e.target.value;renderList()};
 let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView||state.sort==='near'){state.limit=60;renderList()}},120)});
 
 if(innerWidth<=860)map.setView([36.2,138],4.5);
-refresh();
+setSpec(state.spec);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'all';if(okSpec(k)&&k!==state.spec)setSpec(k)});
 $('#loading').remove();
 (function(){
   const dlg=$('#about');
@@ -1200,7 +1249,7 @@ $('#loading').remove();
   const cb=$('#contactBox');
   if(SITE.email||SITE.formUrl){
     cb.innerHTML=(SITE.formUrl?`<div class="row" style="margin-bottom:6px"><a class="btn primary" href="${esc(SITE.formUrl)}" target="_blank" rel="noopener">依頼フォームを開く</a></div>`:'')+
-      (SITE.email?`<div class="row">窓口（メール）: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('リウマチ専門医マップ 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">コピー</button></div>`:'');
+      (SITE.email?`<div class="row">窓口（メール）: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('専門医マップ 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">コピー</button></div>`:'');
     const c=$('#copyMail');if(c)c.onclick=()=>{navigator.clipboard.writeText(SITE.email).then(()=>{c.textContent='コピーしました'}).catch(()=>{})};
   } else cb.innerHTML='<span class="pending">窓口の連絡先は公開前に掲載します。</span>';
   document.addEventListener('click',e=>{const b=e.target.closest('[data-about]');if(!b)return;
@@ -1209,7 +1258,7 @@ $('#loading').remove();
     if(t)t.scrollIntoView({block:'start'});else body.parentElement.scrollTop=0;});
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 })();
-docsP.then(det=>{det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2]]);f.s+=' '+f.d.map(x=>x[0].replace(/\s/g,'')+' '+x[1]).join(' ').toLowerCase()});docsReady=true;if(state.q)refresh()});
+docsP.then(det=>{det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2],x[3]]);f.s+=' '+f.d.map(x=>x[0].replace(/\s/g,'')+' '+x[1]).join(' ').toLowerCase()});docsReady=true;if(state.q)refresh()});
 })().catch(e=>{const l=document.getElementById('loading');if(l)l.textContent='データを読み込めませんでした。ページを再読み込みしてください。';console.error(e)});
 </script>
 </body>
