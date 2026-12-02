@@ -990,8 +990,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612021449').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612021449')).then(r=>r.json());
 const data=await dataP;
 const FALLBACK=['--s-x1','--s-x2'];
 const SPECS=data.specs.map((sp,i)=>Object.assign(sp,{i,v:css('--s-'+sp.k)?'--s-'+sp.k:FALLBACK[i%2]}));
