@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="日本リウマチ学会・日本呼吸器学会の公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
-<title>専門医マップ</title>
+<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
+<title>全国専門医アトラス</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
@@ -917,7 +917,7 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
   <header class="bar">
     <div class="brand">
       <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--accent)"/><path d="M17 7c-4.4 0-8 3.4-8 7.7 0 5.6 8 12.3 8 12.3s8-6.7 8-12.3C25 10.4 21.4 7 17 7Z" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><path d="M13.5 15h7M17 11.5v7" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>
-      <h1>専門医マップ<small id="brandSub">学会認定専門医の所属施設</small></h1>
+      <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
     <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
       <span>サイト更新</span><b id="updSite">2026年12月3日</b>
@@ -1010,8 +1010,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612030322').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612030322')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612030337').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612030337')).then(r=>r.json());
 const data=await dataP;
 const FALLBACK=['--s-x1','--s-x2'];
 // QUALS = every qualification (bit i of a doctor's mask). SPECS = the ones with workplaces on the map (tabs).
@@ -1304,7 +1304,7 @@ $('#loading').remove();
   const cb=$('#contactBox');
   if(SITE.email||SITE.formUrl){
     cb.innerHTML=(SITE.formUrl?`<div class="row" style="margin-bottom:6px"><a class="btn primary" href="${esc(SITE.formUrl)}" target="_blank" rel="noopener">依頼フォームを開く</a></div>`:'')+
-      (SITE.email?`<div class="row">窓口（メール）: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('専門医マップ 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">コピー</button></div>`:'');
+      (SITE.email?`<div class="row">窓口（メール）: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('全国専門医アトラス 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">コピー</button></div>`:'');
     const c=$('#copyMail');if(c)c.onclick=()=>{navigator.clipboard.writeText(SITE.email).then(()=>{c.textContent='コピーしました'}).catch(()=>{})};
   } else cb.innerHTML='<span class="pending">窓口の連絡先は公開前に掲載します。</span>';
   document.addEventListener('click',e=>{const b=e.target.closest('[data-about]');if(!b)return;
