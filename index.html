@@ -718,7 +718,7 @@ img{max-width:100%}[hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.65;font-weight:500;overflow:hidden;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .app{height:100%;display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto 1fr}
@@ -898,6 +898,38 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
 .contact .addr{font-family:var(--f-data);font-size:15px;user-select:all;word-break:break-all}
 .contact .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .contact .pending{color:var(--muted)}
+dialog#fix{width:min(560px,calc(100vw - 32px));max-height:min(90vh,920px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog#fix::backdrop{background:rgba(10,20,25,.45)}
+.docs .rt{display:flex;align-items:center;gap:8px;flex:none}
+.fixb{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:2px 9px;font-size:11px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.fixb:hover{color:var(--accent);border-color:var(--accent)}
+.fx-who{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 14px;line-height:1.6}
+.fx-who b{font-size:16px}
+.fx-who .small{display:block}
+.fx-opts{display:grid;gap:6px;margin:2px 0 0}
+.fx-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.5}
+.fx-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.fx-opt input{accent-color:var(--accent);margin-top:4px;flex:none}
+.fx-opt small{display:block;color:var(--muted);font-size:12px}
+.fx-f{display:grid;gap:5px;margin:0 0 14px}
+.fx-f>label,.fx-f>.label{font-size:12px;font-weight:700;color:var(--muted)}
+.fx-f input[type=text],.fx-f input[type=email],.fx-f textarea{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.fx-f textarea{height:84px;padding:8px 12px;resize:vertical;line-height:1.6}
+.fx-f input:focus,.fx-f textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.fx-hint{font-size:12px;color:var(--muted);line-height:1.6}
+.fx-hint.ok{color:var(--accent);font-weight:700}
+.fx-res{display:grid;gap:4px;max-height:210px;overflow:auto}
+.fx-res button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;line-height:1.45}
+.fx-res button small{display:block;color:var(--muted);font-size:11px}
+.fx-res button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.fx-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6}
+.fx-chk input{accent-color:var(--accent);width:16px;height:16px;margin-top:3px;flex:none}
+.fx-msg{border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.7;margin:10px 0}
+.fx-msg.ok{background:var(--accent-soft)}
+.fx-msg.ng{background:color-mix(in srgb,#C2410C 13%,var(--surface))}
+.fx-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:14px 0 10px}
+.fx-f[hidden],.fx-f [hidden]{display:none}
+.fx-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .loading{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow);color:var(--muted);font-size:12px;white-space:nowrap}
 
 @media (max-width: 860px){
@@ -1006,14 +1038,20 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
       <ul id="srcDlg"></ul>
       <p>掲載しているのは、医師の氏名、専門医の種類、指導医の資格、所属施設の名称・診療科・所在地・ウェブサイトのみです。これ以外の個人情報は収集・掲載していません。</p></section>
     <section id="ab-optout" class="optout"><h3>掲載の停止・訂正のご依頼（オプトアウト）</h3>
-      <p>掲載されている医師ご本人、または所属医療機関の方は、掲載の停止や内容の訂正を依頼できます。次の内容を窓口までお知らせください。</p>
-      <ol><li>医師のお名前</li><li>所属施設名</li><li>ご依頼の内容（掲載停止／訂正の場合は正しい内容）</li><li>ご連絡先</li></ol>
+      <p><strong>医師ご本人の方</strong>は、施設の詳細に表示されるお名前の横の<strong>「訂正・削除」</strong>から、掲載の削除・所属先の変更・氏名の表記の訂正を依頼できます。</p>
+      <ul><li>入力いただいたメールアドレスに確認メールを送り、ご本人確認をします。</li><li><strong>掲載の削除</strong>は、メールの確認ができればすぐに反映します。</li><li><strong>所属先の変更・氏名の訂正</strong>は、所属施設のメールアドレス（施設のウェブサイトと同じドメイン）で確認できた場合にすぐ反映し、それ以外は内容を確認してから反映します。</li><li>ご依頼と反映の記録は保存し、後から確認できるようにしています。</li></ul>
+      <p>所属医療機関の方からのご依頼や、フォームを使えない場合は、医師のお名前・所属施設名・ご依頼の内容・ご連絡先を、次の窓口までお知らせください。</p>
       <div class="contact" id="contactBox"></div>
-      <p class="small">ご本人または所属医療機関からのご依頼であることを確認のうえ、速やかに反映します。学会の名簿そのものの変更は、各学会の事務局へお問い合わせください。</p></section>
+      <p class="small">学会の名簿そのものの変更は、各学会の事務局へお問い合わせください。</p></section>
     <section><h3>免責事項</h3>
       <ul><li>位置は住所から自動で推定しているため、実際の場所とずれることがあります。</li><li>在籍状況、外来日、診療内容、紹介状の要否などは、受診前に各医療機関へ直接ご確認ください。</li><li>掲載内容の正確性には努めていますが、本サイトの利用によって生じた損害について運営者は責任を負いかねます。</li><li>病状や治療についての判断は、必ず医師にご相談ください。</li></ul></section>
     <section><h3>地図データ</h3><p id="mapcredit"></p></section>
   </div>
+</dialog>
+
+<dialog id="fix" aria-labelledby="fixTitle">
+  <form method="dialog" class="dlg-head"><h2 id="fixTitle">掲載の訂正・削除の依頼</h2><button class="x" aria-label="閉じる">×</button></form>
+  <div class="dlg-body" id="fixBody"></div>
 </dialog>
 
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -1030,13 +1068,14 @@ const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Site settings: fill in before public launch.
-const SITE={operator:'', email:'garapiko314@gmail.com', formUrl:'', mapCredit:'背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）'};
+// api: 訂正・削除依頼の受付窓口（Google Apps Script のウェブアプリ URL）。空のときはメールで受け付ける。
+const SITE={operator:'', email:'garapiko314@gmail.com', formUrl:'', api:'', mapCredit:'背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）'};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612030358').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612030358')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612030510').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612030510')).then(r=>r.json());
 const data=await dataP;
 const FALLBACK=['--s-x1','--s-x2'];
 // QUALS = every qualification (bit i of a doctor's mask). SPECS = the ones with workplaces on the map (tabs).
@@ -1306,8 +1345,8 @@ async function select(id,fly){
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップ</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Apple マップ</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>経路を調べる</a>
    ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>施設のサイト</a>`:''}</div></header>
    ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="専門医の種類"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">すべて<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
-   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">リウマチ学会名簿の所属: ${esc(x[1])}</div>`:''}</div>${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>s.short+'の指導医').join('・'))}">指導医</span>`:''}</li>`).join('')}</ul>
-   <div class="note">${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正のご依頼</button></div>`;
+   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">リウマチ学会名簿の所属: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>s.short+'の指導医').join('・'))}">指導医</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="ご本人の方：掲載の訂正・削除を依頼">訂正・削除</button></div></li>`).join('')}</ul>
+   <div class="note">${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正について</button></div>`;
   el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.sp;
     el.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',x===t));
     el.querySelectorAll('.docs li').forEach(li=>li.hidden=!!k&&!(+li.dataset.m&+k))});
@@ -1358,6 +1397,95 @@ $('#loading').remove();
     const t=b.dataset.about==='optout'?$('#ab-optout'):null;const body=dlg.querySelector('.dlg-body');
     if(t)t.scrollIntoView({block:'start'});else body.parentElement.scrollTop=0;});
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+// ---- 掲載の訂正・削除依頼（医師本人） ----
+(function(){
+  const dlg=$('#fix'),body=$('#fixBody'),title=$('#fixTitle');
+  const open=()=>{if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','')};
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+  const nz=s=>String(s||'').replace(/[\s　]+/g,'').toLowerCase();
+  // 施設サイトのドメイン（受付窓口と同じ考え方の簡易版。最終判定は窓口側で行う）
+  function siteDom(u){let h;try{h=new URL(u).hostname.toLowerCase().replace(/^www\d*\./,'')}catch(e){return null}
+    if(/(^|\.)(jimdo\.com|jimdofree\.com|jimdosite\.com|wixsite\.com|wix\.com|ameblo\.jp|fc2\.com|google\.com|facebook\.com|instagram\.com|note\.com|hatenablog\.com|goo\.ne\.jp|byoinnavi\.jp|caloo\.jp|hospita\.jp|qlife\.jp|doctorsfile\.jp|epark\.jp|github\.io|webnode\.jp|studio\.site|peraichi\.com)$/.test(h))return null;
+    for(const sh of ['hosp.go.jp','myclinic.ne.jp'])if(h===sh||h.endsWith('.'+sh))return h===sh?null:h;
+    const L=h.split('.'),sl=L.slice(-2).join('.');let n=2;
+    if(/^(ac|co|or|ne|go|ed|gr|ad|lg)\.jp$/.test(sl))n=sl==='lg.jp'?4:3;
+    else if(L.length>=3&&L[L.length-1]==='jp'&&/^(hokkaido|aomori|iwate|miyagi|akita|yamagata|fukushima|ibaraki|tochigi|gunma|saitama|chiba|tokyo|kanagawa|niigata|toyama|ishikawa|fukui|yamanashi|nagano|gifu|shizuoka|aichi|mie|shiga|kyoto|osaka|hyogo|nara|wakayama|tottori|shimane|okayama|hiroshima|yamaguchi|tokushima|kagawa|ehime|kochi|fukuoka|saga|nagasaki|kumamoto|oita|miyazaki|kagoshima|okinawa)$/.test(L[L.length-2]))n=3;
+    return L.length>=n?L.slice(-n).join('.'):null}
+  const domOK=(mail,u)=>{const d=(mail.split('@')[1]||'').toLowerCase(),s=siteDom(u);return !!(d&&s&&(d===s||d.endsWith('.'+s)))};
+  const OPTS=[['delete','掲載を削除する','このサイトからお名前を削除します。'],['move','所属先を変更する','異動された場合など。'],['rename','氏名の表記を訂正する','旧字体・誤字など。'],['other','その他','上記以外の訂正。内容を確認のうえ対応します。']];
+  function mailto(sub,lines){return 'mailto:'+SITE.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(lines.join('\n'))}
+  function openFix(fi,k){
+    const f=F[fi],x=f&&f.d&&f.d[k];if(!x)return;
+    title.textContent='掲載の訂正・削除の依頼';
+    const dom=siteDom(f.u);
+    body.innerHTML=`<p class="small" style="margin-top:10px">掲載されている医師ご本人からのご依頼を受け付けます。メールでご本人確認を行い、確認できたご依頼はサイトに自動で反映します。</p>
+    <div class="fx-who"><b>${esc(x[0])}</b><span class="small">${esc(f.n)}　${esc(f.a)}</span></div>
+    <form id="fxForm" novalidate>
+      <div class="fx-f"><div class="label">ご依頼の内容</div><div class="fx-opts">${OPTS.map(([v,l,d],i)=>`<label class="fx-opt"><input type="radio" name="act" value="${v}"${i?'':' checked'}><span>${l}<small>${d}</small></span></label>`).join('')}</div></div>
+      <div class="fx-f" data-for="move" hidden><label for="fxTo">移動先の施設を検索</label><input type="text" id="fxTo" placeholder="施設名の一部を入力" autocomplete="off"><div class="fx-res" id="fxRes"></div>
+        <label class="fx-chk"><input type="checkbox" id="fxNotIn">一覧にない施設に移った</label><textarea id="fxToText" placeholder="移動先の施設名・診療科・住所" hidden></textarea></div>
+      <div class="fx-f" data-for="rename" hidden><label for="fxName">正しいお名前</label><input type="text" id="fxName" value="${esc(x[0])}" maxlength="40"></div>
+      <div class="fx-f" data-for="other" hidden><label for="fxNote">ご依頼の内容</label><textarea id="fxNote" maxlength="1000" placeholder="訂正してほしい内容をお書きください"></textarea></div>
+      <div class="fx-f"><label for="fxMail">メールアドレス（ご本人確認に使います）</label><input type="email" id="fxMail" autocomplete="email" inputmode="email" placeholder="${dom?'例：name@'+esc(dom):'例：name@example.jp'}"><div class="fx-hint" id="fxHint"></div></div>
+      <input class="fx-hp" id="fxHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="fx-chk"><input type="checkbox" id="fxAck">私は上記に掲載されている医師本人です。</label>
+      <div id="fxMsg"></div>
+      <div class="fx-actions"><button type="button" class="btn" data-close>キャンセル</button><button class="btn primary" type="submit" id="fxGo">${SITE.api?'確認メールを送る':'メールで依頼する'}</button></div>
+      <p class="small">メールアドレスはご本人確認とこのご依頼についてのご連絡にだけ使い、サイトには掲載しません。${SITE.email?`フォームがうまく使えない場合は <a href="${esc(mailto('全国専門医アトラス 掲載の停止・訂正のご依頼',['医師のお名前: '+x[0],'所属施設: '+f.n,'ご依頼の内容: ']))}">${esc(SITE.email)}</a> へご連絡ください。`:''}</p>
+    </form>`;
+    const fm=$('#fxForm'),hint=$('#fxHint'),msg=$('#fxMsg');let toFi=null;
+    const act=()=>fm.querySelector('input[name=act]:checked').value;
+    function upd(){const a=act();fm.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==a);
+      const m=$('#fxMail').value.trim(),ok=m&&(domOK(m,f.u)||(a==='move'&&toFi!==null&&domOK(m,F[toFi].u)));
+      hint.className='fx-hint'+(ok?' ok':'');
+      if(ok)hint.textContent='✓ 所属施設のメールアドレスです。確認後すぐに反映されます。';
+      else if(a==='delete')hint.textContent=dom?`所属施設のメール（@${dom}）がおすすめですが、ほかのメールアドレスでも確認後すぐに反映されます。`:'確認メールを受け取れるアドレスを入力してください。確認後すぐに反映されます。';
+      else if(a==='other')hint.textContent='確認後、内容を見て対応します。';
+      else hint.textContent=dom?`所属施設のメール（@${dom}${a==='move'?' または移動先の施設のメール':''}）で確認すると、すぐに反映されます。それ以外のアドレスでは、内容を確認してから反映します。`:(a==='move'?'移動先の施設のメールで確認すると、すぐに反映されます。':'')+'施設のメールで確認できない場合は、内容を確認してから反映します。'}
+    function search(){const q=nz($('#fxTo').value),res=$('#fxRes');if(q.length<2){res.innerHTML='';return}
+      const hit=F.filter(g=>g.id!==fi&&nz(g.n).includes(q)).sort((a,b)=>(b.p===f.p)-(a.p===f.p)||a.n.length-b.n.length).slice(0,8);
+      res.innerHTML=hit.length?hit.map(g=>`<button type="button" data-to="${g.id}" aria-pressed="${g.id===toFi}">${esc(g.n)}<small>${esc(g.a)}</small></button>`).join(''):'<div class="fx-hint">見つかりません。「一覧にない施設に移った」を選んで入力してください。</div>'}
+    fm.addEventListener('change',upd);$('#fxMail').addEventListener('input',upd);
+    $('#fxTo').addEventListener('input',()=>{toFi=null;search();upd()});
+    $('#fxRes').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;toFi=+b.dataset.to;$('#fxTo').value=F[toFi].n;search();upd()});
+    $('#fxNotIn').addEventListener('change',e=>{$('#fxToText').hidden=!e.target.checked;if(e.target.checked)toFi=null;upd()});
+    upd();
+    fm.addEventListener('submit',async e=>{e.preventDefault();
+      const a=act(),mail=$('#fxMail').value.trim(),say=(t,ok)=>{msg.innerHTML=`<div class="fx-msg ${ok?'ok':'ng'}">${esc(t)}</div>`};
+      const notIn=$('#fxNotIn').checked;
+      if(a==='move'&&toFi===null&&!(notIn&&$('#fxToText').value.trim()))return say('移動先の施設を一覧から選ぶか、「一覧にない施設に移った」を選んで入力してください。');
+      if(a==='rename'&&!$('#fxName').value.trim())return say('正しいお名前を入力してください。');
+      if(a==='other'&&!$('#fxNote').value.trim())return say('ご依頼の内容を入力してください。');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return say('メールアドレスを確認してください。');
+      if(!$('#fxAck').checked)return say('ご本人であることの確認にチェックを入れてください。');
+      const req={op:'request',fi,facName:f.n,name:x[0],action:a,email:mail,ack:true,hp:$('#fxHp').value,
+        toFi:a==='move'&&!notIn?toFi:null,toName:a==='move'&&toFi!==null&&!notIn?F[toFi].n:'',toText:a==='move'&&notIn?$('#fxToText').value.trim():'',
+        newName:a==='rename'?$('#fxName').value.trim():'',note:a==='other'?$('#fxNote').value.trim():''};
+      if(!SITE.api){const l=OPTS.find(o=>o[0]===a)[1];
+        location.href=mailto('全国専門医アトラス 掲載の停止・訂正のご依頼',['医師のお名前: '+x[0],'所属施設: '+f.n+'（'+f.a+'）','ご依頼: '+l,
+          req.toName?'移動先: '+req.toName:req.toText?'移動先: '+req.toText:'',req.newName?'正しいお名前: '+req.newName:'',req.note?'内容: '+req.note:'','ご連絡先: '+mail].filter(Boolean));
+        return say('メールソフトが開きます。そのまま送信してください。',true)}
+      const go=$('#fxGo');go.disabled=true;go.textContent='送信しています…';
+      try{const r=await fetch(SITE.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(req)});const j=await r.json();
+        if(j.ok){fm.innerHTML=`<div class="fx-msg ok">${esc(j.message)}</div><p class="small">メールが届かない場合は、迷惑メールのフォルダもご確認ください。</p><div class="fx-actions"><button type="button" class="btn primary" data-close>閉じる</button></div>`;return}
+        say(j.message||'送信できませんでした。')}
+      catch(err){say('送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。')}
+      go.disabled=false;go.textContent='確認メールを送る'});
+    open();
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b||state.sel===null)return;openFix(state.sel,+b.dataset.fix)});
+  // 確認メールのリンクから来たとき
+  const rq=new URLSearchParams(location.search).get('rq');
+  if(rq&&SITE.api){
+    title.textContent='ご依頼の確定';
+    body.innerHTML=`<p style="margin-top:12px">掲載の訂正・削除のご依頼を確定します。ご本人からのご依頼であれば、下のボタンを押してください。</p><div id="cfMsg"></div><div class="fx-actions"><button type="button" class="btn" data-close>閉じる</button><button type="button" class="btn primary" id="cfGo">依頼を確定する</button></div>`;
+    $('#cfGo').onclick=async()=>{const b=$('#cfGo');b.disabled=true;b.textContent='確定しています…';
+      try{const j=await (await fetch(SITE.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'confirm',token:rq})})).json();
+        $('#cfMsg').innerHTML=`<div class="fx-msg ${j.ok?'ok':'ng'}">${esc(j.message||'確定できませんでした。')}</div>`;if(j.ok){b.remove();history.replaceState(null,'',location.pathname+location.hash)}else{b.disabled=false;b.textContent='依頼を確定する'}}
+      catch(err){$('#cfMsg').innerHTML='<div class="fx-msg ng">通信できませんでした。もう一度お試しください。</div>';b.disabled=false;b.textContent='依頼を確定する'}};
+    open();
+  }
 })();
 docsP.then(det=>{det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2],x[3]]);f.s+=' '+f.d.map(x=>x[0].replace(/\s/g,'')+' '+x[1]).join(' ').toLowerCase()});docsReady=true;if(state.q)refresh()});
 })().catch(e=>{const l=document.getElementById('loading');if(l)l.textContent='データを読み込めませんでした。ページを再読み込みしてください。';console.error(e)});
