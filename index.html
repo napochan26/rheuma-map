@@ -8,7 +8,7 @@
 <title>専門医マップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=IBM+Plex+Mono:wght@500&display=swap&text=%E5%B0%82%E9%96%80%E5%8C%BB%E3%83%9E%E3%83%83%E3%83%970123456789%2C%E2%80%93" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /* required styles */
 
@@ -695,9 +695,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --sea:#D5E4EA; --land:#FFFFFF; --border:#9FB2B1; --muni:#C9D5D4; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
   --s-rheum:#0B6A73; --s-resp:#C8502A; --s-sogo:#6B4FB3; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
   --gold:#A77C14;
-  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
-  --f-data:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --f-data:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;
   --shadow:0 1px 2px rgba(22,37,45,.06),0 8px 24px rgba(22,37,45,.08);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -716,7 +716,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 html,body{height:100%;margin:0}
 img{max-width:100%}[hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.6;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.65;font-weight:500;overflow:hidden;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -726,7 +726,7 @@ header.bar{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:
   padding-block:10px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .mark{width:34px;height:34px;flex:none}
-.brand h1{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.04em;margin:0;line-height:1.2;white-space:nowrap}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:.06em;margin:0;line-height:1.2;white-space:nowrap}
 .brand small{display:block;font-family:var(--f-body);font-size:11px;color:var(--muted);letter-spacing:.08em;font-weight:500}
 .upd{margin-left:auto;display:grid;grid-template-columns:auto auto;column-gap:8px;row-gap:1px;align-items:baseline;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:11px;color:var(--muted);white-space:nowrap}
 .upd b{font-family:var(--f-data);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -770,6 +770,11 @@ select.pref{height:36px;border:1px solid var(--line);border-radius:8px;backgroun
 .docsec{padding:10px 20px 0;font-size:12px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:6px;letter-spacing:.04em}
 .docsec i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .stabtop{display:none}
+.ct{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:0 7px;border-radius:999px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);white-space:nowrap}
+.ct::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.certs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pin.cert{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--gold),0 1px 6px rgba(0,0,0,.3)}
+.legend .certkey{gap:5px}.legend .certkey b{width:11px;height:11px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--gold)}
 .reqbox{display:flex;flex-direction:column;gap:6px}
 .reqhead{display:flex;justify-content:space-between;align-items:center}
 .reqhead .lnk{font-size:12px}
@@ -946,6 +951,7 @@ dialog#about::backdrop{background:rgba(10,20,25,.45)}
         <div class="reqnote" id="reqNote" aria-live="polite"></div>
       </div>
       <label class="toggle"><input type="checkbox" id="sidoOnly"> 指導医が在籍する施設のみ</label>
+      <label class="toggle"><input type="checkbox" id="certOnly"> 学会の認定施設（教育・研修施設）のみ</label>
     </div>
     <div class="summary"><span><b id="nRes">0</b> 施設</span>
       <label>並び順 <select id="sort" aria-label="並び順"><option value="count">専門医の多い順</option><option value="name">施設名順</option><option value="near">地図の中心から近い順</option></select></label></div>
@@ -1004,15 +1010,16 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612030307').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612030307')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612030322').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612030322')).then(r=>r.json());
 const data=await dataP;
 const FALLBACK=['--s-x1','--s-x2'];
 // QUALS = every qualification (bit i of a doctor's mask). SPECS = the ones with workplaces on the map (tabs).
 const QUALS=data.specs.map((sp,i)=>Object.assign(sp,{i,bit:1<<i,v:css('--s-'+sp.k)?'--s-'+sp.k:FALLBACK[i%2]}));
 const SPECS=QUALS.filter(q=>!q.extra);
 const MAPMASK=SPECS.reduce((a,s)=>a|s.bit,0);
-const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
+const CERTS=data.certs||[];
+const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
 const md=s=>s.replace(/^\d+年/,'');
 const bits=m=>{let n=0;for(;m;m&=m-1)n++;return n};
 let docsReady=false;
@@ -1021,7 +1028,7 @@ let docsReady=false;
 const saved=store.get('smap')||{};
 const fromHash=location.hash.slice(1);
 const okSpec=k=>k==='all'||SPECS.some(s=>s.k===k);
-const state={q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k))),sido:false,inView:true,sort:'count',sel:null,limit:60};
+const state={q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k))),sido:false,cert:false,inView:true,sort:'count',sel:null,limit:60};
 const act=()=>state.spec==='all'?SPECS:SPECS.filter(s=>s.k===state.spec);
 const shownMask=()=>act().reduce((a,s)=>a|s.bit,0);
 const reqMask=()=>QUALS.filter(q=>state.req.has(q.k)).reduce((a,q)=>a|q.bit,0)|(state.spec==='all'?0:shownMask());
@@ -1031,6 +1038,9 @@ function count(f){const SM=shownMask(),RM=reqMask();let n=0,sd=0;const sc=SPECS.
   for(const [m,d,c] of f.cb){if(!personOK(m,SM,RM))continue;n+=c;if(d&SM)sd+=c;SPECS.forEach((s,j)=>{if(m&s.bit&SM)sc[j]+=c})}
   f._n=n;f._sd=sd;f._sc=sc;return n}
 const cntOf=f=>f._n,sdOf=f=>f._sd;
+// certifications relevant to the specialties shown
+function certsAt(f){const ks=act().map(s=>s.k);return f.ct.map(i=>CERTS[i]).filter(c=>ks.includes(c.spec))}
+const certTags=f=>certsAt(f).map(c=>`<span class="ct" title="${esc(c.society)}の認定">${esc(c.label)}</span>`).join('');
 function specsAt(f){return SPECS.filter((s,j)=>f._sc[j]>0)}
 const specCnt=(f,s)=>f._sc[SPECS.indexOf(s)];
 const people=k=>F.reduce((a,f)=>a+f.cb.reduce((b,[m,d,c])=>b+(k==='all'?(m&MAPMASK?c:0):(m&QUALS.find(q=>q.k===k).bit?c:0)),0),0);
@@ -1078,12 +1088,12 @@ function setSpec(k){
   $('#updBox').title='サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、');
   const lg=$('#legend');lg.innerHTML=a.map(s=>`<span style="--c:var(${s.v})"><i></i>${esc(s.label)}</span>`).join('')+
     (a.length>1?`<span><i style="background:${mixBg()}"></i>両方が在籍</span>`:'')+
-    `<span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`;
+    `<span class="certkey"><b></b>金の縁 = 学会の認定施設</span><span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`;
   document.documentElement.style.setProperty('--clc',a.length>1?'var(--cl)':`var(${a[0].v})`);
   refresh(true);if(state.sel!=null)reselect();
 }
 $('#srcList').innerHTML=QUALS.map(s=>`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`).join('、');
-$('#srcDlg').innerHTML=QUALS.map(s=>`<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。この名簿には勤務先が載っていないため、地図上の医師のうち氏名と都道府県が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`).join('');
+$('#srcDlg').innerHTML=QUALS.map(s=>`<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。この名簿には勤務先が載っていないため、地図上の医師のうち氏名と都道府県が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`).join('')+CERTS.filter(c=>c.src).map(c=>`<li>認定施設：${esc(c.society)}「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}）。施設名・所在地をもとに地図上の医療機関と自動で照合しているため、一部の施設は表示されないことがあります${c.spec==='resp'?'。呼吸器は専門研修の「基幹施設」「連携施設」「特別連携施設」を表示しています':''}</li>`).join('');
 $('#specNames').textContent=SPECS.map(s=>s.label).join('・');
 
 // map
@@ -1196,11 +1206,12 @@ function pinBg(f){const a=specsAt(f);if(a.length===1)return COL[a[0].k];const to
 // Circle area grows with the number of specialists (1 → 19px, 10 → 30px, 40 → 47px).
 function pinSize(n){return Math.round(14+5.2*Math.sqrt(n))}
 function pinIcon(f,sel){const n=cntOf(f),sz=pinSize(n),fs=Math.max(10,Math.round(sz*.4));
-  return L.divIcon({className:'',iconSize:[sz,sz],html:`<div class="pin${sel?' sel':''}" style="width:${sz}px;height:${sz}px;font-size:${fs}px;background:${pinBg(f)};text-shadow:0 0 2px rgba(0,0,0,.35)">${n}</div>`})}
+  return L.divIcon({className:'',iconSize:[sz,sz],html:`<div class="pin${sel?' sel':''}${certsAt(f).length?' cert':''}" style="width:${sz}px;height:${sz}px;font-size:${fs}px;background:${pinBg(f)};text-shadow:0 0 2px rgba(0,0,0,.35)">${n}</div>`})}
 
 function matches(f){
   if(!count(f))return false;
   if(state.sido&&!sdOf(f))return false;
+  if(state.cert&&!certsAt(f).length)return false;
   if(state.pref&&f.p!=state.pref)return false;
   if(state.q){const t=state.q.toLowerCase().replace(/\s+/g,' ').split(' ').filter(Boolean);if(!t.every(w=>f.s.includes(w)))return false}
   return true;
@@ -1230,7 +1241,9 @@ function renderList(){
     const sa=specsAt(f),n=cntOf(f),sd=sdOf(f);
     const tags=(state.spec==='all'?sa.map(s=>`<span class="tag s" style="--c:var(${s.v})">${esc(s.short)}</span>`):[]).concat(
       (state.spec==='rheum'?f.dl:[]).slice(0,4).map(d=>`<span class="tag">${esc(d)}</span>`));
+    const ctg=certTags(f);
     li.innerHTML=`<h3>${esc(f.n)}</h3><div class="addr">${esc(f.a)}</div>
+      ${ctg?`<div class="depts">${ctg}</div>`:''}
       ${tags.length?`<div class="depts">${tags.join('')}</div>`:''}
       ${sa.length>1?`<div class="count multi">${sa.map(s=>`<span class="sc" style="--c:var(${s.v})">${esc(s.short)}<b>${specCnt(f,s)}</b></span>`).join('')}${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`
         :`<div class="count"><b>${n}</b><span>専門医</span>${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`}`;
@@ -1255,7 +1268,7 @@ async function select(id,fly){
   const el=$('#detail');el.hidden=false;if(innerWidth<=860&&fly)window.scrollTo({top:0,behavior:'smooth'});
   if(!docsReady){el.innerHTML='<header><h2>'+esc(f.n)+'</h2><div class="meta">医師情報を読み込んでいます…</div></header>';await docsP;if(state.sel!==id)return}
   const sa=specsAt(f),SM=shownMask(),RM=reqMask(),docs=f.d.filter(x=>personOK(x[2],SM,RM)),n=cntOf(f),sd=sdOf(f);
-  el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>
+  el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップ</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Apple マップ</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>経路を調べる</a>
    ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>施設のサイト</a>`:''}</div></header>
    ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="専門医の種類"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">すべて<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
@@ -1276,6 +1289,7 @@ $('#pref').onchange=e=>{state.pref=e.target.value;refresh();
   if(state.pref)zoomPref();else map.setView([36.5,137.5],5)};
 function zoomPref(){if(!prefLayer)return;const lyr=prefLayer.getLayers().find(l=>l.feature.properties.id==state.pref);if(lyr)map.fitBounds(lyr.getBounds(),{padding:[20,20]})}
 $('#sidoOnly').onchange=e=>{state.sido=e.target.checked;refresh()};
+$('#certOnly').onchange=e=>{state.cert=e.target.checked;refresh()};
 $('#inView').onchange=e=>{state.inView=e.target.checked;renderList()};
 $('#sort').onchange=e=>{state.sort=e.target.value;renderList()};
 let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView||state.sort==='near'){state.limit=60;renderList()}},120)});
