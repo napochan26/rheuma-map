@@ -4,7 +4,8 @@
  * 流れ
  *  1. サイトのフォームから依頼が届く（op=request）→ 名簿と照合し、確認メールを送る
  *  2. 医師がメール内のリンクを開き「依頼を確定する」を押す（op=confirm）
- *  3. 自動反映できる依頼は GitHub に送り、数分でサイトに反映される
+ *  3. 自動反映できる依頼は「反映待ち」になり、GitHub Actions が10分ごとに取りに来てサイトに反映する
+ *     （GitHub 側から取りに来る方式なので、トークンなどの鍵の設定は不要）
  *     自動反映できない依頼は運営者にメールで知らせる（承認リンク付き）
  *  すべての申請はこのスプレッドシートの「申請歴」シートに記録する。
  *
@@ -13,9 +14,7 @@
  *  - 所属先の変更・氏名の訂正：所属施設（または移動先の施設）のドメインのメールで確認できた場合に反映
  *  - その他・一覧にない施設への変更：運営者に知らせる
  *
- * スクリプト プロパティ（プロジェクトの設定 → スクリプト プロパティ）
- *  GITHUB_TOKEN  … GitHub の fine-grained トークン（rheuma-map の Contents: Read and write）
- *  ※ そのほか ADMIN_KEY は setup() が自動で作る
+ * スクリプト プロパティ ADMIN_KEY（運営者用リンクの鍵）は setup() が自動で作る
  */
 
 const CONFIG = {
@@ -55,7 +54,7 @@ function setup() {
   // 権限の確認のため、各サービスに一度触れておく
   MailApp.getRemainingDailyQuota();
   UrlFetchApp.fetch(CONFIG.SITE_URL + 'requests/overrides.json', { muteHttpExceptions: true });
-  Logger.log('準備ができました。GITHUB_TOKEN: ' + (pr.getProperty('GITHUB_TOKEN') ? '設定済み' : '未設定'));
+  Logger.log('準備ができました。');
 }
 
 /* ---------- サイトからの依頼 ---------- */
@@ -68,7 +67,7 @@ function doPost(e) {
     else out = { ok: false, message: '不正な依頼です。' };
   } catch (err) {
     console.error(err && err.stack || err);
-    try { MailApp.sendEmail({ to: CONFIG.CONTACT, name: CONFIG.SITE_NAME + ' 受付', subject: '【アトラス】受付でエラーが起きました', body: String(err && err.stack || err) + '\n\nGitHub のトークンの期限切れなどが考えられます。設定手順の「うまくいかないとき」をご覧ください。' }); } catch (e2) {}
+    try { MailApp.sendEmail({ to: CONFIG.CONTACT, name: CONFIG.SITE_NAME + ' 受付', subject: '【アトラス】受付でエラーが起きました', body: String(err && err.stack || err) + '' }); } catch (e2) {}
     out = { ok: false, message: '受付でエラーが起きました。時間をおいてもう一度お試しいただくか、メールでご連絡ください。' };
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
@@ -78,6 +77,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (!p.op) return page('受付窓口は稼働中です。');
+  if (p.op === 'queue') return queue();
   if (p.k !== PropertiesService.getScriptProperties().getProperty('ADMIN_KEY')) return page('リンクが正しくありません。');
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -89,9 +89,8 @@ function doGet(e) {
       const payload = JSON.parse(sh.getRange(r, C.payload).getValue() || 'null');
       if (!payload) return page('この依頼は自動では反映できません。内容を確認して、Claude に反映を依頼してください。');
       payload.level = 'admin';
-      dispatch(payload);
-      setRow(sh, r, { '状態': '反映依頼済', '反映日時': new Date(), 'メモ': '運営者が承認' });
-      return page('承認しました。数分でサイトに反映されます。');
+      setRow(sh, r, { '状態': '反映待ち', 'payload': JSON.stringify(payload), 'メモ': '運営者が承認' });
+      return page('承認しました。30分ほどでサイトに反映されます。');
     }
     if (p.op === 'reject') {
       setRow(sh, r, { '状態': '却下', 'メモ': '運営者が却下' });
@@ -174,7 +173,7 @@ function handleRequest(q) {
         '', '依頼番号: ' + id, '施設: ' + fac.n, 'ご依頼: ' + ACT[action] + (detail ? '\n' + detail : ''), '',
         'ご本人からのご依頼であれば、' + CONFIG.TOKEN_HOURS + '時間以内に次のリンクを開き「依頼を確定する」を押してください。',
         link, '',
-        auto ? '確定後、通常は数分でサイトに反映されます。' : '確定後、内容を確認のうえ反映します。',
+        auto ? '確定後、通常30分ほどでサイトに反映されます。' : '確定後、内容を確認のうえ反映します。',
         '', 'お心当たりのない場合は、このメールを破棄してください。依頼は確定されません。',
         'ご不明な点は、このメールにご返信ください。', '', '― ' + CONFIG.SITE_NAME, CONFIG.SITE_URL,
       ].join('\n'),
@@ -201,10 +200,9 @@ function handleConfirm(q) {
     const auto = !row[C['メモ'] - 1];
     setRow(sh, r, { '確認日時': new Date() });
     if (auto && payload) {
-      dispatch(payload);
-      setRow(sh, r, { '状態': '反映依頼済', '反映日時': new Date() });
-      notifyAdmin(row, '自動で反映しました', null);
-      return { ok: true, id, status: 'applied', message: 'ご本人確認ができました。通常は数分〜10分ほどでサイトに反映されます（依頼番号 ' + id + '）。' };
+      setRow(sh, r, { '状態': '反映待ち' });
+      notifyAdmin(row, '自動で反映します', null);
+      return { ok: true, id, status: 'applied', message: 'ご本人確認ができました。通常30分ほどでサイトに反映されます（依頼番号 ' + id + '）。' };
     }
     setRow(sh, r, { '状態': '要確認' });
     notifyAdmin(row, '確認をお願いします', payload ? id : null);
@@ -222,24 +220,23 @@ function syncResults() {
   const vals = sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues();
   vals.forEach((v, k) => {
     const o = log[v[C['依頼番号'] - 1]];
-    if (o && v[C['状態'] - 1] === '反映依頼済') {
+    if (o && v[C['状態'] - 1] === '反映待ち') {
       const msg = { applied: '反映しました', already: 'すでに反映済み', none: '該当なし（すでに掲載なし）', not_found: '該当の掲載が見つかりません', target_not_found: '移動先の施設が見つかりません' }[o.result] || o.result;
-      setRow(sh, k + 2, { '状態': o.result === 'applied' || o.result === 'already' || o.result === 'none' ? '反映済' : '要確認', '反映結果': msg + '（' + o.applied + '）' });
+      setRow(sh, k + 2, { '状態': o.result === 'applied' || o.result === 'already' || o.result === 'none' ? '反映済' : '要確認', '反映日時': o.applied, '反映結果': msg });
     }
   });
 }
 
 /* ---------- 補助 ---------- */
-function dispatch(payload) {
-  const tok = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-  if (!tok) throw new Error('GITHUB_TOKEN が未設定です');
-  const p = JSON.parse(JSON.stringify(payload));
-  const r = UrlFetchApp.fetch('https://api.github.com/repos/' + CONFIG.REPO + '/dispatches', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-    payload: JSON.stringify({ event_type: 'listing-request', client_payload: p }),
-  });
-  if (r.getResponseCode() !== 204) throw new Error('GitHub への送信に失敗: ' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 200));
+// GitHub Actions が取りに来る「反映待ち」の一覧（氏名はハッシュのみ。公開されても差し支えない内容）
+function queue() {
+  const sh = sheet(), out = [];
+  if (sh.getLastRow() > 1) {
+    sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues().forEach(v => {
+      if (v[C['状態'] - 1] === '反映待ち' && v[C.payload - 1] && new Date() - new Date(v[0]) < 30 * 864e5) out.push(JSON.parse(v[C.payload - 1]));
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ items: out })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function notifyAdmin(row, what, approveId) {
@@ -250,7 +247,7 @@ function notifyAdmin(row, what, approveId) {
     '医師名: ' + row[C['医師名'] - 1], '施設: ' + row[C['施設'] - 1] + '（' + row[C['都道府県'] - 1] + '）',
     '内容: ' + (row[C['依頼内容'] - 1] || '（なし）'), 'メール: ' + row[C['メールアドレス'] - 1], '',
   ];
-  if (what !== '自動で反映しました') {
+  if (what !== '自動で反映します') {
     if (approveId) lines.push('反映する: ' + url + '?op=approve&id=' + approveId + '&k=' + k, '却下する: ' + url + '?op=reject&id=' + approveId + '&k=' + k);
     else lines.push('この依頼は自動では反映できません。内容を確認して、Claude に反映を依頼してください。');
   }

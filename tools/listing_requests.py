@@ -1,7 +1,8 @@
 """掲載の訂正・削除依頼を map.json / doctors.json に反映するツール。
 
 使い方
-  python3 tools/listing_requests.py add      # GitHub Actions から呼ぶ（GITHUB_EVENT_PATH の client_payload を登録して反映）
+  python3 tools/listing_requests.py pull     # GitHub Actions から呼ぶ（受付窓口の「反映待ち」を取ってきて反映）
+  python3 tools/listing_requests.py add      # repository_dispatch の client_payload を登録して反映
   python3 tools/listing_requests.py apply    # requests/overrides.json の内容をすべて反映し直す（データ再作成後に実行）
 
 - requests/overrides.json  … 反映済みの依頼（再作成したデータにも毎回かけ直す）。氏名は平文で残さずハッシュで持つ。
@@ -169,29 +170,59 @@ def validate(p):
     return it
 
 
+def add_items(payloads):
+    """依頼（payload の一覧）を登録して反映する。登録済みの依頼番号は飛ばす。戻り値は新しく登録した件数。"""
+    ov = load(OV, {'version': 1, 'items': []})
+    have = {x['id'] for x in ov['items']}
+    new = []
+    for p in payloads:
+        try:
+            it = validate(p)
+        except ValueError as e:
+            print('受け付けられない依頼を飛ばしました:', e)
+            continue
+        if it['id'] in have:
+            continue
+        have.add(it['id'])
+        new.append(it)
+    if not new:
+        print('新しい依頼はありません')
+        return 0
+    D = Data(ROOT)
+    for old in ov['items']:          # 以前の依頼もかけ直してから今回分を反映する（順番を保つ）
+        apply_one(D, old)
+    with open(LOG, 'a', encoding='utf-8') as fh:
+        for it in new:
+            it['applied'] = now()
+            res, n = apply_one(D, it)
+            ov['items'].append(it)
+            entry = {'id': it['id'], 'received': it.get('received'), 'applied': it['applied'], 'action': it['action'],
+                     'level': it.get('level'), 'facility': it['fac'].get('n'), 'name_h': it['name_h'], 'result': res, 'changed': n}
+            if it['action'] == 'move':
+                entry['to'] = it['to'].get('n')
+            fh.write(json.dumps(entry, ensure_ascii=False) + '\n')
+            print(f"{it['id']}: {it['action']} → {res}（{n}件）")
+    D.save()
+    dump(OV, ov)
+    return len(new)
+
+
 def cmd_add():
     ev = load(os.environ['GITHUB_EVENT_PATH'], {})
-    it = validate(ev.get('client_payload'))
-    ov = load(OV, {'version': 1, 'items': []})
-    if any(x['id'] == it['id'] for x in ov['items']):
-        print('この依頼はすでに登録済みです:', it['id'])
+    add_items([ev.get('client_payload')])
+
+
+def cmd_pull():
+    """受付窓口（Google Apps Script）から「反映待ち」の依頼を取ってきて反映する。"""
+    import urllib.request
+    cfg = load(os.path.join(ROOT, 'requests', 'config.json'), {})
+    url = cfg.get('gas_url')
+    if not url:
+        print('受付窓口の URL が未設定です（requests/config.json）')
         return
-    it['applied'] = now()
-    D = Data(ROOT)
-    # 以前の依頼もかけ直してから今回分を反映する（順番を保つ）
-    for old in ov['items']:
-        apply_one(D, old)
-    res, n = apply_one(D, it)
-    D.save()
-    ov['items'].append(it)
-    dump(OV, ov)
-    entry = {'id': it['id'], 'received': it.get('received'), 'applied': it['applied'], 'action': it['action'],
-             'level': it.get('level'), 'facility': it['fac'].get('n'), 'name_h': it['name_h'], 'result': res, 'changed': n}
-    if it['action'] == 'move':
-        entry['to'] = it['to'].get('n')
-    with open(LOG, 'a', encoding='utf-8') as fh:
-        fh.write(json.dumps(entry, ensure_ascii=False) + '\n')
-    print(f"{it['id']}: {it['action']} → {res}（{n}件）")
+    with urllib.request.urlopen(url + ('&' if '?' in url else '?') + 'op=queue', timeout=60) as r:
+        items = json.loads(r.read().decode('utf-8')).get('items', [])
+    add_items(items)
 
 
 def cmd_apply(root=ROOT):
@@ -210,6 +241,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'add':
         cmd_add()
+    elif cmd == 'pull':
+        cmd_pull()
     elif cmd == 'apply':
         cmd_apply(sys.argv[2] if len(sys.argv) > 2 else ROOT)
     else:

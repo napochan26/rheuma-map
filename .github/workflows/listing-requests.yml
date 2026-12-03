@@ -1,5 +1,6 @@
 # 掲載の訂正・削除依頼を自動で反映する
-# - repository_dispatch(listing-request): 受付窓口（Google Apps Script）から本人確認済みの依頼が届いたとき
+# - schedule: 10分ごとに受付窓口（Google Apps Script）の「反映待ち」を取りに行く（requests/config.json の gas_url）
+# - repository_dispatch(listing-request): 本人確認済みの依頼を直接送る場合（任意）
 # - push: 名簿データ（map.json / doctors.json）を作り直して上書きしたとき、過去の依頼をかけ直す
 # 個人情報をログに出さないため、依頼の中身は表示しない。
 name: listing-requests
@@ -10,11 +11,14 @@ on:
   push:
     branches: [main]
     paths: [map.json, doctors.json]
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
   pages: write
+  actions: write
 
 concurrency:
   group: listing-requests
@@ -34,6 +38,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             python3 tools/listing_requests.py add
+          elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 tools/listing_requests.py pull
+            python3 tools/listing_requests.py apply
           else
             python3 tools/listing_requests.py apply
           fi
@@ -44,8 +51,9 @@ jobs:
           git config user.name "atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A map.json doctors.json index.html requests/
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            MSG="掲載の訂正・削除依頼を反映 (${{ github.event.client_payload.id }})"
+          if [ "${{ github.event_name }}" != "push" ]; then
+            IDS=$(git diff --cached -U0 requests/log.jsonl | grep -o '"id": "R[^"]*"' | cut -d'"' -f4 | paste -sd, -)
+            MSG="掲載の訂正・削除依頼を反映 (${IDS})"
           else
             MSG="名簿データの更新に過去の訂正・削除依頼をかけ直し"
           fi
@@ -58,3 +66,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null && echo "requested"
+      # 公開リポジトリの定期実行は60日間動きがないと止まるため、毎回有効化し直しておく
+      - name: 定期実行を維持
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/listing-requests.yml/enable" >/dev/null
