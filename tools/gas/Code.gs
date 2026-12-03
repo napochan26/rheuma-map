@@ -68,6 +68,7 @@ function doPost(e) {
     else out = { ok: false, message: '不正な依頼です。' };
   } catch (err) {
     console.error(err && err.stack || err);
+    try { MailApp.sendEmail({ to: CONFIG.CONTACT, name: CONFIG.SITE_NAME + ' 受付', subject: '【アトラス】受付でエラーが起きました', body: String(err && err.stack || err) + '\n\nGitHub のトークンの期限切れなどが考えられます。設定手順の「うまくいかないとき」をご覧ください。' }); } catch (e2) {}
     out = { ok: false, message: '受付でエラーが起きました。時間をおいてもう一度お試しいただくか、メールでご連絡ください。' };
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
