@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
+<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
 <title>全国専門医アトラス</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -693,7 +693,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#F3F5F4; --surface:#FFFFFF; --ink:#16252D; --muted:#5B6B72; --line:#DCE3E2;
   --accent:#0B6A73; --accent-ink:#FFFFFF; --accent-soft:#E2F0EF;
   --sea:#D5E4EA; --land:#FFFFFF; --border:#9FB2B1; --muni:#C9D5D4; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
-  --s-rheum:#0B6A73; --s-resp:#C8502A; --s-sogo:#6B4FB3; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
+  --s-rheum:#0B6A73; --s-resp:#C8502A; --s-diab:#A8326E; --s-sogo:#6B4FB3; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
   --gold:#A77C14; --fn:#2F5D8A;
   --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
   --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
@@ -704,13 +704,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
 
 html,body{height:100%;margin:0}
@@ -757,7 +757,7 @@ select.pref{height:36px;border:1px solid var(--line);border-radius:8px;backgroun
 .stab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 4px;border:0;border-radius:9px;background:none;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;line-height:1.3;transition:background .15s,color .15s}
 .stab .t{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .stab i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.stab i.mix{background:conic-gradient(var(--s-rheum) 0 50%,var(--s-resp) 50% 100%)}
+
 .stab .n{font-family:var(--f-data);font-size:11px;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
 .stab:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent)}
 .stab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,37,45,.1),0 0 0 1.5px var(--c,var(--ink)) inset}
@@ -969,7 +969,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
     <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-      <span>サイト更新</span><b id="updSite">2026年12月3日</b>
+      <span>サイト更新</span><b id="updSite">2026年12月5日</b>
       <span>名簿取得</span><b id="updData"></b>
     </div>
     <div class="stats">
@@ -1074,8 +1074,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612030510').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612030510')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612050418').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612050418')).then(r=>r.json());
 const data=await dataP;
 const FALLBACK=['--s-x1','--s-x2'];
 // QUALS = every qualification (bit i of a doctor's mask). SPECS = the ones with workplaces on the map (tabs).
@@ -1116,8 +1116,8 @@ const people=k=>F.reduce((a,f)=>a+f.cb.reduce((b,[m,d,c])=>b+(k==='all'?(m&MAPMA
 PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=p;$('#pref').append(o)});
 
 // specialty tabs
-const mixBg=()=>SPECS.length===2?`conic-gradient(var(${SPECS[0].v}) 0 50%,var(${SPECS[1].v}) 50% 100%)`:'var(--cl)';
-const TABS=[{k:'all',label:'すべて',docs:people('all')},...SPECS.map(s=>({k:s.k,label:s.label,v:s.v,docs:people(s.k)}))];
+const mixBg=()=>SPECS.length>1?`conic-gradient(${SPECS.map((s,i)=>`var(${s.v}) ${i*100/SPECS.length}% ${(i+1)*100/SPECS.length}%`).join(',')})`:'var(--cl)';
+const TABS=[{k:'all',label:'すべて',docs:people('all')},...SPECS.map(s=>({k:s.k,label:SPECS.length>2?s.short:s.label,v:s.v,docs:people(s.k)}))];
 $('#stabs').style.setProperty('--n',TABS.length);
 const stabHome=$('#stabs').parentElement,stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el)}else if(el.parentElement!==stabHome)stabHome.prepend(el)}
@@ -1154,7 +1154,7 @@ function setSpec(k){
   $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):s.asof)).join('／');
   $('#updBox').title='サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、');
   const lg=$('#legend');lg.innerHTML=a.map(s=>`<span style="--c:var(${s.v})"><i></i>${esc(s.label)}</span>`).join('')+
-    (a.length>1?`<span><i style="background:${mixBg()}"></i>両方が在籍</span>`:'')+
+    (a.length>1?`<span><i style="background:${mixBg()}"></i>複数が在籍</span>`:'')+
     `<span class="certkey"><b></b>金の縁 = 学会の認定施設</span><span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`;
   document.documentElement.style.setProperty('--clc',a.length>1?'var(--cl)':`var(${a[0].v})`);
   refresh(true);if(state.sel!=null)reselect();
@@ -1329,7 +1329,7 @@ function renderList(){
 function updateStats(){
   $('#sFac').textContent=filtered.length.toLocaleString();
   $('#sDoc').textContent=filtered.reduce((s,f)=>s+cntOf(f),0).toLocaleString();
-  $('#sSido').textContent=filtered.reduce((s,f)=>s+sdOf(f),0).toLocaleString();
+  $('#sSido').textContent=act().every(s=>s.noSido)?'—':filtered.reduce((s,f)=>s+sdOf(f),0).toLocaleString();
 }
 function refresh(redraw){state.limit=60;filtered=F.filter(matches);updateStats();if(redraw!==false)drawMarkers();renderList()}
 
