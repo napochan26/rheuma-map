@@ -1061,7 +1061,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <p class="small">学会の名簿そのものの変更は、各学会の事務局へお問い合わせください。</p></section>
     <section data-i18n="disc"><h3>免責事項</h3>
       <ul><li>位置は住所から自動で推定しているため、実際の場所とずれることがあります。</li><li>在籍状況、外来日、診療内容、紹介状の要否などは、受診前に各医療機関へ直接ご確認ください。</li><li>掲載内容の正確性には努めていますが、本サイトの利用によって生じた損害について運営者は責任を負いかねます。</li><li>病状や治療についての判断は、必ず医師にご相談ください。</li></ul></section>
-    <section data-i18n="mapsec"><h3>地図データ</h3><p id="mapcredit"></p></section>
+    <section data-i18n="mapsec"><h3>地図データ</h3><p id="mapcredit"></p><p class="small">ローマ字の地名検索：<a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 住所データ</a>（国土交通省「位置参照情報」をもとに作成、CC BY 4.0）を加工して作成</p></section>
   </div>
 </dialog>
 
@@ -1094,7 +1094,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
     'うち指導医':['instructors','其中指导医'],
     'このサイトについて':['About','关于本站'],
     '専門医の種類':['Specialty','专科类别'],
-    '病院名・市区町村・医師名で検索':['Hospital, city or doctor (in Japanese)','按医院名称、市区町村或医生姓名搜索'],
+    '病院名・市区町村・医師名で検索':['Hospital, city or area (e.g. Kawasaki)','按医院名称、市区町村（可用拼写如 Kawasaki）搜索'],
     'キーワード検索':['Keyword search','关键词搜索'],
     '検索語を消す':['Clear search','清除搜索'],
     '都道府県':['Prefecture','都道府县'],
@@ -1142,7 +1142,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
             '<h3>申请停止刊登・更正信息（退出）</h3><p><strong>医生本人</strong>可以通过机构详情中姓名旁的<strong>“更正・删除”</strong>按钮，申请删除信息、变更所属机构或更正姓名写法（表单为日文）。</p><ul><li>我们会向您填写的邮箱发送确认邮件以核实本人身份。</li><li><strong>删除信息</strong>在邮件确认后立即生效。</li><li><strong>变更所属机构・更正姓名</strong>如通过所属机构的邮箱（与机构网站相同的域名）确认则立即生效，否则经审核后生效。</li><li>申请和变更记录将被保存，以便日后核查。</li></ul><p>医疗机构提出的申请，或无法使用表单时，请将医生姓名、所属机构、申请内容和联系方式发送至以下邮箱。</p><div class="contact" id="contactBox"></div><p class="small">如需修改学会名单本身，请联系各学会事务局。</p>'],
     disc:['<h3>Disclaimer</h3><ul><li>Locations are estimated automatically from addresses and may be off.</li><li>Before visiting, please confirm with the facility whether the doctor is there, clinic days, services and whether a referral letter is needed.</li><li>We try to keep the information accurate, but the operator accepts no liability for any loss arising from use of this site.</li><li>Always consult a doctor about your condition and treatment.</li></ul>',
           '<h3>免责声明</h3><ul><li>位置根据地址自动推算，可能与实际位置有偏差。</li><li>医生是否在职、门诊日期、诊疗内容、是否需要转诊信等，请在就诊前直接向各医疗机构确认。</li><li>我们努力确保信息准确，但对于因使用本站而产生的任何损失，运营者不承担责任。</li><li>关于病情和治疗，请务必咨询医生。</li></ul>'],
-    mapsec:['<h3>Map data</h3><p id="mapcredit"></p>','<h3>地图数据</h3><p id="mapcredit"></p>'],
+    mapsec:['<h3>Map data</h3><p id="mapcredit"></p><p class="small">Romaji place-name search: processed from the <a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia Japanese address data</a> (based on MLIT location reference information, CC BY 4.0)</p>','<h3>地图数据</h3><p id="mapcredit"></p><p class="small">罗马字地名搜索：根据 <a href="https://github.com/geolonia/japanese-addresses" target="_blank" rel="noopener">Geolonia 日本地址数据</a>（基于国土交通省“位置参照信息”，CC BY 4.0）加工制作</p>'],
   };
   const FLAG={
     ja:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>',
@@ -1187,6 +1187,10 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const fd=s=>{if(!EN)return s;const m=/(\d+)年(\d+)月(\d+)日/.exec(s||'');return m?`${MON[m[2]-1]} ${+m[3]}, ${m[1]}`:s};
 const PREF_EN=["Hokkaido","Aomori","Iwate","Miyagi","Akita","Yamagata","Fukushima","Ibaraki","Tochigi","Gunma","Saitama","Chiba","Tokyo","Kanagawa","Niigata","Toyama","Ishikawa","Fukui","Yamanashi","Nagano","Gifu","Shizuoka","Aichi","Mie","Shiga","Kyoto","Osaka","Hyogo","Nara","Wakayama","Tottori","Shimane","Okayama","Hiroshima","Yamaguchi","Tokushima","Kagawa","Ehime","Kochi","Fukuoka","Saga","Nagasaki","Kumamoto","Oita","Miyazaki","Kagoshima","Okinawa"];
 const prefName=i=>T3(PREFS[i],PREF_EN[i],PREFS[i].replace('県','县'));
+// romaji place search: each facility knows its prefecture, municipality and town in romaji (e.g. "kanagawa ken kawasaki shi nakahara ku kosugimachi")
+const rz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-‐－,.、/()]/g,' ');
+const rv=s=>s.replace(/ou/g,'o').replace(/uu/g,'u').replace(/oo/g,'o').replace(/mm/g,'nm').replace(/mb/g,'nb').replace(/mp/g,'np');
+const PSUF=new Set(['shi','ku','ken','to','fu','cho','machi','mura','son','gun','city','ward','prefecture','pref','town','village','district']);
 const NUM=n=>n.toLocaleString(EN?'en-US':'ja-JP');
 // Site settings: fill in before public launch.
 // api: 訂正・削除依頼の受付窓口（Google Apps Script のウェブアプリ URL）。空のときはメールで受け付ける。
@@ -1195,8 +1199,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612060128').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612060128')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612060146').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612060146')).then(r=>r.json());
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1221,7 +1225,7 @@ const QUALS=data.specs.map((sp,i)=>Object.assign(sp,{i,bit:1<<i,v:css('--s-'+sp.
 const SPECS=QUALS.filter(q=>!q.extra);
 const MAPMASK=SPECS.reduce((a,s)=>a|s.bit,0);
 const CERTS=data.certs||[];
-const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:r[10]||'',u:'',d:null,s:(r[0]+' '+r[1]+' '+(r[10]||'')).toLowerCase(),_n:0,_sd:0,_sc:[]}));
+const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:r[10]||'',pl:(()=>{const g=r[11]||[-1,''],parts=[(data.prefRomaji||[])[r[2]-1]||'',g[0]>=0?data.places[g[0]]:'',g[1]];const sp=parts.join(' ');return rv(' '+sp+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')})(),u:'',d:null,s:(r[0]+' '+r[1]+' '+(r[10]||'')).toLowerCase(),_n:0,_sd:0,_sc:[]}));
 // English version: the facility's English name (verified) when there is one, else the Japanese name
 const nm=f=>EN&&f.en?f.en:f.n;
 const jaSub=f=>EN&&f.en?`<div class="jan" lang="ja">${esc(f.n)}</div>`:'';
@@ -1440,10 +1444,23 @@ function matches(f){
   if(state.beds&&f.bd<state.beds)return false;
   if(state.fn.size){for(const i of state.fn)if(!f.fn.includes(i))return false}
   if(state.pref&&f.p!=state.pref)return false;
-  if(state.q){const t=state.q.toLowerCase().replace(/\s+/g,' ').split(' ').filter(Boolean);if(!t.every(w=>f.s.includes(w)))return false}
+  if(state.q){const Q=qPrep();
+    if(Q.placeOnly){if(!Q.pt.every(w=>f.pl.includes(' '+w)))return false}
+    else if(!Q.t.every((w,i)=>f.s.includes(w)||(Q.pt[i]&&f.pl.includes(' '+Q.pt[i]))))return false}
   return true;
 }
 let filtered=[];
+// query tokens; when every word is a place name (kawasaki, chuo ku, shinjuku…) only facilities in that area match
+let QC=null;
+function qPrep(){
+  if(QC&&QC.q===state.q)return QC;
+  let t=state.q.toLowerCase().replace(/\s+/g,' ').split(' ').filter(Boolean);
+  let pt=t.map(w=>/^[\x00-\x7f\u00c0-\u024f\u1e00-\u1eff]+$/.test(w)?rv(rz(w).replace(/\s+/g,'')):'');
+  // drop "shi", "ku", "city" … when other words are given
+  const keep=t.map((w,i)=>!(pt[i]&&PSUF.has(pt[i])&&t.length>1));t=t.filter((w,i)=>keep[i]);pt=pt.filter((w,i)=>keep[i]);
+  const placeOnly=pt.length>0&&pt.every(w=>w.length>=3)&&F.some(f=>pt.every(w=>f.pl.includes(' '+w)));
+  return QC={q:state.q,t,pt,placeOnly};
+}
 function drawMarkers(){
   cluster.clearLayers();markers.clear();
   const arr=filtered.map(f=>{const n=cntOf(f);const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,state.sel===f.id),title:`${nm(f)}（${specsAt(f).map(s=>s.short+' '+specCnt(f,s)+T3('名','','名')).join(T3('・',', ','・'))}）`,cnt:n,zIndexOffset:n*20});m.on('click',()=>select(f.id,false));markers.set(f.id,m);return m});
