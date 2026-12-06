@@ -830,6 +830,8 @@ main.mapwrap{position:relative;min-height:0;min-width:0}
 .leaflet-control-layers{border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:var(--shadow)!important;background:var(--surface)!important;color:var(--ink)}
 .leaflet-control-layers-toggle{width:34px!important;height:34px!important;background-image:none!important;display:grid!important;place-items:center}
 .leaflet-control-layers-toggle::after{content:"地図";font-size:11px;font-weight:700;color:var(--ink)}
+:root[lang="en"] .leaflet-control-layers-toggle::after{content:"Map"}
+:root[lang="zh-Hans"] .leaflet-control-layers-toggle::after{content:"地图"}
 .leaflet-control-layers-expanded{padding:8px 12px!important;font-size:13px}
 .legend{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:11px;display:flex;gap:12px;flex-wrap:wrap;max-width:calc(100% - 24px)}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -932,6 +934,18 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
 .fx-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .loading{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow);color:var(--muted);font-size:12px;white-space:nowrap}
 
+/* language switcher (flags) */
+.lang{display:flex;gap:2px;padding:3px;margin-left:4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);flex:none}
+.lang button{width:32px;height:26px;padding:0;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;opacity:.5;filter:saturate(.5);transition:opacity .15s,filter .15s,background .15s}
+.lang button svg{width:21px;height:14px;border-radius:2.5px;box-shadow:0 0 0 1px rgba(0,0,0,.14);display:block}
+.lang button:hover{opacity:.9;filter:none}
+.lang button[aria-pressed="true"]{opacity:1;filter:none;background:var(--surface);box-shadow:0 0 0 1.5px var(--accent)}
+:root[lang="zh-Hans"]{--f-display:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;--f-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;--f-data:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+:root[lang="en"] .brand h1{letter-spacing:.01em}
+:root[lang="en"] .stabs{grid-template-columns:minmax(0,.7fr) repeat(calc(var(--n,3) - 1),minmax(0,1fr))}
+:root[lang="en"] .stab{font-size:12px}
+:root[lang="en"] .stab .t{gap:4px}
+@media (max-width: 480px){:root[lang="en"] .stabs{grid-template-columns:minmax(0,.5fr) repeat(calc(var(--n,3) - 1),minmax(0,1fr))}:root[lang="en"] .stab{font-size:11px;padding-inline:2px}:root[lang="en"] .stab i{width:8px;height:8px}}
 @media (max-width: 860px){
   header.bar .aboutbtn{display:none}
   body{overflow:auto}
@@ -957,7 +971,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
   .legend{display:none}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-@media (max-width: 420px){.upd + .stats{display:none}}
+@media (max-width: 420px){.upd + .stats{display:none}.lang{margin-left:auto}}
 </style>
 
 </head>
@@ -969,7 +983,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
     <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-      <span>サイト更新</span><b id="updSite">2026年12月5日</b>
+      <span>サイト更新</span><b id="updSite">2026年12月6日</b>
       <span>名簿取得</span><b id="updData"></b>
     </div>
     <div class="stats">
@@ -978,6 +992,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <div class="stat"><b id="sSido">–</b><span>うち指導医</span></div>
     </div>
     <button type="button" class="aboutbtn" data-about="purpose" aria-label="このサイトについて">このサイトについて</button>
+    <div class="lang" id="langSw" role="group" aria-label="言語 / Language / 语言"></div>
   </header>
 
   <div class="stabtop" id="stabTop"></div>
@@ -1015,7 +1030,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
     <ul class="list" id="list" aria-label="検索結果"></ul>
     <footer class="src">
       <div class="srclinks"><button type="button" class="lnk" data-about="purpose">このサイトについて</button><button type="button" class="lnk strong" data-about="optout">掲載の停止・訂正のご依頼</button></div>
-      <p>出典: <span id="srcList"></span>。掲載情報は最新とは限りません。位置は住所から自動推定しています。外来日・在籍状況・紹介状の要否は各施設にご確認ください。非営利の情報提供サイトであり、各学会の運営ではありません。</p>
+      <p data-i18n="foot">出典: <span id="srcList"></span>。掲載情報は最新とは限りません。位置は住所から自動推定しています。外来日・在籍状況・紹介状の要否は各施設にご確認ください。非営利の情報提供サイトであり、各学会の運営ではありません。</p>
     </footer>
   </aside>
 
@@ -1030,22 +1045,22 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
 <dialog id="about" aria-labelledby="aboutTitle">
   <form method="dialog" class="dlg-head"><h2 id="aboutTitle">このサイトについて</h2><button class="x" aria-label="閉じる">×</button></form>
   <div class="dlg-body">
-    <section id="ab-purpose"><h3>公開の目的</h3>
+    <section id="ab-purpose" data-i18n="purpose"><h3>公開の目的</h3>
       <p>このサイトは、患者さんやご家族、紹介先を探している医療機関の方が、身近な専門医（<span id="specNames"></span>）を探しやすくすることを目的とした<strong>非営利の情報提供サイト</strong>です。</p>
       <ul><li>広告の掲載、有料掲載、医療機関や医師からの対価の受け取りは行っていません。</li><li>特定の医療機関や医師を推薦・評価するものではありません。</li><li>各学会が運営するサイトではありません。</li></ul></section>
-    <section><h3>掲載情報の出典</h3>
+    <section data-i18n="src"><h3>掲載情報の出典</h3>
       <p>次の学会の公式ホームページで公開されている専門医の情報をもとに、所属施設ごとに整理して地図に表示しています。同じ医療機関に複数の種類の専門医が在籍している場合は、1つの印にまとめています。最新の情報は各学会の検索システムでご確認ください。</p>
       <ul id="srcDlg"></ul>
       <p>掲載しているのは、医師の氏名、専門医の種類、指導医の資格、所属施設の名称・診療科・所在地・ウェブサイトのみです。これ以外の個人情報は収集・掲載していません。</p></section>
-    <section id="ab-optout" class="optout"><h3>掲載の停止・訂正のご依頼（オプトアウト）</h3>
+    <section id="ab-optout" class="optout" data-i18n="optout"><h3>掲載の停止・訂正のご依頼（オプトアウト）</h3>
       <p><strong>医師ご本人の方</strong>は、施設の詳細に表示されるお名前の横の<strong>「訂正・削除」</strong>から、掲載の削除・所属先の変更・氏名の表記の訂正を依頼できます。</p>
       <ul><li>入力いただいたメールアドレスに確認メールを送り、ご本人確認をします。</li><li><strong>掲載の削除</strong>は、メールの確認ができればすぐに反映します。</li><li><strong>所属先の変更・氏名の訂正</strong>は、所属施設のメールアドレス（施設のウェブサイトと同じドメイン）で確認できた場合にすぐ反映し、それ以外は内容を確認してから反映します。</li><li>ご依頼と反映の記録は保存し、後から確認できるようにしています。</li></ul>
       <p>所属医療機関の方からのご依頼や、フォームを使えない場合は、医師のお名前・所属施設名・ご依頼の内容・ご連絡先を、次の窓口までお知らせください。</p>
       <div class="contact" id="contactBox"></div>
       <p class="small">学会の名簿そのものの変更は、各学会の事務局へお問い合わせください。</p></section>
-    <section><h3>免責事項</h3>
+    <section data-i18n="disc"><h3>免責事項</h3>
       <ul><li>位置は住所から自動で推定しているため、実際の場所とずれることがあります。</li><li>在籍状況、外来日、診療内容、紹介状の要否などは、受診前に各医療機関へ直接ご確認ください。</li><li>掲載内容の正確性には努めていますが、本サイトの利用によって生じた損害について運営者は責任を負いかねます。</li><li>病状や治療についての判断は、必ず医師にご相談ください。</li></ul></section>
-    <section><h3>地図データ</h3><p id="mapcredit"></p></section>
+    <section data-i18n="mapsec"><h3>地図データ</h3><p id="mapcredit"></p></section>
   </div>
 </dialog>
 
@@ -1053,6 +1068,104 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
   <form method="dialog" class="dlg-head"><h2 id="fixTitle">掲載の訂正・削除の依頼</h2><button class="x" aria-label="閉じる">×</button></form>
   <div class="dlg-body" id="fixBody"></div>
 </dialog>
+
+<script>
+// ---- Language (日本語 / English / 简体中文) ----
+// Chosen by ?lang=ja|en|zh, else the saved choice, else the browser language. Switching saves the choice and reloads.
+(function(){
+  const OK=['ja','en','zh'];
+  let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(!OK.includes(l)){try{l=JSON.parse(localStorage.getItem('smap_lang'))}catch(e){l=null}}
+  if(!OK.includes(l)){const n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();l=n.startsWith('ja')?'ja':n.startsWith('zh')?'zh':n.startsWith('en')?'en':'ja'}
+  window.LANG=l;
+  document.documentElement.lang=l==='zh'?'zh-Hans':l;
+  const I=l==='en'?1:l==='zh'?2:0;
+  // T3(ja, en, zh): pick the text for the current language
+  window.T3=(ja,en,zh)=>[ja,en,zh][I]??ja;
+  // static texts of the page: Japanese → [English, Chinese]
+  const D={
+    '全国専門医アトラス':['Japan Specialist Atlas','日本专科医生地图'],
+    '学会認定専門医の所属施設':['Where board-certified specialists work','学会认定专科医生的所属医疗机构'],
+    'サイト更新':['Site updated','网站更新'],
+    '名簿取得':['Lists fetched','名单获取'],
+    '施設':['facilities','机构'],
+    '専門医':['specialists','专科医生'],
+    'うち指導医':['instructors','其中指导医'],
+    'このサイトについて':['About','关于本站'],
+    '専門医の種類':['Specialty','专科类别'],
+    '病院名・市区町村・医師名で検索':['Hospital, city or doctor (in Japanese)','按医院名称、市区町村或医生姓名搜索'],
+    'キーワード検索':['Keyword search','关键词搜索'],
+    '検索語を消す':['Clear search','清除搜索'],
+    '都道府県':['Prefecture','都道府县'],
+    '全国':['All of Japan','全国'],
+    '地図の範囲内のみ':['Only within the map view','仅显示地图范围内'],
+    'あわせ持つ資格で絞り込む':['Doctors who also hold','按兼有的资格筛选'],
+    '解除':['Clear','清除'],
+    'さらに絞り込む':['More filters','更多筛选'],
+    '指導医・認定施設・病床数・病院の機能':['Instructors, certified sites, beds, hospital type','指导医・认定机构・床位数・医院功能'],
+    '指導医が在籍する施設のみ':['Only facilities with an instructor (指導医)','仅显示有指导医的机构'],
+    '学会の認定施設（教育・研修施設）のみ':['Only society-certified training facilities','仅显示学会认定的教育・研修机构'],
+    '病床数・病院の機能で絞り込む':['Filter by beds and hospital type','按床位数和医院功能筛选'],
+    '病床数':['Beds','床位数'],
+    '指定なし':['Any','不限'],
+    '200床以上':['200+ beds','200床以上'],
+    '400床以上':['400+ beds','400床以上'],
+    '並び順':['Sort','排序'],
+    '専門医の多い順':['Most specialists','专科医生人数（多→少）'],
+    '病床数の多い順':['Most beds','床位数（多→少）'],
+    '施設名順':['Facility name','按机构名称'],
+    '地図の中心から近い順':['Nearest to map center','距地图中心由近到远'],
+    '検索結果':['Results','搜索结果'],
+    '掲載の停止・訂正のご依頼':['Removal / correction requests','申请删除・更正信息'],
+    '専門医が在籍する施設の地図':['Map of facilities with specialists','有专科医生的医疗机构地图'],
+    'データを読み込んでいます…':['Loading data…','正在加载数据…'],
+    '閉じる':['Close','关闭'],
+    '掲載の訂正・削除の依頼':['Request a correction or removal','申请更正・删除信息'],
+    'すべて':['All','全部'],
+    '行政区域・鉄道: 国土数値情報（国土交通省）を加工して作成':['Boundaries & railways: processed from National Land Numerical Information (MLIT)','行政区划・铁路：根据国土数值信息（国土交通省）加工制作'],
+    '背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）':['Base maps: OpenFreeMap (© OpenMapTiles, data © OpenStreetMap contributors) and the Geospatial Information Authority of Japan (GSI Tiles: pale map, aerial photos)','底图：OpenFreeMap（© OpenMapTiles，数据 © OpenStreetMap contributors）、日本国土地理院（地理院瓦片：淡色地图・航空照片）'],
+    '標準':['Standard','标准'],
+    '地理院地図':['GSI map','国土地理院地图'],
+    '航空写真':['Aerial photo','航空照片'],
+  };
+  window.tr=s=>{if(!I)return s;const v=D[s];return v?v[I-1]:s};
+  // paragraphs with markup: whole element replaced (ids inside are kept so the app can fill them)
+  const H={
+    foot:['<strong>Sources:</strong> <span id="srcList"></span>. Information may be out of date and locations are estimated from addresses; please confirm with each facility before visiting. A non-profit site, not run by any medical society. Names and addresses are shown in Japanese.',
+          '<strong>来源：</strong><span id="srcList"></span>。所载信息不一定是最新的。位置根据地址自动推算。门诊日期、医生是否在职以及是否需要转诊信，请向各医疗机构确认。本站为非营利信息网站，并非由各学会运营。机构名称和地址按名单原文以日文显示。'],
+    purpose:['<h3>Purpose</h3><p>This is a <strong>non-profit information site</strong> to help patients, families and medical staff looking for a referral find a nearby specialist (<span id="specNames"></span>).</p><ul><li>We carry no advertising or paid listings and accept no payment from hospitals or doctors.</li><li>We do not recommend or rate any hospital or doctor.</li><li>This site is not operated by any medical society.</li></ul>',
+             '<h3>本站宗旨</h3><p>本站是一个<strong>非营利的信息网站</strong>，旨在帮助患者及其家属、以及寻找转诊医院的医务人员，更方便地找到身边的专科医生（<span id="specNames"></span>）。</p><ul><li>本站不刊登广告、不收取刊登费用，也不接受医疗机构或医生的任何报酬。</li><li>本站不推荐或评价任何医疗机构或医生。</li><li>本站并非由各学会运营。</li></ul>'],
+    src:['<h3>Data sources</h3><p>Based on the specialist information published on the official websites of the societies below, organised by workplace and shown on the map. When several kinds of specialists work at the same facility, they share one marker. Please check each society’s search system for the latest information.</p><ul id="srcDlg"></ul><p>We show only each doctor’s name, specialty, instructor status, and the name, department, address and website of their facility. No other personal information is collected or published.</p>',
+         '<h3>信息来源</h3><p>本站根据以下学会官方网站公开的专科医生信息，按所属机构整理后显示在地图上。同一医疗机构有多种专科医生时，合并为一个标记。最新信息请以各学会的检索系统为准。</p><ul id="srcDlg"></ul><p>本站仅显示医生姓名、专科类别、指导医资格，以及所属机构的名称、科室、地址和网站，不收集或公开其他个人信息。</p>'],
+    optout:['<h3>Removal and correction requests (opt-out)</h3><p><strong>Listed doctors</strong> can request removal, a change of workplace or a name correction with the <strong>“Correct / remove”</strong> button next to their name in the facility details (the form is in Japanese).</p><ul><li>We confirm identity by sending an email to the address you enter.</li><li><strong>Removals</strong> take effect as soon as the email is confirmed.</li><li><strong>Workplace changes and name corrections</strong> take effect at once when confirmed from the facility’s email domain; otherwise we review them first.</li><li>Requests and changes are logged so they can be checked later.</li></ul><p>Facilities, or anyone unable to use the form, can send the doctor’s name, facility, the request and contact details to the address below.</p><div class="contact" id="contactBox"></div><p class="small">To change a society’s own list, please contact that society.</p>',
+            '<h3>申请停止刊登・更正信息（退出）</h3><p><strong>医生本人</strong>可以通过机构详情中姓名旁的<strong>“更正・删除”</strong>按钮，申请删除信息、变更所属机构或更正姓名写法（表单为日文）。</p><ul><li>我们会向您填写的邮箱发送确认邮件以核实本人身份。</li><li><strong>删除信息</strong>在邮件确认后立即生效。</li><li><strong>变更所属机构・更正姓名</strong>如通过所属机构的邮箱（与机构网站相同的域名）确认则立即生效，否则经审核后生效。</li><li>申请和变更记录将被保存，以便日后核查。</li></ul><p>医疗机构提出的申请，或无法使用表单时，请将医生姓名、所属机构、申请内容和联系方式发送至以下邮箱。</p><div class="contact" id="contactBox"></div><p class="small">如需修改学会名单本身，请联系各学会事务局。</p>'],
+    disc:['<h3>Disclaimer</h3><ul><li>Locations are estimated automatically from addresses and may be off.</li><li>Before visiting, please confirm with the facility whether the doctor is there, clinic days, services and whether a referral letter is needed.</li><li>We try to keep the information accurate, but the operator accepts no liability for any loss arising from use of this site.</li><li>Always consult a doctor about your condition and treatment.</li></ul>',
+          '<h3>免责声明</h3><ul><li>位置根据地址自动推算，可能与实际位置有偏差。</li><li>医生是否在职、门诊日期、诊疗内容、是否需要转诊信等，请在就诊前直接向各医疗机构确认。</li><li>我们努力确保信息准确，但对于因使用本站而产生的任何损失，运营者不承担责任。</li><li>关于病情和治疗，请务必咨询医生。</li></ul>'],
+    mapsec:['<h3>Map data</h3><p id="mapcredit"></p>','<h3>地图数据</h3><p id="mapcredit"></p>'],
+  };
+  const FLAG={
+    ja:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>',
+    en:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/>'+[0,1,2,3,4,5].map(k=>`<rect y="${((2*k+1)*20/13).toFixed(2)}" width="30" height="${(20/13).toFixed(2)}" fill="#fff"/>`).join('')+'<rect width="12" height="10.77" fill="#3C3B6E"/>'+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${1.4+c*2.3}" cy="${1.4+r*2.6}" r=".55" fill="#fff"/>`).join('')).join('')+'</svg>',
+    zh:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFDE00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/><polygon points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></g></svg>'
+  };
+  const NAME={ja:'日本語',en:'English',zh:'简体中文'};
+  // flag switcher in the header
+  const box=document.getElementById('langSw');
+  if(box){box.innerHTML=OK.map(k=>`<button type="button" data-lang="${k}" aria-pressed="${k===l}" title="${NAME[k]}" aria-label="${NAME[k]}">${FLAG[k]}</button>`).join('');
+    box.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const k=b.dataset.lang;
+      try{localStorage.setItem('smap_lang',JSON.stringify(k))}catch(e){}
+      if(k===l)return;
+      const u=new URL(location.href);if(k==='ja')u.searchParams.delete('lang');else u.searchParams.set('lang',k);location.replace(u.href)});}
+  if(!I)return;
+  document.title=T3('','Japan Specialist Atlas — find rheumatology, pulmonology and diabetes specialists','日本专科医生地图 — 查找风湿病、呼吸科、糖尿病专科医生');
+  const md=document.querySelector('meta[name=description]');
+  if(md)md.content=T3('','A non-profit map of hospitals and clinics in Japan where board-certified rheumatologists, pulmonologists and diabetologists work, based on the public lists of Japanese medical societies.','根据日本各医学会公开的名单，在地图上查找日本全国有风湿病、呼吸科、糖尿病专科医生的医疗机构的非营利信息网站。');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=H[el.dataset.i18n];if(v)el.innerHTML=v[I-1]});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&D[t])n.nodeValue=n.nodeValue.replace(t,D[t][I-1])}
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{for(const a of ['placeholder','aria-label','title']){const v=el.getAttribute(a);if(v&&D[v])el.setAttribute(a,D[v][I-1])}});
+})();
+</script>
 
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <script src="vendor/leaflet.js"></script>
@@ -1067,6 +1180,13 @@ const PREFS=["北海道","青森県","岩手県","宮城県","秋田県","山形
 const $=s=>document.querySelector(s);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// language helpers (LANG, T3, tr come from the language block above)
+const EN=LANG==='en',ZH=LANG==='zh';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=s=>{if(!EN)return s;const m=/(\d+)年(\d+)月(\d+)日/.exec(s||'');return m?`${MON[m[2]-1]} ${+m[3]}, ${m[1]}`:s};
+const PREF_EN=["Hokkaido","Aomori","Iwate","Miyagi","Akita","Yamagata","Fukushima","Ibaraki","Tochigi","Gunma","Saitama","Chiba","Tokyo","Kanagawa","Niigata","Toyama","Ishikawa","Fukui","Yamanashi","Nagano","Gifu","Shizuoka","Aichi","Mie","Shiga","Kyoto","Osaka","Hyogo","Nara","Wakayama","Tottori","Shimane","Okayama","Hiroshima","Yamaguchi","Tokushima","Kagawa","Ehime","Kochi","Fukuoka","Saga","Nagasaki","Kumamoto","Oita","Miyazaki","Kagoshima","Okinawa"];
+const prefName=i=>T3(PREFS[i],PREF_EN[i],PREFS[i].replace('県','县'));
+const NUM=n=>n.toLocaleString(EN?'en-US':'ja-JP');
 // Site settings: fill in before public launch.
 // api: 訂正・削除依頼の受付窓口（Google Apps Script のウェブアプリ URL）。空のときはメールで受け付ける。
 const SITE={operator:'', email:'garapiko314@gmail.com', formUrl:'', api:'', mapCredit:'背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）'};
@@ -1074,9 +1194,26 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612050418').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612050418')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612060058').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612060058')).then(r=>r.json());
 const data=await dataP;
+// English / Chinese names for the specialties, certifications and hospital types in map.json
+const DT={
+  rheum:{en:{label:'Rheumatologist',short:'Rheumatology',society:'Japan College of Rheumatology',src:'Rheumatology specialist & facility search'},zh:{label:'风湿病专科医生',short:'风湿病',society:'日本风湿病学会',src:'风湿病专科医生・指导医・机构检索'}},
+  resp:{en:{label:'Pulmonologist',short:'Pulmonology',society:'Japanese Respiratory Society',src:'Specialist search'},zh:{label:'呼吸科专科医生',short:'呼吸科',society:'日本呼吸器学会',src:'专科医生检索'}},
+  diab:{en:{label:'Diabetologist',short:'Diabetes',society:'Japan Diabetes Society',src:'Specialist search'},zh:{label:'糖尿病专科医生',short:'糖尿病',society:'日本糖尿病学会',src:'专科医生检索'}},
+  sogo:{en:{label:'Certified Internist',short:'Internal Med.',society:'Japanese Society of Internal Medicine',src:'List of certified internists (総合内科専門医)'},zh:{label:'综合内科专科医生',short:'综合内科',society:'日本内科学会',src:'综合内科专科医生名单'}},
+  rheum_edu:{en:{label:'JCR training facility',society:'Japan College of Rheumatology',src:'List of educational facilities'},zh:{label:'风湿病教育机构',society:'日本风湿病学会',src:'教育机构一览'}},
+  resp_1:{en:{label:'Pulm. core training site',society:'Japanese Respiratory Society',src:'Facilities applying for pulmonology specialty training'},zh:{label:'呼吸科 基干机构',society:'日本呼吸器学会',src:'呼吸内科领域专科培训 申请机构一览'}},
+  resp_2:{en:{label:'Pulm. affiliated site',society:'Japanese Respiratory Society'},zh:{label:'呼吸科 协作机构',society:'日本呼吸器学会'}},
+  resp_3:{en:{label:'Pulm. special affiliated site',society:'Japanese Respiratory Society'},zh:{label:'呼吸科 特别协作机构',society:'日本呼吸器学会'}},
+  tokutei:{en:{label:'Advanced treatment hospital',src:'List of advanced treatment hospitals',note:'Hospitals approved by the Minister of Health, Labour and Welfare (compiled from regional health bureau publications)'},zh:{label:'特定功能医院',src:'特定功能医院一览',note:'经厚生劳动大臣批准的医院（根据各地方厚生局公布的资料等整理）'}},
+  kenshu:{en:{label:'Clinical training hospital',src:'Hospitals in the 2026 residency matching',note:'Core clinical training hospitals and university hospitals taking part in the residency match (cooperating-only hospitals not included)'},zh:{label:'临床研修医院',src:'医师临床研修匹配 2026年度参加医院一览',note:'参加匹配的基干型临床研修医院和大学医院（不含仅为协作型的医院）'}},
+  chiiki:{en:{label:'Regional medical support hospital',src:'List of regional medical care support hospitals (MHLW)',note:'Hospitals approved by the prefectural governor'},zh:{label:'地区医疗支援医院',src:'地区医疗支援医院一览（厚生劳动省）',note:'经都道府县知事批准的医院'}},
+  gan:{en:{label:'Designated cancer hospital',src:'List of designated cancer care hospitals (MHLW)',note:'Prefectural, regional (incl. special-case) and specific-area designated hospitals'},zh:{label:'癌症诊疗协作基地医院',src:'癌症诊疗协作基地医院等一览表（厚生劳动省）',note:'都道府县・地区（含特例型）・特定领域的基地医院'}},
+};
+if(LANG!=='ja'){const tx=o=>{const v=DT[o.k]&&DT[o.k][LANG];if(v)Object.assign(o,v)};data.specs.forEach(tx);(data.certs||[]).forEach(tx);(data.funcs||[]).forEach(tx);
+  if(data.bedsSrc)Object.assign(data.bedsSrc,EN?{src:'Medical Information Net open data (hospital facility records)',license:'Public Data License 1.0'}:{src:'医疗信息网 开放数据（医院设施表）',license:'公共数据利用规约（PDL1.0）'})}
 const FALLBACK=['--s-x1','--s-x2'];
 // QUALS = every qualification (bit i of a doctor's mask). SPECS = the ones with workplaces on the map (tabs).
 const QUALS=data.specs.map((sp,i)=>Object.assign(sp,{i,bit:1<<i,v:css('--s-'+sp.k)?'--s-'+sp.k:FALLBACK[i%2]}));
@@ -1084,7 +1221,7 @@ const SPECS=QUALS.filter(q=>!q.extra);
 const MAPMASK=SPECS.reduce((a,s)=>a|s.bit,0);
 const CERTS=data.certs||[];
 const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
-const md=s=>s.replace(/^\d+年/,'');
+const md=s=>EN?fd(s).replace(/, \d+$/,''):s.replace(/^\d+年/,'');
 const bits=m=>{let n=0;for(;m;m&=m-1)n++;return n};
 let docsReady=false;
 
@@ -1105,19 +1242,19 @@ const cntOf=f=>f._n,sdOf=f=>f._sd;
 // certifications relevant to the specialties shown
 const FUNCS=data.funcs||[];
 const funcTags=f=>f.fn.map(i=>`<span class="ft" title="${esc(FUNCS[i].note||FUNCS[i].label)}">${esc(FUNCS[i].label)}</span>`).join('');
-const bedTag=f=>f.bd?`<span class="bd" title="許可病床数（厚生労働省 医療情報ネット）">${f.bd.toLocaleString()}床</span>`:'';
+const bedTag=f=>f.bd?`<span class="bd" title="${T3('許可病床数（厚生労働省 医療情報ネット）','Licensed beds (MHLW Medical Information Net)','核准床位数（厚生劳动省 医疗信息网）')}">${T3(NUM(f.bd)+'床',NUM(f.bd)+' beds',NUM(f.bd)+'床')}</span>`:'';
 function certsAt(f){const ks=act().map(s=>s.k);return f.ct.map(i=>CERTS[i]).filter(c=>ks.includes(c.spec))}
-const certTags=f=>certsAt(f).map(c=>`<span class="ct" title="${esc(c.society)}の認定">${esc(c.label)}</span>`).join('');
+const certTags=f=>certsAt(f).map(c=>`<span class="ct" title="${esc(T3(c.society+'の認定','Certified by '+c.society,c.society+'认定'))}">${esc(c.label)}</span>`).join('');
 function specsAt(f){return SPECS.filter((s,j)=>f._sc[j]>0)}
 const specCnt=(f,s)=>f._sc[SPECS.indexOf(s)];
 const people=k=>F.reduce((a,f)=>a+f.cb.reduce((b,[m,d,c])=>b+(k==='all'?(m&MAPMASK?c:0):(m&QUALS.find(q=>q.k===k).bit?c:0)),0),0);
 
 // prefectures
-PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=p;$('#pref').append(o)});
+PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=prefName(i);$('#pref').append(o)});
 
 // specialty tabs
 const mixBg=()=>SPECS.length>1?`conic-gradient(${SPECS.map((s,i)=>`var(${s.v}) ${i*100/SPECS.length}% ${(i+1)*100/SPECS.length}%`).join(',')})`:'var(--cl)';
-const TABS=[{k:'all',label:'すべて',docs:people('all')},...SPECS.map(s=>({k:s.k,label:SPECS.length>2?s.short:s.label,v:s.v,docs:people(s.k)}))];
+const TABS=[{k:'all',label:tr('すべて'),docs:people('all')},...SPECS.map(s=>({k:s.k,label:SPECS.length>2?s.short:s.label,v:s.v,docs:people(s.k)}))];
 $('#stabs').style.setProperty('--n',TABS.length);
 const stabHome=$('#stabs').parentElement,stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el)}else if(el.parentElement!==stabHome)stabHome.prepend(el)}
@@ -1125,7 +1262,7 @@ placeTabs();stabMQ.addEventListener('change',placeTabs);
 TABS.forEach(t=>{
   const b=document.createElement('button');b.type='button';b.className='stab';b.setAttribute('role','tab');b.dataset.k=t.k;
   if(t.v)b.style.setProperty('--c',`var(${t.v})`);
-  b.innerHTML=`<span class="t">${t.v?'<i></i>':`<i style="background:${mixBg()}"></i>`}${esc(t.label)}</span><span class="n">${t.docs.toLocaleString()}名</span>`;
+  b.innerHTML=`<span class="t">${t.v?'<i></i>':`<i style="background:${mixBg()}"></i>`}${esc(t.label)}</span><span class="n">${NUM(t.docs)}${T3('名','','名')}</span>`;
   b.onclick=()=>setSpec(t.k);$('#stabs').append(b);
 });
 // qualification-combination chips: doctor must hold every pressed qualification
@@ -1138,7 +1275,8 @@ QUALS.forEach(q=>{
 function syncChips(){
   document.querySelectorAll('#chips .chip').forEach(b=>{const k=b.dataset.k,cur=state.spec===k;b.hidden=cur;b.setAttribute('aria-pressed',state.req.has(k)&&!cur)});
   const on=QUALS.filter(q=>state.req.has(q.k)&&q.k!==state.spec);
-  $('#reqNote').textContent=!on.length?'':state.spec==='all'?`${on.map(q=>q.label).join('と')}を${on.length>1?'すべて':''}持つ医師だけを表示中`:`${act()[0].label}のうち、${on.map(q=>q.label).join('と')}も持つ医師だけを表示中`;
+  const qs=on.map(q=>q.label).join(T3('と',' + ','和'));
+  $('#reqNote').textContent=!on.length?'':state.spec==='all'?T3(`${qs}を${on.length>1?'すべて':''}持つ医師だけを表示中`,`Showing only doctors who are ${on.length>1?'all of: ':''}${qs}`,`仅显示${on.length>1?'同时':''}具有${qs}资格的医生`):T3(`${act()[0].label}のうち、${qs}も持つ医師だけを表示中`,`Showing ${act()[0].label}s who are also ${qs}`,`仅显示${act()[0].label}中同时具有${qs}资格的医生`);
   $('#reqClear').hidden=!on.length;
 }
 $('#reqClear').onclick=()=>{state.req.clear();saveState();syncChips();refresh(true);if(state.sel!=null)reselect()};
@@ -1150,25 +1288,39 @@ function setSpec(k){
   document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===k));
   syncChips();
   const a=act();
-  $('#brandSub').textContent=(a.length>1?a.map(s=>s.society).join('・'):a[0].society)+' 認定専門医の所属施設';
-  $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):s.asof)).join('／');
-  $('#updBox').title='サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、');
+  $('#brandSub').textContent=a.length>1?tr('学会認定専門医の所属施設'):T3(a[0].society+' 認定専門医の所属施設',a[0].society+' board-certified specialists',a[0].society+'认定专科医生的所属机构');
+  $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):fd(s.asof))).join(EN?' / ':'／');
+  $('#updBox').title=T3('サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、'),
+    'Site updated: the date this site was last updated / Lists fetched: '+QUALS.map(s=>s.society+' list fetched on '+fd(s.asof)+(s.listDate?` (the society’s list is as of ${fd(s.listDate)})`:'')).join('; '),
+    '网站更新：本站最后更新的日期／名单获取：'+QUALS.map(s=>s.society+'名单获取日 '+s.asof+(s.listDate?`（学会名单为${s.listDate}的版本）`:'')).join('，'));
   const lg=$('#legend');lg.innerHTML=a.map(s=>`<span style="--c:var(${s.v})"><i></i>${esc(s.label)}</span>`).join('')+
-    (a.length>1?`<span><i style="background:${mixBg()}"></i>複数が在籍</span>`:'')+
-    `<span class="certkey"><b></b>金の縁 = 学会の認定施設</span><span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>円の大きさ・数字 = 在籍専門医数</span>`;
+    (a.length>1?`<span><i style="background:${mixBg()}"></i>${T3('複数が在籍','Several specialties','多种专科')}</span>`:'')+
+    `<span class="certkey"><b></b>${T3('金の縁 = 学会の認定施設','Gold ring = society-certified facility','金色边框 = 学会认定机构')}</span><span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>${T3('円の大きさ・数字 = 在籍専門医数','Size & number = specialists','圆圈大小・数字 = 专科医生人数')}</span>`;
   document.documentElement.style.setProperty('--clc',a.length>1?'var(--cl)':`var(${a[0].v})`);
   refresh(true);if(state.sel!=null)reselect();
 }
-$('#srcList').innerHTML=QUALS.map(s=>`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`).join('、')+(data.bedsSrc?`、病床数・病院の機能は厚生労働省などの公開データ（詳しくは「このサイトについて」）`:'');
-$('#srcDlg').innerHTML=QUALS.map(s=>`<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。この名簿には勤務先が載っていないため、地図上の医師のうち氏名と都道府県が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`).join('')+CERTS.filter(c=>c.src).map(c=>`<li>認定施設：${esc(c.society)}「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}）。施設名・所在地をもとに地図上の医療機関と自動で照合しているため、一部の施設は表示されないことがあります${c.spec==='resp'?'。呼吸器は専門研修の「基幹施設」「連携施設」「特別連携施設」を表示しています':''}</li>`).join('')
-  +(data.bedsSrc?`<li>病床数：厚生労働省「<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>」（${esc(data.bedsSrc.license)}）を加工して作成。各病院の許可病床数の合計です。オープンデータに載っていない病院や、名前・位置で照合できなかった病院は病床数を表示していません（病床数で絞り込むと表示されません）</li>`:'')
-  +FUNCS.map(c=>`<li>${esc(c.label)}：「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}時点）${c.note?'。'+esc(c.note):''}。病院名と都道府県で地図上の医療機関と自動で照合しています</li>`).join('');
-$('#specNames').textContent=SPECS.map(s=>s.label).join('・');
+$('#updSite').textContent=fd($('#updSite').textContent);
+$('#srcList').innerHTML=QUALS.map(s=>T3(`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`,`${esc(s.society)} (${esc(fd(s.asof))})`,`${esc(s.society)}（${esc(s.asof)}获取）`)).join(T3('、','; ','；'))+(data.bedsSrc?T3(`、病床数・病院の機能は厚生労働省などの公開データ（詳しくは「このサイトについて」）`,`; beds & hospital types: MHLW and others (see “About”)`,`；床位数和医院功能来自厚生劳动省等的公开数据（详见“关于本站”）`):'');
+$('#srcDlg').innerHTML=QUALS.map(s=>T3(
+    `<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。この名簿には勤務先が載っていないため、地図上の医師のうち氏名と都道府県が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`,
+    `<li>${esc(s.label)}: ${esc(s.society)}, “<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>” (fetched ${esc(fd(s.asof))}${s.listDate?`; the society’s list is as of ${esc(fd(s.listDate))}`:''})${s.extra?'. This list does not include workplaces, so doctors on the map whose name and prefecture match the list are marked “'+esc(s.short)+'” (they may be a different person with the same name)':''}</li>`,
+    `<li>${esc(s.label)}：${esc(s.society)}“<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>”（${esc(s.asof)}获取${s.listDate?`，学会名单为${esc(s.listDate)}的版本`:''}）${s.extra?'。该名单未载明工作单位，因此对地图上姓名和都道府县与名单一致的医生标注“'+esc(s.short)+'”（可能为同名同姓的其他人）':''}</li>`)).join('')
+  +CERTS.filter(c=>c.src).map(c=>T3(
+    `<li>認定施設：${esc(c.society)}「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}）。施設名・所在地をもとに地図上の医療機関と自動で照合しているため、一部の施設は表示されないことがあります${c.spec==='resp'?'。呼吸器は専門研修の「基幹施設」「連携施設」「特別連携施設」を表示しています':''}</li>`,
+    `<li>Certified facilities: ${esc(c.society)}, “<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>” (${esc(fd(c.asof))}). Matched automatically to facilities on the map by name and address, so some may not be shown${c.spec==='resp'?'. For pulmonology, core, affiliated and special affiliated training sites are shown':''}</li>`,
+    `<li>认定机构：${esc(c.society)}“<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>”（${esc(c.asof)}）。根据机构名称和地址与地图上的医疗机构自动匹配，部分机构可能无法显示${c.spec==='resp'?'。呼吸科显示专科培训的“基干机构”“协作机构”“特别协作机构”':''}</li>`)).join('')
+  +(data.bedsSrc?T3(`<li>病床数：厚生労働省「<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>」（${esc(data.bedsSrc.license)}）を加工して作成。各病院の許可病床数の合計です。オープンデータに載っていない病院や、名前・位置で照合できなかった病院は病床数を表示していません（病床数で絞り込むと表示されません）</li>`,
+    `<li>Beds: processed from the Ministry of Health, Labour and Welfare, “<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>” (${esc(data.bedsSrc.license)}). Total licensed beds of each hospital. Hospitals not in the open data, or not matched by name and location, show no bed count (and are hidden when filtering by beds)</li>`,
+    `<li>床位数：根据厚生劳动省“<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>”（${esc(data.bedsSrc.license)}）加工制作，为各医院核准床位数的合计。未收录于开放数据、或无法按名称和位置匹配的医院不显示床位数（按床位数筛选时不显示）</li>`):'')
+  +FUNCS.map(c=>T3(`<li>${esc(c.label)}：「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}時点）${c.note?'。'+esc(c.note):''}。病院名と都道府県で地図上の医療機関と自動で照合しています</li>`,
+    `<li>${esc(c.label)}: “<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>” (as of ${esc(fd(c.asof))})${c.note?'. '+esc(c.note):''}. Matched automatically to facilities on the map by hospital name and prefecture</li>`,
+    `<li>${esc(c.label)}：“<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>”（截至${esc(c.asof)}）${c.note?'。'+esc(c.note):''}。根据医院名称和都道府县与地图上的医疗机构自动匹配</li>`)).join('');
+$('#specNames').textContent=SPECS.map(s=>s.label).join(T3('・',', ','、'));
 
 // map
 const map=L.map('map',{zoomControl:true,minZoom:4,maxZoom:18,attributionControl:true,preferCanvas:true,zoomSnap:.5}).setView([36.5,137.5],5);
 map.attributionControl.setPrefix(false);
-const GSI='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>';
+const GSI='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">'+T3('国土地理院','GSI Japan','日本国土地理院')+'</a>';
 const gsi=(k,ext)=>L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/'+k+'/{z}/{x}/{y}.'+ext,{maxNativeZoom:18,maxZoom:18,attribution:GSI});
 // Modern vector basemap (OpenFreeMap "liberty", free, no key) with railways and stations emphasised.
 const JA=['coalesce',['get','name:ja'],['get','name']];
@@ -1195,11 +1347,11 @@ const BASES={};let modern=null,modernOK=false;
 try{
   modern=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',localIdeographFontFamily:'"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif',maxZoom:19});
   modern.on('add',()=>{const gm=modern.getMaplibreMap();if(!gm)return;const go=()=>{modernOK=true;tuneStyle(gm)};if(gm.isStyleLoaded())go();else gm.once('style.load',go)});
-  modern.addTo(map);BASES['標準']=modern;
+  modern.addTo(map);BASES[tr('標準')]=modern;
 }catch(e){console.warn('vector basemap unavailable',e);if(modern&&map.hasLayer(modern))map.removeLayer(modern);modern=null}
-BASES['地理院地図']=gsi('pale','png');BASES['航空写真']=gsi('seamlessphoto','jpg');
-if(!modern)BASES['地理院地図'].addTo(map);
-else setTimeout(()=>{if(!modernOK&&map.hasLayer(modern)){map.removeLayer(modern);BASES['地理院地図'].addTo(map)}},12000);
+const PALE=gsi('pale','png');BASES[tr('地理院地図')]=PALE;BASES[tr('航空写真')]=gsi('seamlessphoto','jpg');
+if(!modern)PALE.addTo(map);
+else setTimeout(()=>{if(!modernOK&&map.hasLayer(modern)){map.removeLayer(modern);PALE.addTo(map)}},12000);
 L.control.layers(BASES,null,{position:'topleft',collapsed:true}).addTo(map);
 let COL={};function readColors(){COL={border:css('--border'),land:css('--land'),muni:css('--muni'),rail:css('--rail'),rail2:css('--rail2')};SPECS.forEach(s=>COL[s.k]=css(s.v))}readColors();
 let prefLayer=null;const landR=L.canvas({padding:.3});
@@ -1290,7 +1442,7 @@ function matches(f){
 let filtered=[];
 function drawMarkers(){
   cluster.clearLayers();markers.clear();
-  const arr=filtered.map(f=>{const n=cntOf(f);const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,state.sel===f.id),title:`${f.n}（${specsAt(f).map(s=>s.short+' '+specCnt(f,s)+'名').join('・')}）`,cnt:n,zIndexOffset:n*20});m.on('click',()=>select(f.id,false));markers.set(f.id,m);return m});
+  const arr=filtered.map(f=>{const n=cntOf(f);const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,state.sel===f.id),title:`${f.n}（${specsAt(f).map(s=>s.short+' '+specCnt(f,s)+T3('名','','名')).join(T3('・',', ','・'))}）`,cnt:n,zIndexOffset:n*20});m.on('click',()=>select(f.id,false));markers.set(f.id,m);return m});
   cluster.addLayers(arr);
 }
 function visibleList(){
@@ -1304,9 +1456,9 @@ function visibleList(){
   return arr;
 }
 function renderList(){
-  const arr=visibleList();$('#nRes').textContent=arr.length.toLocaleString();
+  const arr=visibleList();$('#nRes').textContent=NUM(arr.length);
   const ul=$('#list');ul.innerHTML='';
-  if(!arr.length){ul.innerHTML=`<li class="empty">条件に合う施設がありません。<br>地図を広げるか、検索条件を変えてください。</li>`;return}
+  if(!arr.length){ul.innerHTML=`<li class="empty">${T3('条件に合う施設がありません。<br>地図を広げるか、検索条件を変えてください。','No facilities match.<br>Zoom out the map or change the filters.','没有符合条件的机构。<br>请缩小地图或更改筛选条件。')}</li>`;return}
   const frag=document.createDocumentFragment();
   arr.slice(0,state.limit).forEach(f=>{
     const li=document.createElement('li');li.className='item'+(state.sel===f.id?' on':'');li.tabIndex=0;li.dataset.id=f.id;
@@ -1318,18 +1470,18 @@ function renderList(){
       ${htg?`<div class="depts">${htg}</div>`:''}
       ${ctg?`<div class="depts">${ctg}</div>`:''}
       ${tags.length?`<div class="depts">${tags.join('')}</div>`:''}
-      ${sa.length>1?`<div class="count multi">${sa.map(s=>`<span class="sc" style="--c:var(${s.v})">${esc(s.short)}<b>${specCnt(f,s)}</b></span>`).join('')}${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`
-        :`<div class="count"><b>${n}</b><span>専門医</span>${sd?`<span class="sd">指導医 ${sd}</span>`:''}</div>`}`;
+      ${sa.length>1?`<div class="count multi">${sa.map(s=>`<span class="sc" style="--c:var(${s.v})">${esc(s.short)}<b>${specCnt(f,s)}</b></span>`).join('')}${sd?`<span class="sd">${T3('指導医','Instructors','指导医')} ${sd}</span>`:''}</div>`
+        :`<div class="count"><b>${n}</b><span>${tr('専門医')}</span>${sd?`<span class="sd">${T3('指導医','Instructors','指导医')} ${sd}</span>`:''}</div>`}`;
     li.onclick=()=>select(f.id,true);li.onkeydown=e=>{if(e.key==='Enter')select(f.id,true)};
     frag.append(li);
   });
   ul.append(frag);
-  if(arr.length>state.limit){const b=document.createElement('button');b.className='more';b.textContent=`さらに表示（残り ${arr.length-state.limit} 施設）`;b.onclick=()=>{state.limit+=60;renderList()};const li=document.createElement('li');li.append(b);ul.append(li)}
+  if(arr.length>state.limit){const b=document.createElement('button');b.className='more';b.textContent=T3(`さらに表示（残り ${arr.length-state.limit} 施設）`,`Show more (${arr.length-state.limit} more)`,`显示更多（还有 ${arr.length-state.limit} 家机构）`);b.onclick=()=>{state.limit+=60;renderList()};const li=document.createElement('li');li.append(b);ul.append(li)}
 }
 function updateStats(){
-  $('#sFac').textContent=filtered.length.toLocaleString();
-  $('#sDoc').textContent=filtered.reduce((s,f)=>s+cntOf(f),0).toLocaleString();
-  $('#sSido').textContent=act().every(s=>s.noSido)?'—':filtered.reduce((s,f)=>s+sdOf(f),0).toLocaleString();
+  $('#sFac').textContent=NUM(filtered.length);
+  $('#sDoc').textContent=NUM(filtered.reduce((s,f)=>s+cntOf(f),0));
+  $('#sSido').textContent=act().every(s=>s.noSido)?'—':NUM(filtered.reduce((s,f)=>s+sdOf(f),0));
 }
 function refresh(redraw){state.limit=60;filtered=F.filter(matches);updateStats();if(redraw!==false)drawMarkers();renderList()}
 
@@ -1339,14 +1491,17 @@ async function select(id,fly){
   if(fly){const m=markers.get(id);cluster.zoomToShowLayer(m,()=>{});const z=Math.max(map.getZoom(),14),wide=innerWidth>860,tgt=map.unproject(map.project([f.lat,f.lng],z).add([wide?190:0,wide?0:map.getSize().y*.25]),z);if(map.getZoom()<14)map.flyTo(tgt,z,{duration:.6});else map.panTo(tgt)}
   const gq=encodeURIComponent(f.n+' '+f.a.replace(/\s/g,''));
   const el=$('#detail');el.hidden=false;if(innerWidth<=860&&fly)window.scrollTo({top:0,behavior:'smooth'});
-  if(!docsReady){el.innerHTML='<header><h2>'+esc(f.n)+'</h2><div class="meta">医師情報を読み込んでいます…</div></header>';await docsP;if(state.sel!==id)return}
+  if(!docsReady){el.innerHTML='<header><h2>'+esc(f.n)+'</h2><div class="meta">'+T3('医師情報を読み込んでいます…','Loading doctors…','正在加载医生信息…')+'</div></header>';await docsP;if(state.sel!==id)return}
   const sa=specsAt(f),SM=shownMask(),RM=reqMask(),docs=f.d.filter(x=>personOK(x[2],SM,RM)),n=cntOf(f),sd=sdOf(f);
-  el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>${f.bd||f.fn.length?`<div class="hinfo">${f.bd?`<span class="bd">病床数 ${f.bd.toLocaleString()}床</span>`:''}${funcTags(f)}</div>`:''}${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
-   <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google マップ</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Apple マップ</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>経路を調べる</a>
-   ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>施設のサイト</a>`:''}</div></header>
-   ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="専門医の種類"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">すべて<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
-   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">リウマチ学会名簿の所属: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>s.short+'の指導医').join('・'))}">指導医</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="ご本人の方：掲載の訂正・削除を依頼">訂正・削除</button></div></li>`).join('')}</ul>
-   <div class="note">${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。<button type="button" class="lnk" data-about="optout">掲載の停止・訂正について</button></div>`;
+  el.innerHTML=`<header><button class="x" aria-label="閉じる">×</button><h2>${esc(f.n)}</h2><div class="meta">${esc(f.a)}</div>${f.bd||f.fn.length?`<div class="hinfo">${f.bd?`<span class="bd">${T3(`病床数 ${NUM(f.bd)}床`,`${NUM(f.bd)} beds`,`床位数 ${NUM(f.bd)}床`)}</span>`:''}${funcTags(f)}</div>`:''}${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
+   <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Google マップ','Google Maps','Google 地图')}</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Apple マップ','Apple Maps','Apple 地图')}</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>${T3('経路を調べる','Directions','路线')}</a>
+   ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>${T3('施設のサイト','Website','机构网站')}</a>`:''}</div></header>
+   ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="${tr('専門医の種類')}"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">${tr('すべて')}<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
+   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
+   <div class="note">${T3(
+     `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。`,
+     `${sa.map(s=>`${esc(s.label)}s: ${specCnt(f,s)}`).join(', ')}${sd?` (instructors: ${sd})`:''}. A doctor with several qualifications is counted once. Society lists show doctors at one facility only. Please check with the facility before visiting. Names are shown in Japanese as listed. Listed doctors can use “Correct / remove” next to their name.`,
+     `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指导医 ${sd} 名）`:''}。拥有多项资格的医生只计为1人。学会名单中，在多处任职的医生只登记在1家机构。就诊前请向机构确认。医生姓名按名单原文以日文显示。名单中的医生本人可通过姓名旁的“更正・删除”提出申请。`)}<button type="button" class="lnk" data-about="optout">${T3('掲載の停止・訂正について','About removal & corrections','关于停止刊登・更正')}</button></div>`;
   el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.sp;
     el.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',x===t));
     el.querySelectorAll('.docs li').forEach(li=>li.hidden=!!k&&!(+li.dataset.m&+k))});
@@ -1371,7 +1526,7 @@ function syncH(){
   $('#bedSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===state.beds));
   [...$('#fchips').children].forEach((b,i)=>b.setAttribute('aria-pressed',state.fn.has(i)));
   const on=[...state.fn].map(i=>FUNCS[i].label);
-  $('#hNote').textContent=!state.beds&&!on.length?'':[state.beds?`${state.beds}床以上`:'',...on].filter(Boolean).join('・')+((state.beds?1:0)+on.length>1?'（すべてに該当）':'')+'の施設だけを表示中';
+  $('#hNote').textContent=!state.beds&&!on.length?'':T3('','Showing only: ','仅显示')+[state.beds?T3(`${state.beds}床以上`,`${state.beds}+ beds`,`${state.beds}床以上`):'',...on].filter(Boolean).join(T3('・',' + ','・'))+((state.beds?1:0)+on.length>1?T3('（すべてに該当）',' (all of these)','（全部符合）'):'')+T3('の施設だけを表示中','','的机构');
   $('#hClear').hidden=!state.beds&&!on.length;advN();
 }
 $('#hClear').onclick=()=>{state.beds=0;state.fn.clear();syncH();refresh()};
@@ -1385,12 +1540,12 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'all';if(okSp
 $('#loading').remove();
 (function(){
   const dlg=$('#about');
-  $('#mapcredit').textContent=SITE.mapCredit;
+  $('#mapcredit').textContent=tr(SITE.mapCredit);
   const cb=$('#contactBox');
   if(SITE.email||SITE.formUrl){
-    cb.innerHTML=(SITE.formUrl?`<div class="row" style="margin-bottom:6px"><a class="btn primary" href="${esc(SITE.formUrl)}" target="_blank" rel="noopener">依頼フォームを開く</a></div>`:'')+
-      (SITE.email?`<div class="row">窓口（メール）: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('全国専門医アトラス 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">コピー</button></div>`:'');
-    const c=$('#copyMail');if(c)c.onclick=()=>{navigator.clipboard.writeText(SITE.email).then(()=>{c.textContent='コピーしました'}).catch(()=>{})};
+    cb.innerHTML=(SITE.formUrl?`<div class="row" style="margin-bottom:6px"><a class="btn primary" href="${esc(SITE.formUrl)}" target="_blank" rel="noopener">${T3('依頼フォームを開く','Open request form','打开申请表')}</a></div>`:'')+
+      (SITE.email?`<div class="row">${T3('窓口（メール）','Contact (email)','联系邮箱')}: <a class="addr" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('全国専門医アトラス 掲載の停止・訂正のご依頼')}">${esc(SITE.email)}</a> <button type="button" class="lnk" id="copyMail">${T3('コピー','Copy','复制')}</button></div>`:'');
+    const c=$('#copyMail');if(c)c.onclick=()=>{navigator.clipboard.writeText(SITE.email).then(()=>{c.textContent=T3('コピーしました','Copied','已复制')}).catch(()=>{})};
   } else cb.innerHTML='<span class="pending">窓口の連絡先は公開前に掲載します。</span>';
   document.addEventListener('click',e=>{const b=e.target.closest('[data-about]');if(!b)return;
     if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
@@ -1417,9 +1572,9 @@ $('#loading').remove();
   function mailto(sub,lines){return 'mailto:'+SITE.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(lines.join('\n'))}
   function openFix(fi,k){
     const f=F[fi],x=f&&f.d&&f.d[k];if(!x)return;
-    title.textContent='掲載の訂正・削除の依頼';
+    title.textContent=tr('掲載の訂正・削除の依頼');
     const dom=siteDom(f.u);
-    body.innerHTML=`<p class="small" style="margin-top:10px">掲載されている医師ご本人からのご依頼を受け付けます。メールでご本人確認を行い、確認できたご依頼はサイトに自動で反映します。</p>
+    body.innerHTML=`${LANG!=='ja'?`<p class="small" style="margin-top:10px"><strong>${T3('','This form is for doctors listed on this site and is in Japanese.','此表单供本站所列医生本人使用，仅提供日文版。')}</strong></p>`:''}<p class="small" style="margin-top:10px">掲載されている医師ご本人からのご依頼を受け付けます。メールでご本人確認を行い、確認できたご依頼はサイトに自動で反映します。</p>
     <div class="fx-who"><b>${esc(x[0])}</b><span class="small">${esc(f.n)}　${esc(f.a)}</span></div>
     <form id="fxForm" novalidate>
       <div class="fx-f"><div class="label">ご依頼の内容</div><div class="fx-opts">${OPTS.map(([v,l,d],i)=>`<label class="fx-opt"><input type="radio" name="act" value="${v}"${i?'':' checked'}><span>${l}<small>${d}</small></span></label>`).join('')}</div></div>
@@ -1488,7 +1643,7 @@ $('#loading').remove();
   }
 })();
 docsP.then(det=>{det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2],x[3]]);f.s+=' '+f.d.map(x=>x[0].replace(/\s/g,'')+' '+x[1]).join(' ').toLowerCase()});docsReady=true;if(state.q)refresh()});
-})().catch(e=>{const l=document.getElementById('loading');if(l)l.textContent='データを読み込めませんでした。ページを再読み込みしてください。';console.error(e)});
+})().catch(e=>{const l=document.getElementById('loading');if(l)l.textContent=window.T3?T3('データを読み込めませんでした。ページを再読み込みしてください。','Could not load the data. Please reload the page.','无法加载数据。请重新加载页面。'):'データを読み込めませんでした。ページを再読み込みしてください。';console.error(e)});
 </script>
 </body>
 </html>
