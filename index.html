@@ -1224,8 +1224,9 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612060237').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612060237')).then(r=>r.json());
+const dataP=fetch('map.json?v=202612061152').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612061152')).then(r=>r.json());
+const enP=LANG==='en'?fetch('en.json?v=202612061152').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1250,11 +1251,19 @@ const QUALS=data.specs.map((sp,i)=>Object.assign(sp,{i,bit:1<<i,v:css('--s-'+sp.
 const SPECS=QUALS.filter(q=>!q.extra);
 const MAPMASK=SPECS.reduce((a,s)=>a|s.bit,0);
 const CERTS=data.certs||[];
-const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:r[10]||'',pl:(()=>{const g=r[11]||[-1,''],parts=[(data.prefRomaji||[])[r[2]-1]||'',g[0]>=0?data.places[g[0]]:'',g[1]];const sp=parts.join(' ');return rv(' '+sp+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')})(),u:'',d:null,s:(r[0]+' '+r[1]+' '+(r[10]||'')).toLowerCase(),_n:0,_sd:0,_sc:[]}));
+const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:'',pl:' ',g:-1,pj:'',u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
 // name keys for search (with common abbreviations: 医大, 東大 …) and the facility's area
 const UNI={'東京大学':'東大','京都大学':'京大','大阪大学':'阪大','名古屋大学':'名大','九州大学':'九大','北海道大学':'北大','東北大学':'東北大','神戸大学':'神大','千葉大学':'千葉大','慶應義塾大学':'慶応 慶大 慶応義塾','東京医科歯科大学':'医科歯科','東京女子医科大学':'女子医大','日本医科大学':'日医','聖マリアンナ医科大学':'マリアンナ','順天堂大学':'順天堂'};
 const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大').replace(/附属/g,'付属');for(const k in UNI)if(n.includes(k))a+=' '+UNI[k];return a};
-F.forEach(f=>{const g=(data.f[f.id][11]||[-1])[0];f.g=g;f.pj=g>=0?(data.placesJa||[])[g]||'':'';f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
+{const ens=await enP;if(ens)F.forEach((f,i)=>{f.en=ens[i]||'';if(f.en)f.s+=' '+f.en.toLowerCase()})}
+F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
+// place data for romaji/area search: fetched shortly after start (or when the search box is used)
+let SD=null,sdP=null;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612061152').then(r=>r.json()).then(d=>{SD=d;
+  F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
+    f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
+  if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
+setTimeout(loadSearch,1200);
 // English version: the facility's English name (verified) when there is one, else the Japanese name
 const nm=f=>EN&&f.en?f.en:f.n;
 const jaSub=f=>EN&&f.en?`<div class="jan" lang="ja">${esc(f.n)}</div>`:'';
@@ -1571,16 +1580,19 @@ const IC={place:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   fac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21V8l8-5 8 5v13"/><path d="M12 9v6M9 12h6M4 21h16"/></svg>'};
 const titleR=r=>r.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ').replace(/ (Shi|Ku|Cho|Machi|Mura|Son|Gun|Ken|To|Fu)\b/g,(m,x)=>'-'+x.toLowerCase());
 // areas: prefectures, municipalities (wards), and designated cities as a whole (川崎市 = all its wards)
-const AREAS=[];
-PREFS.forEach((p,i)=>AREAS.push({k:'p',p:i+1,ja:p,r:rv(rz((data.prefRomaji||[])[i]||'')),en:PREF_EN[i]}));
+const inArea=(f,a)=>f.p==a.p&&(a.k==='p'||f.pj.startsWith(a.ja));
+// built on first use (keeps page start fast); facility counts in one pass
+let AREAS=null;
+function buildAreas(){AREAS=[];
+PREFS.forEach((p,i)=>AREAS.push({k:'p',p:i+1,ja:p,r:rv(rz(SD.prefRomaji[i]||'')),en:PREF_EN[i]}));
 {const seen=new Set(),pOf={};F.forEach(f=>{if(f.g>=0)pOf[f.g]=f.p});
-  (data.placesJa||[]).forEach((ja,i)=>{const p=pOf[i];if(!p)return;const r=data.places[i];
+  SD.placesJa.forEach((ja,i)=>{const p=pOf[i];if(!p)return;const r=SD.places[i];
     AREAS.push({k:'m',p,ja,r:rv(rz(r)),en:titleR(r)});
     const m=ja.match(/^(.+?市)(.+区)$/),rm=r.match(/^(.+? shi) /);
     if(m&&rm&&!seen.has(p+m[1])){seen.add(p+m[1]);AREAS.push({k:'m',p,ja:m[1],r:rv(rz(rm[1])),en:titleR(rm[1])})}});}
-const inArea=(f,a)=>f.p==a.p&&(a.k==='p'||f.pj.startsWith(a.ja));
 {const u=new Set();for(let i=AREAS.length-1;i>=0;i--){const k=AREAS[i].k+AREAS[i].p+AREAS[i].ja;if(u.has(k))AREAS.splice(i,1);else u.add(k)}}
-AREAS.forEach(a=>{a.n=F.filter(f=>count(f)&&inArea(f,a)).length;a.lab=EN?a.en+(a.k==='m'?', '+PREF_EN[a.p-1]:''):ZH?(a.k==='m'?prefName(a.p-1)+' ':'')+a.ja:(a.k==='m'?PREFS[a.p-1]+' ':'')+a.ja});
+const N={};F.forEach(f=>{if(!count(f))return;const ks=['p'+f.p,'m'+f.p+f.pj],c=f.pj.match(/^(.+?市).+区$/);if(c)ks.push('m'+f.p+c[1]);ks.forEach(k=>N[k]=(N[k]||0)+1)});
+AREAS.forEach(a=>{a.n=N[a.k+a.p+(a.k==='m'?a.ja:'')]||0;a.lab=EN?a.en+(a.k==='m'?', '+PREF_EN[a.p-1]:''):ZH?(a.k==='m'?prefName(a.p-1)+' ':'')+a.ja:(a.k==='m'?PREFS[a.p-1]+' ':'')+a.ja});}
 let STN=null,stP=null;
 const loadSt=()=>stP||(stP=fetch('stations.json').then(r=>r.json()).then(d=>{STN=d.s.map(s=>({ja:s[0],r:rv(rz(s[1])).replace(/\s+/g,''),rd:s[1],ok:s[5],lat:s[2],lng:s[3],m:d.m[s[4]]}));sugg()}).catch(()=>{}));
 const stLab=s=>EN?(s.ok?s.rd+' Sta.':s.ja+'駅'):ZH?s.ja+'站':s.ja+'駅';
@@ -1593,7 +1605,8 @@ function sugg(){
   const toks=q.split(' ').map(w=>rv(rz(w).replace(/\s+/g,''))).filter(w=>w&&!(PSUF.has(w)&&q.includes(' ')));
   const ascii=/^[\x00-\x7fÀ-ɏḀ-ỿ\s]+$/.test(raw);
   const romOK=r=>{const x=' '+r+' '+r.replace(/ /g,'');return toks.every(w=>x.includes(' '+w))};
-  const ar=AREAS.filter(a=>a.n&&(ascii?romOK(a.r):a.ja.replace(/[ヶケ]/g,'ケ').includes(qj))).sort((a,b)=>b.n-a.n).slice(0,4);
+  if(!AREAS&&SD)buildAreas();
+  const ar=(AREAS||[]).filter(a=>a.n&&(ascii?romOK(a.r):a.ja.replace(/[ヶケ]/g,'ケ').includes(qj))).sort((a,b)=>b.n-a.n).slice(0,4);
   let st=[];if(STN){const j=toks.join('');st=STN.filter(s=>ascii?s.r.startsWith(j):s.ja.replace(/[ヶケ]/g,'ケ').startsWith(qj.replace(/駅$/,''))).sort((a,b)=>(a.ja.length-b.ja.length)||(a.r.length-b.r.length)).slice(0,4)}else loadSt();
   const fa=F.filter(f=>count(f)&&q.split(' ').every(w=>hasTok(f.nk,rz(w).replace(/[ヶケ]/g,'ケ')))).sort((a,b)=>cntOf(b)-cntOf(a)).slice(0,5);
   SG=[];let h='';
@@ -1608,7 +1621,7 @@ function sugg(){
 function closeSugg(){$('#sugg').hidden=true;sgI=-1}
 $('#sugg').addEventListener('mousedown',e=>e.preventDefault());
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)SG[+b.dataset.i]()});
-$('#q').addEventListener('focus',()=>{loadSt();sugg();if(innerWidth<=860)setTimeout(()=>$('.search').scrollIntoView({block:'start',behavior:'smooth'}),250)});
+$('#q').addEventListener('focus',()=>{loadSt();loadSearch();sugg();if(innerWidth<=860)setTimeout(()=>$('.search').scrollIntoView({block:'start',behavior:'smooth'}),250)});
 $('#q').addEventListener('blur',()=>setTimeout(closeSugg,150));
 $('#q').addEventListener('keydown',e=>{const box=$('#sugg');if(box.hidden)return;const bs=[...box.querySelectorAll('button')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgI=(sgI+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===sgI));bs[sgI].scrollIntoView({block:'nearest'})}
