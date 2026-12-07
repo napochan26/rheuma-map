@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://napochan26.github.io/rheuma-map/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="全国専門医アトラス">
+<meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病専門医の医療機関マップ">
+<meta property="og:url" content="https://napochan26.github.io/rheuma-map/">
 <meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
-<title>全国専門医アトラス</title>
+<title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病専門医がいる病院を地図で探す</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
@@ -1052,7 +1057,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <label>並び順 <select id="sort" aria-label="並び順"><option value="count">専門医の多い順</option><option value="beds">病床数の多い順</option><option value="name">施設名順</option><option value="near">地図の中心から近い順</option></select></label></div>
     <ul class="list" id="list" aria-label="検索結果"></ul>
     <footer class="src">
-      <div class="srclinks"><button type="button" class="lnk" data-about="purpose">このサイトについて</button><button type="button" class="lnk strong" data-about="optout">掲載の停止・訂正のご依頼</button></div>
+      <div class="srclinks"><button type="button" class="lnk" data-about="purpose">このサイトについて</button><button type="button" class="lnk strong" data-about="optout">掲載の停止・訂正のご依頼</button><a class="lnk" href="area/">地域から探す（一覧）</a></div>
       <p data-i18n="foot">出典: <span id="srcList"></span>。掲載情報は最新とは限りません。位置は住所から自動推定しています。外来日・在籍状況・紹介状の要否は各施設にご確認ください。非営利の情報提供サイトであり、各学会の運営ではありません。</p>
     </footer>
   </aside>
@@ -1671,6 +1676,8 @@ let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView
 
 if(innerWidth<=860)map.setView([36.2,138],4.5);
 setSpec(state.spec);
+// 地域別ページからのリンク（?at=緯度,経度[,ズーム]）：その場所の医療機関を開く
+(()=>{const a=new URLSearchParams(location.search).get('at');if(!a)return;const[la,ln,z]=a.split(',').map(Number);if(!isFinite(la)||!isFinite(ln))return;let b=null,bd=1e9;for(const f of filtered){const d=(f.lat-la)**2+(f.lng-ln)**2;if(d<bd){bd=d;b=f}}map.setView([la,ln],z||(b&&bd<1e-8?15:14));if(b&&bd<1e-8)docsP.then(()=>setTimeout(()=>select(b.id,true),0))})();
 addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'all';if(okSpec(k)&&k!==state.spec)setSpec(k)});
 $('#loading').remove();
 (function(){

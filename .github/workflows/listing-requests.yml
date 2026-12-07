@@ -37,13 +37,15 @@ jobs:
           else
             python3 tools/listing_requests.py apply
           fi
+      - name: 地域別ページを作り直す
+        run: python3 tools/build_area.py
       - name: 変更をコミット
         id: commit
         run: |
           if git diff --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "atlas-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A map.json doctors.json index.html requests/
+          git add -A map.json doctors.json index.html requests/ area/ sitemap.xml tools/.area_datahash
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             MSG="掲載の訂正・削除依頼を反映 (${{ github.event.client_payload.id }})"
           else

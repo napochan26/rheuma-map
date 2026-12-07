@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://napochan26.github.io/rheuma-map/sitemap.xml
