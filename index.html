@@ -1004,7 +1004,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
     <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-      <span>サイト更新</span><b id="updSite">2026年12月6日</b>
+      <span>サイト更新</span><b id="updSite">2026年12月7日</b>
       <span>名簿取得</span><b id="updData"></b>
     </div>
     <div class="stats">
@@ -1013,7 +1013,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <div class="stat"><b id="sSido">–</b><span>うち指導医</span></div>
     </div>
     <button type="button" class="aboutbtn" data-about="purpose" aria-label="このサイトについて">このサイトについて</button>
-    <div class="lang" id="langSw" role="group" aria-label="言語 / Language / 语言"></div>
+    <div class="lang" id="langSw" role="group" aria-label="言語 / Language"></div>
   </header>
 
   <div class="stabtop" id="stabTop"></div>
@@ -1093,13 +1093,13 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
 </dialog>
 
 <script>
-// ---- Language (日本語 / English / 简体中文) ----
-// Chosen by ?lang=ja|en|zh, else the saved choice, else the browser language. Switching saves the choice and reloads.
+// ---- Language (日本語 / English). Chinese was removed for now (Yohei 2026-12-07); its strings stay in T3 calls, unused. ----
+// Chosen by ?lang=ja|en, else the saved choice, else the browser language. Switching saves the choice and reloads.
 (function(){
-  const OK=['ja','en','zh'];
+  const OK=['ja','en'];
   let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
   if(!OK.includes(l)){try{l=JSON.parse(localStorage.getItem('smap_lang'))}catch(e){l=null}}
-  if(!OK.includes(l)){const n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();l=n.startsWith('ja')?'ja':n.startsWith('zh')?'zh':n.startsWith('en')?'en':'ja'}
+  if(!OK.includes(l)){const n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();l=n.startsWith('en')?'en':'ja'}
   window.LANG=l;
   document.documentElement.lang=l==='zh'?'zh-Hans':l;
   const I=l==='en'?1:l==='zh'?2:0;
@@ -1169,8 +1169,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
   };
   const FLAG={
     ja:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>',
-    en:'<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukt"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',
-    zh:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFDE00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/><polygon points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></g></svg>'
+    en:'<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukt"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>'
   };
   const NAME={ja:'日本語',en:'English',zh:'简体中文'};
   // flag switcher in the header
@@ -1224,9 +1223,9 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612061152').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612061152')).then(r=>r.json());
-const enP=LANG==='en'?fetch('en.json?v=202612061152').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const dataP=fetch('map.json?v=202612070349').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612070349')).then(r=>r.json());
+const enP=LANG==='en'?fetch('en.json?v=202612070349').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1259,7 +1258,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612061152').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612070349').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
