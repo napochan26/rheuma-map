@@ -784,6 +784,9 @@ select.pref{height:36px;border:1px solid var(--line);border-radius:8px;backgroun
 .reqhead{display:flex;justify-content:space-between;align-items:center}
 .reqhead .lnk{font-size:12px}
 .reqnote{font-size:12px;color:var(--accent);font-weight:700}
+.tg{display:flex;flex-direction:column;gap:5px}
+.tg .tl{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.tg .tl small{font-weight:500;margin-left:4px}
 .reqnote:empty{display:none}
 #chips .chip{height:30px;font-size:12.5px}
 .hbox{display:flex;flex-direction:column;gap:6px;margin-top:4px}
@@ -1009,7 +1012,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
     </div>
     <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-      <span>サイト更新</span><b id="updSite">2026年12月7日</b>
+      <span>サイト更新</span><b id="updSite">2026年12月8日</b>
       <span>名簿取得</span><b id="updData"></b>
     </div>
     <div class="stats">
@@ -1039,7 +1042,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
       </div>
       <div class="reqbox">
         <div class="reqhead"><span class="label">あわせ持つ資格で絞り込む</span><button type="button" class="lnk" id="reqClear" hidden>解除</button></div>
-        <div class="chips" id="chips"></div>
+        <div class="reqtiers" id="chips" style="display:flex;flex-direction:column;gap:8px"></div>
         <div class="reqnote" id="reqNote" aria-live="polite"></div>
       </div>
       <details class="adv" id="adv"><summary><span>さらに絞り込む</span><span class="advsub">指導医・認定施設・病床数・病院の機能</span><b class="advn" id="advN" hidden></b></summary><div class="advbody">
@@ -1228,9 +1231,9 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612070349').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612070349')).then(r=>r.json());
-const enP=LANG==='en'?fetch('en.json?v=202612070349').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const dataP=fetch('map.json?v=202612080642').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612080642')).then(r=>r.json());
+const enP=LANG==='en'?fetch('en.json?v=202612080642').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1263,7 +1266,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612070349').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612080642').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1279,7 +1282,7 @@ let docsReady=false;
 const saved=store.get('smap')||{};
 const fromHash=location.hash.slice(1);
 const okSpec=k=>k==='all'||SPECS.some(s=>s.k===k);
-const state={area:null,st:null,q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k))),sido:false,cert:false,beds:0,fn:new Set(),inView:true,sort:'count',sel:null,limit:60};
+const state={area:null,st:null,q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k&&q.extra))),sido:false,cert:false,beds:0,fn:new Set(),inView:true,sort:'count',sel:null,limit:60};
 const act=()=>state.spec==='all'?SPECS:SPECS.filter(s=>s.k===state.spec);
 const shownMask=()=>act().reduce((a,s)=>a|s.bit,0);
 const reqMask=()=>QUALS.filter(q=>state.req.has(q.k)).reduce((a,q)=>a|q.bit,0)|(state.spec==='all'?0:shownMask());
@@ -1315,16 +1318,24 @@ TABS.forEach(t=>{
   b.innerHTML=`<span class="t">${t.v?'<i></i>':`<i style="background:${mixBg()}"></i>`}${esc(t.label)}</span><span class="n">${NUM(t.docs)}${T3('名','','名')}</span>`;
   b.onclick=()=>setSpec(t.k);$('#stabs').append(b);
 });
-// qualification-combination chips: doctor must hold every pressed qualification
-QUALS.forEach(q=>{
-  const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=q.k;b.style.setProperty('--c',`var(${q.v})`);
-  b.innerHTML=`<i></i>${esc(q.label)}`;
-  b.onclick=()=>{state.req.has(q.k)?state.req.delete(q.k):state.req.add(q.k);saveState();syncChips();refresh(true);if(state.sel!=null)reselect()};
-  $('#chips').append(b);
-});
+// qualification chips: only qualifications without their own tab (1階 base / 3階 subspecialty),
+// shown for the specialty chosen in the tab. A doctor must hold every pressed qualification.
+const XQ=QUALS.filter(q=>q.extra);
+const qFor=(q,k)=>k==='all'?q.tier===1&&!q.for:!q.for||q.for.includes(k);
+const TIERS=[{t:1,ja:'基本領域（1階）の資格',en:'Base specialty (tier 1)',sub:'内科など',suben:'e.g. internal medicine'},{t:3,ja:'サブスペシャルティ（3階）の資格',en:'Sub-specialty (tier 3)',sub:'',suben:''}];
+TIERS.forEach(T=>{const g=document.createElement('div');g.className='tg';g.dataset.t=T.t;
+  g.innerHTML=`<span class="tl">${T3(T.ja,T.en,T.ja)}</span><div class="chips"></div>`;$('#chips').append(g);
+  XQ.filter(q=>q.tier===T.t).forEach(q=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=q.k;b.style.setProperty('--c',`var(${q.v})`);
+    b.innerHTML=`<i></i>${esc(q.label)}`;b.title=T3(q.society+'の名簿で確認',q.society,q.society);
+    b.onclick=()=>{state.req.has(q.k)?state.req.delete(q.k):state.req.add(q.k);saveState();syncChips();refresh(true);if(state.sel!=null)reselect()};
+    g.querySelector('.chips').append(b)})});
 function syncChips(){
-  document.querySelectorAll('#chips .chip').forEach(b=>{const k=b.dataset.k,cur=state.spec===k;b.hidden=cur;b.setAttribute('aria-pressed',state.req.has(k)&&!cur)});
-  const on=QUALS.filter(q=>state.req.has(q.k)&&q.k!==state.spec);
+  for(const k of [...state.req]){const q=XQ.find(x=>x.k===k);if(!q||!qFor(q,state.spec))state.req.delete(k)}
+  document.querySelectorAll('#chips .chip').forEach(b=>{const q=XQ.find(x=>x.k===b.dataset.k);b.hidden=!qFor(q,state.spec);b.setAttribute('aria-pressed',state.req.has(q.k))});
+  document.querySelectorAll('#chips .tg').forEach(g=>g.hidden=![...g.querySelectorAll('.chip')].some(b=>!b.hidden));
+  $('#chips').closest('.reqbox').hidden=!XQ.some(q=>qFor(q,state.spec));
+  const on=XQ.filter(q=>state.req.has(q.k));
   const qs=on.map(q=>q.label).join(T3('と',' + ','和'));
   $('#reqNote').textContent=!on.length?'':state.spec==='all'?T3(`${qs}を${on.length>1?'すべて':''}持つ医師だけを表示中`,`Showing only doctors who are ${on.length>1?'all of: ':''}${qs}`,`仅显示${on.length>1?'同时':''}具有${qs}资格的医生`):T3(`${act()[0].label}のうち、${qs}も持つ医師だけを表示中`,`Showing ${act()[0].label}s who are also ${qs}`,`仅显示${act()[0].label}中同时具有${qs}资格的医生`);
   $('#reqClear').hidden=!on.length;
