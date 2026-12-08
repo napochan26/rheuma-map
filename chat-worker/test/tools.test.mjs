@@ -1,0 +1,15 @@
+import { readFileSync } from "node:fs";
+import { prepare, runTool } from "../src/tools.js";
+const root = new URL("../../", import.meta.url);
+const D = prepare(JSON.parse(readFileSync(new URL("map.json", root))), JSON.parse(readFileSync(new URL("stations.json", root))));
+const t = (q) => { const r = runTool(D, "search_facilities", q); console.log(JSON.stringify(q), "→", r.matched, r.notes || "", r.station || "", (r.facilities || []).slice(0, 3).map(f => `${f.name} ${JSON.stringify(f.specialists)} ${f.distance_km ?? ""}`).join(" / ")); return r; };
+let r = t({ specialty: "rheum", prefecture: "東京", area: "世田谷区" });
+if (!r.matched) throw new Error("expected matches");
+t({ specialty: "rheum", station: "新宿", radius_km: 2 });
+t({ specialty: "resp", station: "府中" });
+t({ specialty: "diab", prefecture: "大阪府", clinic_only: true });
+t({ specialty: "rheum", also_qualifications: ["seikei"], prefecture: "福岡県", shido_only: true });
+t({ specialty: "any", prefecture: "北海道", hospital_functions: ["tokutei"] });
+t({ specialty: "rheum", facility_name: "慶應" });
+console.log(JSON.stringify(runTool(D, "find_station", { name: "府中" })));
+console.log("ok");

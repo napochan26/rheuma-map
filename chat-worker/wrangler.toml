@@ -1,0 +1,18 @@
+# 全国専門医アトラス AIチャット中継サーバー（Cloudflare Workers）
+# APIキー（ANTHROPIC_API_KEY）はここに書かず、GitHub の Secrets から自動で登録されます。
+name = "smap-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 使うモデル。claude-opus-5-5（高品質）/ claude-haiku-5-5（低コスト）
+MODEL = "claude-opus-5-5"
+EFFORT = "low"
+ALLOWED_ORIGINS = "https://napochan26.github.io"
+
+# 同じ接続元からの回数制限: 1分あたり6回まで
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }

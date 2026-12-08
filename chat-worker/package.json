@@ -1,0 +1,17 @@
+{
+  "name": "smap-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predeploy": "sh prepare-data.sh",
+    "deploy": "wrangler deploy",
+    "pretest": "sh prepare-data.sh",
+    "test": "node test/tools.test.mjs && node test/worker.mock.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

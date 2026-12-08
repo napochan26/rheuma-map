@@ -1,0 +1,132 @@
+<!-- AIチャット（専門医さがしアシスタント）: 見た目は .aic-* と #aic-css にまとめ、サイト全体の変数を使う -->
+<script>window.SITE_CHAT_API='__CHAT_API__';</script>
+<style id="aic-css">
+.aic-fab{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 14px/1 var(--f-body);letter-spacing:.02em;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.aic-fab:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.aic-fab:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:3px}
+.aic-fab svg{width:20px;height:20px;flex:none}
+.aic-fab[hidden],.aic[hidden]{display:none}
+.aic{position:fixed;right:18px;bottom:18px;z-index:1201;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100vh - 36px));display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.22);overflow:hidden;font-family:var(--f-body)}
+.aic-head{display:flex;align-items:flex-start;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.aic-head .aic-ic{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;flex:none}
+.aic-head .aic-ic svg{width:18px;height:18px}
+.aic-ttl{flex:1;min-width:0}
+.aic-ttl b{display:block;font-size:15px;line-height:1.3}
+.aic-ttl small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
+.aic-x{border:0;background:none;color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:20px;line-height:1}
+.aic-x:hover{background:var(--paper);color:var(--ink)}
+.aic-log{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.aic-note{font-size:11.5px;line-height:1.6;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.aic-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.7;word-break:break-word}
+.aic-msg.u{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.aic-msg.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.aic-msg.err{border-color:color-mix(in srgb,#c0392b 40%,var(--line));color:var(--ink)}
+.aic-fac{display:inline-flex;max-width:100%;align-items:center;gap:5px;margin:2px 0;padding:2px 9px 2px 7px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--accent);font:600 13px/1.6 var(--f-body);cursor:pointer;text-align:left;vertical-align:baseline}
+.aic-fac:hover{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.aic-fac svg{width:13px;height:13px;flex:none}
+.aic-dots{display:inline-flex;gap:4px;padding:4px 2px}
+.aic-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.4;animation:aic-b 1.2s infinite}
+.aic-dots i:nth-child(2){animation-delay:.15s}.aic-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aic-b{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:.9;transform:translateY(-3px)}}
+.aic-sug{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
+.aic-sug button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 11px;font:13px/1.4 var(--f-body);cursor:pointer;text-align:left}
+.aic-sug button:hover{border-color:var(--accent);color:var(--accent)}
+.aic-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.aic-form textarea{flex:1;resize:none;max-height:120px;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:14px/1.5 var(--f-body)}
+.aic-form textarea:focus{outline:none;border-color:var(--accent)}
+.aic-send{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
+.aic-send:disabled{opacity:.45;cursor:default}
+.aic-send svg{width:18px;height:18px}
+.aic-foot{display:flex;justify-content:space-between;gap:8px;padding:0 14px 10px;background:var(--surface);font-size:11px;color:var(--muted)}
+.aic-foot button{border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:640px){
+  .aic-fab{right:12px;bottom:12px;padding:11px 15px 11px 12px}
+  .aic{right:0;bottom:0;width:100vw;height:min(88vh,100dvh);border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0}
+}
+@media print{.aic-fab,.aic{display:none!important}}
+</style>
+<button class="aic-fab" id="aicFab" type="button" hidden aria-haspopup="dialog" aria-controls="aicPanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+  <span id="aicFabTx">AIに相談して探す</span>
+</button>
+<section class="aic" id="aicPanel" role="dialog" aria-modal="false" aria-labelledby="aicTtl" hidden>
+  <div class="aic-head">
+    <span class="aic-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <div class="aic-ttl"><b id="aicTtl">専門医さがしアシスタント</b><small id="aicSub">掲載データから、条件に合う医療機関をご案内します</small></div>
+    <button class="aic-x" id="aicClose" type="button" aria-label="閉じる">×</button>
+  </div>
+  <div class="aic-log" id="aicLog" aria-live="polite"></div>
+  <form class="aic-form" id="aicForm">
+    <textarea id="aicIn" rows="1" maxlength="600" placeholder="例：新宿駅の近くでリウマチ専門医のいるクリニック" aria-label="質問を入力"></textarea>
+    <button class="aic-send" id="aicSend" type="submit" aria-label="送信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="aic-foot"><span id="aicPow">AIの回答には誤りが含まれることがあります</span><button type="button" id="aicReset">会話を消す</button></div>
+</section>
+<script>
+// 専門医さがしアシスタント。SITE.chatApi（中継サーバーのURL）が空のときは表示しない。
+(function(){
+  const api=(window.SITE_CHAT_API||'').replace(/\/$/,'');
+  if(!api)return;
+  const L=(document.documentElement.lang||'ja').slice(0,2);
+  const T=(ja,en,zh)=>L==='en'?en:L==='zh'?(zh||en):ja;
+  const $=id=>document.getElementById(id);
+  const fab=$('aicFab'),panel=$('aicPanel'),log=$('aicLog'),form=$('aicForm'),input=$('aicIn'),send=$('aicSend');
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const KEY='aic-log-v1';
+  let msgs=[];try{msgs=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){}
+  let busy=false;
+  if(L!=='ja'){$('aicFabTx').textContent=T('','Ask AI to find a doctor','向AI咨询查找');$('aicTtl').textContent=T('','Specialist finder assistant','专科医生查找助手');
+    $('aicSub').textContent=T('','Finds facilities that match your needs from this site’s data','根据本站数据介绍符合条件的医疗机构');input.placeholder=T('','e.g. Rheumatologist near Shinjuku Station','例：新宿站附近的风湿病专科医生');
+    $('aicPow').textContent=T('','AI answers may contain mistakes','AI的回答可能有误');$('aicReset').textContent=T('','Clear chat','清除对话')}
+  const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  function facName(id){const S=window.SMAP;return S&&S.name?S.name(id):''}
+  function render(text){
+    let h=esc(text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    h=h.replace(/\[\[F:(\d+)\]\]/g,(m,id)=>{const n=facName(+id);return n?`<button type="button" class="aic-fac" data-fid="${id}" title="${esc(T('地図で見る','Show on map','在地图上查看'))}">${PIN}${esc(n)}</button>`:''});
+    return h.replace(/\n/g,'<br>');
+  }
+  function bubble(m){const d=document.createElement('div');d.className='aic-msg '+(m.role==='user'?'u':'a')+(m.err?' err':'');
+    if(m.role==='user')d.textContent=m.text;else d.innerHTML=render(m.text);return d}
+  function draw(){
+    log.innerHTML='';
+    const n=document.createElement('div');n.className='aic-note';
+    n.innerHTML=T('このアシスタントは、サイトに掲載している学会の専門医名簿をもとに医療機関を探すお手伝いをします。<b>診断や治療のご相談には応じられません。</b>急な症状や強い痛み・息苦しさがあるときは、ためらわず119番または救急外来へ。掲載内容は変わっていることがあるため、受診前に医療機関へ直接ご確認ください。入力内容は回答のために外部のAIサービスへ送信されます。氏名や連絡先などの個人情報は入力しないでください。',
+      'This assistant helps you find facilities using the society specialist lists published on this site. <b>It cannot give diagnoses or treatment advice.</b> For urgent symptoms, call 119 or go to an emergency department. Listings may be out of date, so please confirm with the facility before visiting. Your messages are sent to an external AI service to generate answers; please do not enter personal information.',
+      '本助手根据本站收录的学会专科医生名单，协助查找医疗机构。<b>不提供诊断或治疗建议。</b>如有紧急症状，请拨打119或前往急诊。信息可能已有变动，就诊前请直接向医疗机构确认。您输入的内容将发送至外部AI服务以生成回答，请勿输入个人信息。');
+    log.append(n);
+    msgs.forEach(m=>log.append(bubble(m)));
+    if(!msgs.length){const s=document.createElement('div');s.className='aic-sug';
+      const ex=L==='ja'?['新宿駅の近くでリウマチ専門医がいるクリニック','札幌市で呼吸器の指導医がいる大きな病院','大阪市の糖尿病専門医（診療所）','関節が痛いときは、どの専門医？']
+        :L==='zh'?['新宿站附近有风湿病专科医生的诊所','札幌市有呼吸科指导医的大医院','大阪市的糖尿病专科医生']
+        :['Rheumatology clinic near Shinjuku Station','Large hospital in Sapporo with a respiratory supervising doctor','Diabetes specialist clinics in Osaka'];
+      ex.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);s.append(b)});log.append(s)}
+    if(busy){const d=document.createElement('div');d.className='aic-msg a';d.setAttribute('aria-label',T('回答を作成しています','Thinking','正在回答'));d.innerHTML='<span class="aic-dots"><i></i><i></i><i></i></span>';log.append(d)}
+    log.scrollTop=log.scrollHeight;
+  }
+  function save(){try{sessionStorage.setItem(KEY,JSON.stringify(msgs.slice(-20)))}catch(e){}}
+  const ERR={rate_limited:T('短い時間にたくさん質問が届いています。1分ほど待ってからお試しください。','Too many questions in a short time. Please wait a minute.','提问过于频繁，请稍候一分钟再试。'),
+    busy:T('ただいま混み合っています。少し待ってからお試しください。','The service is busy. Please try again shortly.','服务繁忙，请稍后再试。'),
+    def:T('うまく接続できませんでした。時間をおいてお試しいただくか、地図の検索をご利用ください。','Could not connect. Please try again later, or use the map search.','连接失败。请稍后再试，或使用地图搜索。')};
+  async function ask(text){
+    text=String(text||'').trim();if(!text||busy)return;
+    msgs.push({role:'user',text});busy=true;send.disabled=true;draw();save();
+    try{
+      const r=await fetch(api+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:msgs.filter(m=>!m.err).map(m=>({role:m.role,text:m.text}))})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.text)msgs.push({role:'assistant',text:j.text});
+      else msgs.push({role:'assistant',text:ERR[j.error]||ERR.def,err:true});
+    }catch(e){msgs.push({role:'assistant',text:ERR.def,err:true})}
+    busy=false;send.disabled=false;draw();save();input.focus();
+  }
+  log.addEventListener('click',e=>{const b=e.target.closest('.aic-fac');if(!b||!window.SMAP)return;close();window.SMAP.show(+b.dataset.fid)});
+  form.addEventListener('submit',e=>{e.preventDefault();const t=input.value;input.value='';input.style.height='';ask(t)});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.requestSubmit()}});
+  input.addEventListener('input',()=>{input.style.height='';input.style.height=Math.min(input.scrollHeight,120)+'px'});
+  function open(){panel.hidden=false;fab.hidden=true;draw();setTimeout(()=>input.focus(),30)}
+  function close(){panel.hidden=true;fab.hidden=false;fab.focus()}
+  fab.onclick=open;$('aicClose').onclick=close;
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('aicReset').onclick=()=>{msgs=[];save();draw();input.focus()};
+  fab.hidden=false;
+})();
+</script>

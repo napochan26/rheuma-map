@@ -1,0 +1,61 @@
+# AIチャットの中継サーバー（Cloudflare Worker）を公開・更新する
+# 必要な Secrets（GitHub → Settings → Secrets and variables → Actions）:
+#   CLOUDFLARE_API_TOKEN  … Cloudflare の「Edit Cloudflare Workers」テンプレートで作ったトークン
+#   ANTHROPIC_API_KEY     … Claude Console で作った API キー
+#   CLOUDFLARE_ACCOUNT_ID … （任意）Cloudflare のアカウントID
+name: chat-worker
+
+on:
+  push:
+    branches: [main]
+    paths: [chat-worker/**, map.json, stations.json, .github/workflows/chat-worker.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chat-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Secrets の確認
+        id: chk
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AK: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$CF" ] || [ -z "$AK" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN と ANTHROPIC_API_KEY が登録されていないため、公開をスキップしました。"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ok == 'true'
+        with:
+          node-version: 22
+      - name: テスト（サイトのデータを同梱用にコピーしてから確認）
+        if: steps.chk.outputs.ok == 'true'
+        working-directory: chat-worker
+        run: npm ci --no-audit --no-fund && npm test
+      - name: Cloudflare に公開
+        id: deploy
+        if: steps.chk.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: chat-worker
+          secrets: |
+            ANTHROPIC_API_KEY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: 公開先のURL
+        if: steps.chk.outputs.ok == 'true'
+        run: echo "::notice::チャット中継サーバーのURL ${{ steps.deploy.outputs.deployment-url }}"
