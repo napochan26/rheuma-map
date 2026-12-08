@@ -1164,6 +1164,7 @@ dialog#fix::backdrop{background:rgba(10,20,25,.45)}
     'すべて':['All','全部'],
     '行政区域・鉄道: 国土数値情報（国土交通省）を加工して作成':['Boundaries & railways: processed from National Land Numerical Information (MLIT)','行政区划・铁路：根据国土数值信息（国土交通省）加工制作'],
     '背景地図: OpenFreeMap（© OpenMapTiles、データ © OpenStreetMap contributors）、国土地理院（地理院タイル：淡色地図・写真）':['Base maps: OpenFreeMap (© OpenMapTiles, data © OpenStreetMap contributors) and the Geospatial Information Authority of Japan (GSI Tiles: pale map, aerial photos)','底图：OpenFreeMap（© OpenMapTiles，数据 © OpenStreetMap contributors）、日本国土地理院（地理院瓦片：淡色地图・航空照片）'],
+    '地域から探す（一覧）':['Browse by area','按地区浏览'],
     '標準':['Standard','标准'],
     '地理院地図':['GSI map','国土地理院地图'],
     '航空写真':['Aerial photo','航空照片'],
@@ -1222,7 +1223,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // language helpers (LANG, T3, tr come from the language block above)
 const EN=LANG==='en',ZH=LANG==='zh';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fd=s=>{if(!EN)return s;const m=/(\d+)年(\d+)月(\d+)日/.exec(s||'');return m?`${MON[m[2]-1]} ${+m[3]}, ${m[1]}`:s};
+const fd=s=>{if(!EN)return s;const m=/(\d+)年(\d+)月(\d+)日/.exec(s||'');if(m)return `${MON[m[2]-1]} ${+m[3]}, ${m[1]}`;const y=/(\d+)年(\d+)月/.exec(s||'');return y?`${MON[y[2]-1]} ${y[1]}`:s};
 const PREF_EN=["Hokkaido","Aomori","Iwate","Miyagi","Akita","Yamagata","Fukushima","Ibaraki","Tochigi","Gunma","Saitama","Chiba","Tokyo","Kanagawa","Niigata","Toyama","Ishikawa","Fukui","Yamanashi","Nagano","Gifu","Shizuoka","Aichi","Mie","Shiga","Kyoto","Osaka","Hyogo","Nara","Wakayama","Tottori","Shimane","Okayama","Hiroshima","Yamaguchi","Tokushima","Kagawa","Ehime","Kochi","Fukuoka","Saga","Nagasaki","Kumamoto","Oita","Miyazaki","Kagoshima","Okinawa"];
 const prefName=i=>T3(PREFS[i],PREF_EN[i],PREFS[i].replace('県','县'));
 // romaji place search: each facility knows its prefecture, municipality and town in romaji (e.g. "kanagawa ken kawasaki shi nakahara ku kosugimachi")
