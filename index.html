@@ -1231,9 +1231,9 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612080707').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612080707')).then(r=>r.json());
-const enP=LANG==='en'?fetch('en.json?v=202612080707').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const dataP=fetch('map.json?v=202612080711').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612080711')).then(r=>r.json());
+const enP=LANG==='en'?fetch('en.json?v=202612080711').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1241,6 +1241,8 @@ const DT={
   resp:{en:{label:'Pulmonologist',short:'Pulmonology',society:'Japanese Respiratory Society',src:'Specialist search'},zh:{label:'呼吸科专科医生',short:'呼吸科',society:'日本呼吸器学会',src:'专科医生检索'}},
   diab:{en:{label:'Diabetologist',short:'Diabetes',society:'Japan Diabetes Society',src:'Specialist search'},zh:{label:'糖尿病专科医生',short:'糖尿病',society:'日本糖尿病学会',src:'专科医生检索'}},
   naika:{en:{label:'Internal Medicine Specialist',short:'IM',society:'Japanese Society of Internal Medicine',src:'List of internal medicine specialists (Japanese Medical Specialty Board)'},zh:{label:'内科专科医生',short:'内科',society:'日本内科学会',src:'内科专科医生名单'}},
+  seikei:{en:{label:'Orthopaedic Surgery Specialist',short:'Ortho',society:'Japanese Orthopaedic Association',src:'List of orthopaedic specialists'},zh:{label:'骨科专科医生',short:'骨科',society:'日本整形外科学会',src:'骨科专科医生名单'}},
+  bronch:{en:{label:'Bronchoscopy Specialist',short:'Broncho.',society:'Japan Society for Respiratory Endoscopy',src:'Bronchoscopy instructors & specialists search'},zh:{label:'支气管镜专科医生',short:'支气管镜',society:'日本呼吸器内视镜学会',src:'支气管镜指导医・专科医生检索'}},
   sogo:{en:{label:'Certified Internist',short:'Internal Med.',society:'Japanese Society of Internal Medicine',src:'List of certified internists (総合内科専門医)'},zh:{label:'综合内科专科医生',short:'综合内科',society:'日本内科学会',src:'综合内科专科医生名单'}},
   rheum_edu:{en:{label:'JCR training facility',society:'Japan College of Rheumatology',src:'List of educational facilities'},zh:{label:'风湿病教育机构',society:'日本风湿病学会',src:'教育机构一览'}},
   resp_1:{en:{label:'Pulm. core training site',society:'Japanese Respiratory Society',src:'Facilities applying for pulmonology specialty training'},zh:{label:'呼吸科 基干机构',society:'日本呼吸器学会',src:'呼吸内科领域专科培训 申请机构一览'}},
@@ -1267,7 +1269,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612080707').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612080711').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1364,7 +1366,7 @@ function setSpec(k){
 $('#updSite').textContent=fd($('#updSite').textContent);
 $('#srcList').innerHTML=QUALS.map(s=>T3(`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`,`${esc(s.society)} (${esc(fd(s.asof))})`,`${esc(s.society)}（${esc(s.asof)}获取）`)).join(T3('、','; ','；'))+(data.bedsSrc?T3(`、病床数・病院の機能は厚生労働省などの公開データ（詳しくは「このサイトについて」）`,`; beds & hospital types: MHLW and others (see “About”)`,`；床位数和医院功能来自厚生劳动省等的公开数据（详见“关于本站”）`):'');
 $('#srcDlg').innerHTML=QUALS.map(s=>T3(
-    `<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。この名簿には勤務先が載っていないため、地図上の医師のうち氏名と都道府県が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`,
+    `<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。地図上の医師のうち、氏名と'+(s.k==='bronch'?'地方（学会の支部）':'都道府県')+'が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`,
     `<li>${esc(s.label)}: ${esc(s.society)}, “<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>” (fetched ${esc(fd(s.asof))}${s.listDate?`; the society’s list is as of ${esc(fd(s.listDate))}`:''})${s.extra?'. This list does not include workplaces, so doctors on the map whose name and prefecture match the list are marked “'+esc(s.short)+'” (they may be a different person with the same name)':''}</li>`,
     `<li>${esc(s.label)}：${esc(s.society)}“<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>”（${esc(s.asof)}获取${s.listDate?`，学会名单为${esc(s.listDate)}的版本`:''}）${s.extra?'。该名单未载明工作单位，因此对地图上姓名和都道府县与名单一致的医生标注“'+esc(s.short)+'”（可能为同名同姓的其他人）':''}</li>`)).join('')
   +CERTS.filter(c=>c.src).map(c=>T3(
