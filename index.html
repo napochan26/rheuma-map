@@ -698,7 +698,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#F3F5F4; --surface:#FFFFFF; --ink:#16252D; --muted:#5B6B72; --line:#DCE3E2;
   --accent:#0B6A73; --accent-ink:#FFFFFF; --accent-soft:#E2F0EF;
   --sea:#D5E4EA; --land:#FFFFFF; --border:#9FB2B1; --muni:#C9D5D4; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
-  --s-rheum:#0B6A73; --s-resp:#C8502A; --s-diab:#A8326E; --s-sogo:#6B4FB3; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
+  --s-rheum:#0B6A73; --s-resp:#C8502A; --s-diab:#A8326E; --s-sogo:#6B4FB3; --s-naika:#5E7A2E; --s-seikei:#8A5A2B; --s-bronch:#2F6F9F; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#33434C; --cl-ink:#FFFFFF;
   --gold:#A77C14; --fn:#2F5D8A;
   --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
   --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
@@ -709,13 +709,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0F171B; --surface:#152128; --ink:#E4ECEC; --muted:#93A4A9; --line:#24343B;
   --accent:#4FB8BF; --accent-ink:#06262A; --accent-soft:#163A3E;
   --sea:#0A1216; --land:#1C2A31; --border:#40565F; --muni:#2E4049; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#B9C7CC; --cl-ink:#0F171B; --gold:#E0B44A; --fn:#8DB4E0;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
 
 html,body{height:100%;margin:0}
@@ -1231,15 +1231,16 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 // Load order for speed: map shell first, prefecture outlines + facility pins next, doctor details in the background.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612080642').then(r=>r.json());
-const docsP=dataP.then(()=>fetch('doctors.json?v=202612080642')).then(r=>r.json());
-const enP=LANG==='en'?fetch('en.json?v=202612080642').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const dataP=fetch('map.json?v=202612080707').then(r=>r.json());
+const docsP=dataP.then(()=>fetch('doctors.json?v=202612080707')).then(r=>r.json());
+const enP=LANG==='en'?fetch('en.json?v=202612080707').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
   rheum:{en:{label:'Rheumatologist',short:'Rheumatology',society:'Japan College of Rheumatology',src:'Rheumatology specialist & facility search'},zh:{label:'风湿病专科医生',short:'风湿病',society:'日本风湿病学会',src:'风湿病专科医生・指导医・机构检索'}},
   resp:{en:{label:'Pulmonologist',short:'Pulmonology',society:'Japanese Respiratory Society',src:'Specialist search'},zh:{label:'呼吸科专科医生',short:'呼吸科',society:'日本呼吸器学会',src:'专科医生检索'}},
   diab:{en:{label:'Diabetologist',short:'Diabetes',society:'Japan Diabetes Society',src:'Specialist search'},zh:{label:'糖尿病专科医生',short:'糖尿病',society:'日本糖尿病学会',src:'专科医生检索'}},
+  naika:{en:{label:'Internal Medicine Specialist',short:'IM',society:'Japanese Society of Internal Medicine',src:'List of internal medicine specialists (Japanese Medical Specialty Board)'},zh:{label:'内科专科医生',short:'内科',society:'日本内科学会',src:'内科专科医生名单'}},
   sogo:{en:{label:'Certified Internist',short:'Internal Med.',society:'Japanese Society of Internal Medicine',src:'List of certified internists (総合内科専門医)'},zh:{label:'综合内科专科医生',short:'综合内科',society:'日本内科学会',src:'综合内科专科医生名单'}},
   rheum_edu:{en:{label:'JCR training facility',society:'Japan College of Rheumatology',src:'List of educational facilities'},zh:{label:'风湿病教育机构',society:'日本风湿病学会',src:'教育机构一览'}},
   resp_1:{en:{label:'Pulm. core training site',society:'Japanese Respiratory Society',src:'Facilities applying for pulmonology specialty training'},zh:{label:'呼吸科 基干机构',society:'日本呼吸器学会',src:'呼吸内科领域专科培训 申请机构一览'}},
@@ -1266,7 +1267,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612080642').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612080707').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
