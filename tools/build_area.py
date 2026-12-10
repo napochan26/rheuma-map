@@ -108,7 +108,7 @@ table{width:100%;border-collapse:collapse;background:var(--surface);border:1px s
 
 def page(path, title, desc, h1, body, crumbs, color=None, ld=None):
     """path: area/ からの相対ディレクトリ（'' = area/）。crumbs: [(name, dir or None)]"""
-    depth = path.count('/') + 1 if path else 1
+    depth = path.count('/') + 2 if path else 1
     up = '../' * depth                                      # → サイトのルート
     canon = BASE + 'area/' + (path + '/' if path else '')
     items = [(SITE, BASE)] + [(n, BASE + 'area/' + (d + '/' if d else '')) for n, d in crumbs]
