@@ -7,10 +7,10 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="全国専門医アトラス">
-<meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・整形外科専門医の医療機関マップ">
+<meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・肝臓・整形外科専門医の医療機関マップ">
 <meta property="og:url" content="https://napochan26.github.io/rheuma-map/">
-<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会・日本神経学会・日本循環器学会・日本血液学会・日本整形外科学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医・神経内科専門医・循環器専門医・血液専門医・整形外科専門医が在籍する医療機関と、人工関節・脊椎の手術やカテーテル治療などの年間件数（厚生労働省DPC公開データ）を地図で探せる非営利の情報サイトです。">
-<title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・整形外科の専門医がいる病院を地図で探す</title>
+<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会・日本神経学会・日本循環器学会・日本血液学会・日本肝臓学会・日本整形外科学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医・神経内科専門医・循環器専門医・血液専門医・肝臓専門医・整形外科専門医が在籍する医療機関と、人工関節・脊椎の手術、カテーテル治療、肝がん治療などの年間件数（厚生労働省DPC公開データ）を地図で探せる非営利の情報サイトです。">
+<title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・肝臓・整形外科の専門医がいる病院を地図で探す</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
@@ -1444,12 +1444,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // Load order for speed: map shell first, prefecture outlines + facility pins next. Doctor details (the largest file)
 // are fetched only when needed: first facility opened, first search typed, or after the page has been idle a while.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('mapc.json?v=202612100552').then(r=>r.json());
+const dataP=fetch('mapc.json?v=202612100556').then(r=>r.json());
 // addresses come in a second file (addr.json) so the pins can be drawn first; filled in when they arrive
-const addrP=dataP.then(()=>fetch('addr.json?v=202612100552')).then(r=>r.json()).catch(()=>null);
+const addrP=dataP.then(()=>fetch('addr.json?v=202612100556')).then(r=>r.json()).catch(()=>null);
 let _docsP=null,onDocs=null;
-const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100552')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
-const enP=LANG==='en'?fetch('en.json?v=202612100552').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100556')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
+const enP=LANG==='en'?fetch('en.json?v=202612100556').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1490,7 +1490,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100552').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100556').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1508,7 +1508,7 @@ const procsFor=k=>PROCS.filter(p=>p.spec===k);
 // treatment volumes: proc_<tab>.json, fetched only for the tab in use (すべて: all, when a facility is opened)
 const PSPECS=[...new Set(PROCS.map(p=>p.spec))],procL={};let procReady=false;
 const procOK=k=>!!(procL[k]&&procL[k].ok);
-const loadProc=k=>Promise.all((k?[k]:PSPECS.includes(state.spec)?[state.spec]:state.spec==='all'?PSPECS:[]).filter(s=>PSPECS.includes(s)).map(s=>procL[s]||(procL[s]=fetch('proc_'+s+'.json?v=202612100552').then(r=>r.json()).then(d=>{d.v.forEach(([i,pi,n,rk,prk,dd,pn])=>{const f=F[i];(f.pr||(f.pr=[]))[pi]={n,rk,prk,dd,pn}});procL[s].ok=1;procReady=true;onProc()}).catch(()=>{delete procL[s]}))));
+const loadProc=k=>Promise.all((k?[k]:PSPECS.includes(state.spec)?[state.spec]:state.spec==='all'?PSPECS:[]).filter(s=>PSPECS.includes(s)).map(s=>procL[s]||(procL[s]=fetch('proc_'+s+'.json?v=202612100556').then(r=>r.json()).then(d=>{d.v.forEach(([i,pi,n,rk,prk,dd,pn])=>{const f=F[i];(f.pr||(f.pr=[]))[pi]={n,rk,prk,dd,pn}});procL[s].ok=1;procReady=true;onProc()}).catch(()=>{delete procL[s]}))));
 const pName=p=>EN&&p.labelEn||p.short;
 const focusP=()=>state.sort.startsWith('p:')?+state.sort.slice(2):state.size>=0?state.size:state.po;
 const pv=(f,i)=>f.pr&&f.pr[i];
