@@ -755,9 +755,9 @@ header.bar{grid-column:1/-1;background:var(--surface);border-bottom:1px solid va
 .hnav{display:flex;align-items:center;height:100%}
 .hnav a,.hnav button{display:inline-flex;align-items:center;height:100%;padding:0 12px;border:0;background:none;color:var(--brand-ink);font-size:11.5px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;border-left:1px solid rgba(255,255,255,.14)}
 .hnav a:hover,.hnav button:hover{background:rgba(255,255,255,.08)}
-.mast{display:flex;align-items:center;gap:24px;height:68px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.mast{display:flex;align-items:center;gap:24px;height:58px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
-.mark{width:36px;height:36px;flex:none}
+.mark{width:32px;height:32px;flex:none}
 .brand h1{display:flex;align-items:center;gap:16px;margin:0;font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:.08em;line-height:1.2;white-space:nowrap;color:var(--ink)}
 .brand small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:400;padding-left:16px;border-left:1px solid var(--line2);line-height:1.5}
 :root[lang="en"] .brand h1{letter-spacing:.005em}
@@ -765,7 +765,7 @@ header.bar{grid-column:1/-1;background:var(--surface);border-bottom:1px solid va
 .stat{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;padding:0 20px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0}
 .stat:last-child{padding-right:0}
-.stat b{font-family:var(--f-data);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.stat b{font-family:var(--f-data);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
 .stat span{font-size:11px;color:var(--muted);letter-spacing:.08em;line-height:1.4}
 .aboutbtn{font:inherit}
 
@@ -779,11 +779,11 @@ header.bar{grid-column:1/-1;background:var(--surface);border-bottom:1px solid va
 
 /* ---------- side panel ---------- */
 aside.panel{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
-.controls{padding:0 24px 16px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}
+.controls{padding:0 24px 14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
 .search{position:relative}
 .search > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.search input{width:100%;height:46px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);padding:0 42px 0 42px;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.search input{width:100%;height:42px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);padding:0 42px 0 42px;font-size:15px;transition:border-color .15s,box-shadow .15s}
 .search input::placeholder{color:color-mix(in srgb,var(--muted) 85%,transparent)}
 .search input:hover{border-color:var(--muted)}
 .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
@@ -845,7 +845,7 @@ select.pref:hover{border-color:var(--muted)}
 .adv summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
 .adv[open] summary{border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
 .adv[open] summary::before{transform:rotate(45deg)}
-.adv .advsub{font-size:11px;font-weight:400;color:var(--muted)}
+.adv .advsub{font-size:11px;font-weight:400;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adv .advn{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-sm);background:var(--accent);color:var(--accent-ink);font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-data)}
 .advbody{display:flex;flex-direction:column;gap:12px;padding:14px}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden;align-self:flex-start}
@@ -1094,6 +1094,24 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
   .dlg-head{padding:14px 20px}.dlg-body{padding:4px 20px 24px}
 }
 @media (max-width: 420px){.stats{display:none}}
+/* compact balance (2026-12-10): on wide screens in Japanese all tabs fit in one row, icon above the name */
+@media (min-width: 861px){
+  :root:not([lang="en"]) .stabs.many{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}
+  :root:not([lang="en"]) .stabs.many .stab{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px 7px;text-align:center;font-size:12px}
+  :root:not([lang="en"]) .stabs.many .stab:nth-child(n+4){border-top:0}
+  :root:not([lang="en"]) .stabs.many .stab:nth-child(3n+1)::before{display:block}
+  :root:not([lang="en"]) .stabs.many .stab:first-child::before{display:none}
+  :root:not([lang="en"]) .stabs.many .stab .ic{width:30px;height:30px}
+  :root:not([lang="en"]) .stabs.many .stab .ic svg{width:19px;height:19px}
+  :root:not([lang="en"]) .stabs.many .stab .tx{align-items:center}
+  :root:not([lang="en"]) .stabs.many .stab .n{font-size:10.5px}
+  :root[lang="en"] .stabs.many .stab{padding-block:6px 7px}
+  :root[lang="en"] .stabs.many .stab .ic{width:26px;height:26px}
+  :root[lang="en"] .stabs.many .stab .ic svg{width:17px;height:17px}
+  .adv .reqbox{padding-bottom:12px;border-bottom:1px solid var(--line)}
+  footer.src.min .srclinks a[href="area/"]{display:none}
+  footer.src.min{padding-block:8px}
+}
 /* 5+ tabs: two rows of three, each with an icon so the specialty reads at a glance */
 .stabs.many,:root[lang="en"] .stabs.many{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stabs.many .stab:nth-child(n+4){border-top:1px solid var(--line)}
@@ -1160,12 +1178,12 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
         <select class="pref" id="pref" aria-label="都道府県"><option value="">全国</option></select>
         <label class="toggle"><input type="checkbox" id="inView" checked> 地図の範囲内のみ</label>
       </div>
+      <details class="adv" id="adv"><summary><span>さらに絞り込む</span><span class="advsub">あわせ持つ資格・指導医・認定施設・病床数</span><b class="advn" id="advN" hidden></b></summary><div class="advbody">
       <div class="reqbox">
         <div class="reqhead"><span class="label">あわせ持つ資格で絞り込む</span><button type="button" class="lnk" id="reqClear" hidden>解除</button></div>
         <div class="reqtiers" id="chips" style="display:flex;flex-direction:column;gap:8px"></div>
         <div class="reqnote" id="reqNote" aria-live="polite"></div>
       </div>
-      <details class="adv" id="adv"><summary><span>さらに絞り込む</span><span class="advsub">指導医・認定施設・病床数・病院の機能</span><b class="advn" id="advN" hidden></b></summary><div class="advbody">
       <label class="toggle"><input type="checkbox" id="sidoOnly"> 指導医が在籍する施設のみ</label>
       <label class="toggle"><input type="checkbox" id="certOnly"> 学会の認定施設（教育・研修施設）のみ</label>
       <div class="hbox">
@@ -1259,6 +1277,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
     '解除':['Clear','清除'],
     'さらに絞り込む':['More filters','更多筛选'],
     '指導医・認定施設・病床数・病院の機能':['Instructors, certified sites, beds, hospital type','指导医・认定机构・床位数・医院功能'],
+    'あわせ持つ資格・指導医・認定施設・病床数':['Other qualifications, instructors, certified sites, beds','兼有资格・指导医・认定机构・床位数'],
     '指導医が在籍する施設のみ':['Only facilities with an instructor (指導医)','仅显示有指导医的机构'],
     '学会の認定施設（教育・研修施設）のみ':['Only society-certified training facilities','仅显示学会认定的教育・研修机构'],
     '病床数・病院の機能で絞り込む':['Filter by beds and hospital type','按床位数和医院功能筛选'],
@@ -1357,10 +1376,10 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // Load order for speed: map shell first, prefecture outlines + facility pins next. Doctor details (the largest file)
 // are fetched only when needed: first facility opened, first search typed, or after the page has been idle a while.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612100143').then(r=>r.json());
+const dataP=fetch('map.json?v=202612100146').then(r=>r.json());
 let _docsP=null,onDocs=null;
-const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100143')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
-const enP=LANG==='en'?fetch('en.json?v=202612100143').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100146')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
+const enP=LANG==='en'?fetch('en.json?v=202612100146').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1398,7 +1417,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100143').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100146').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1481,6 +1500,7 @@ function syncChips(){
   const qs=on.map(q=>q.label).join(T3('と',' + ','和'));
   $('#reqNote').textContent=!on.length?'':state.spec==='all'?T3(`${qs}を${on.length>1?'すべて':''}持つ医師だけを表示中`,`Showing only doctors who are ${on.length>1?'all of: ':''}${qs}`,`仅显示${on.length>1?'同时':''}具有${qs}资格的医生`):T3(`${act()[0].label}のうち、${qs}も持つ医師だけを表示中`,`Showing ${act()[0].label}s who are also ${qs}`,`仅显示${act()[0].label}中同时具有${qs}资格的医生`);
   $('#reqClear').hidden=!on.length;
+  if(typeof advN==='function')try{advN()}catch(e){}
 }
 $('#reqClear').onclick=()=>{state.req.clear();saveState();syncChips();refresh(true);if(state.sel!=null)reselect()};
 function saveState(){store.set('smap',{spec:state.spec,req:[...state.req]})}
@@ -1810,7 +1830,7 @@ $('#pref').onchange=e=>{state.pref=e.target.value;refresh();
 function zoomPref(){if(!prefLayer)return;const lyr=prefLayer.getLayers().find(l=>l.feature.properties.id==state.pref);if(lyr)map.fitBounds(lyr.getBounds(),{padding:[20,20]})}
 $('#sidoOnly').onchange=e=>{state.sido=e.target.checked;advN();refresh()};
 $('#certOnly').onchange=e=>{state.cert=e.target.checked;advN();refresh()};
-function advN(){const n=(state.sido?1:0)+(state.cert?1:0)+(state.beds?1:0)+state.fn.size;$('#advN').hidden=!n;$('#advN').textContent=n}
+function advN(){const n=(state.sido?1:0)+(state.cert?1:0)+(state.beds?1:0)+state.fn.size+state.req.size;$('#advN').hidden=!n;$('#advN').textContent=n}
 FUNCS.forEach((fn,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c','var(--fn)');b.setAttribute('aria-pressed','false');b.title=fn.note||'';b.textContent=fn.label;
   b.onclick=()=>{state.fn.has(i)?state.fn.delete(i):state.fn.add(i);syncH();refresh()};$('#fchips').append(b)});
 $('#bedSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.beds=+b.dataset.b;syncH();refresh()});
@@ -1953,7 +1973,7 @@ setTimeout(()=>{const c=navigator.connection;if(!(c&&(c.saveData||/2g|3g/.test(c
   const set=m=>{f.classList.toggle('min',m);b.setAttribute('aria-expanded',String(!m));
     b.lastChild.textContent=m?(en?'Show':'表示'):(en?'Minimize':'縮小');
     b.title=m?(en?'Show sources and notes':'出典・注意書きを表示'):(en?'Hide sources and notes':'出典・注意書きを縮小');};
-  let m=false;try{m=localStorage.getItem(K)==='1'}catch(e){}
+  let m=innerWidth>860;try{const v=localStorage.getItem(K);if(v)m=v==='1'}catch(e){}
   set(m);
   b.addEventListener('click',()=>{m=!m;set(m);try{localStorage.setItem(K,m?'1':'0')}catch(e){}});
 })();
