@@ -704,7 +704,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --brand:#0F2C4C; --brand-ink:#FFFFFF; --brand2:#163A60;
   --accent:#1D5394; --accent-ink:#FFFFFF; --accent-soft:#EBF1F8;
   --sea:#DCE5EC; --land:#FFFFFF; --border:#A9B6C1; --muni:#D3DBE2; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
-  --s-rheum:#0B6E78; --s-resp:#C4532C; --s-diab:#A3336C; --s-neuro:#2D7D46; --s-cardio:#B3122E; --s-sogo:#5E4BA8; --s-naika:#557230; --s-seikei:#86592D; --s-hem:#8A3FA0; --s-bronch:#2D6A98; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#1F3550; --cl-ink:#FFFFFF;
+  --s-rheum:#0B6E78; --s-resp:#C4532C; --s-diab:#A3336C; --s-neuro:#2D7D46; --s-cardio:#B3122E; --s-sogo:#5E4BA8; --s-naika:#557230; --s-seikei:#86592D; --s-hem:#8A3FA0; --s-liver:#A8660C; --s-bronch:#2D6A98; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#1F3550; --cl-ink:#FFFFFF;
   --gold:#9C7412; --fn:#2B5A86;
   --gl-filter:saturate(.5) brightness(1.02);
   --r:6px; --r-sm:4px; --r-lg:8px;
@@ -719,7 +719,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
   --accent:#7FB0E8; --accent-ink:#0B1A2B; --accent-soft:#16283B;
   --sea:#0A1117; --land:#18232D; --border:#3C4D5E; --muni:#2A3846; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-liver:#E9AE57; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
   --gl-filter:none;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35); --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -727,7 +727,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
   --accent:#7FB0E8; --accent-ink:#0B1A2B; --accent-soft:#16283B;
   --sea:#0A1117; --land:#18232D; --border:#3C4D5E; --muni:#2A3846; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
-  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
+  --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-liver:#E9AE57; --s-bronch:#7FB6E0; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
   --gl-filter:none;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35); --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.45); color-scheme:dark}
 :root[lang="en"]{--f-body:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;--f-display:var(--f-body)}
@@ -1154,6 +1154,16 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
   :root:not([lang="en"]) .stabs.many.x8 .stab{padding-inline:0;font-size:11.5px}
   :root:not([lang="en"]) .stabs.many.x8 .stab .n{font-size:10px;letter-spacing:-.4px}
 }
+/* 9+ tabs on wide screens: two rows of five (one row of 9 got too cramped in the 400px sidebar) */
+@media (min-width: 861px){
+  :root:not([lang="en"]) .stabs.many.x9{grid-template-columns:repeat(5,minmax(0,1fr))}
+  :root:not([lang="en"]) .stabs.many.x9 .stab{font-size:12px;padding:7px 2px 6px}
+  :root:not([lang="en"]) .stabs.many.x9 .stab .n{font-size:10.5px;letter-spacing:0}
+  :root:not([lang="en"]) .stabs.many.x9 .stab:nth-child(n+6){border-top:1px solid var(--line)}
+  :root:not([lang="en"]) .stabs.many.x9 .stab:nth-child(5n+1)::before{display:none}
+  :root:not([lang="en"]) .stabs.many.x9 .stab .ic{width:28px;height:28px}
+  :root:not([lang="en"]) .stabs.many.x9 .stab .ic svg{width:18px;height:18px}
+}
 /* 7+ tabs on phones: two rows of four, icon above the name, so the tab block stays short */
 @media (max-width: 860px){
   .stabs.many.x7,:root[lang="en"] .stabs.many.x7{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1434,12 +1444,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // Load order for speed: map shell first, prefecture outlines + facility pins next. Doctor details (the largest file)
 // are fetched only when needed: first facility opened, first search typed, or after the page has been idle a while.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('mapc.json?v=202612100453').then(r=>r.json());
+const dataP=fetch('mapc.json?v=202612100552').then(r=>r.json());
 // addresses come in a second file (addr.json) so the pins can be drawn first; filled in when they arrive
-const addrP=dataP.then(()=>fetch('addr.json?v=202612100453')).then(r=>r.json()).catch(()=>null);
+const addrP=dataP.then(()=>fetch('addr.json?v=202612100552')).then(r=>r.json()).catch(()=>null);
 let _docsP=null,onDocs=null;
-const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100453')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
-const enP=LANG==='en'?fetch('en.json?v=202612100453').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100552')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
+const enP=LANG==='en'?fetch('en.json?v=202612100552').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1451,6 +1461,7 @@ const DT={
   naika:{en:{label:'Internal Medicine Specialist',short:'IM',society:'Japanese Society of Internal Medicine',src:'List of internal medicine specialists (Japanese Medical Specialty Board)'},zh:{label:'内科专科医生',short:'内科',society:'日本内科学会',src:'内科专科医生名单'}},
   seikei:{en:{label:'Orthopaedic Surgery Specialist',short:'Ortho',society:'Japanese Orthopaedic Association',src:'List of orthopaedic specialists'},zh:{label:'骨科专科医生',short:'骨科',society:'日本整形外科学会',src:'骨科专科医生名单'}},
   hem:{en:{label:'Hematologist',short:'Hematology',society:'Japanese Society of Hematology',src:'Board-certified hematologist search'},zh:{label:'血液科专科医生',short:'血液科',society:'日本血液学会',src:'血液专科医生检索'}},
+  liver:{en:{label:'Hepatologist',short:'Hepatology',society:'Japan Society of Hepatology',src:'List of board-certified hepatologists'},zh:{label:'肝脏专科医生',short:'肝脏',society:'日本肝脏学会',src:'肝脏专科医生名单'}},
   bronch:{en:{label:'Bronchoscopy Specialist',short:'Broncho.',society:'Japan Society for Respiratory Endoscopy',src:'Bronchoscopy instructors & specialists search'},zh:{label:'支气管镜专科医生',short:'支气管镜',society:'日本呼吸器内视镜学会',src:'支气管镜指导医・专科医生检索'}},
   sogo:{en:{label:'Certified Internist',short:'Internal Med.',society:'Japanese Society of Internal Medicine',src:'List of certified internists (総合内科専門医)'},zh:{label:'综合内科专科医生',short:'综合内科',society:'日本内科学会',src:'综合内科专科医生名单'}},
   rheum_edu:{en:{label:'JCR training facility',society:'Japan College of Rheumatology',src:'List of educational facilities'},zh:{label:'风湿病教育机构',society:'日本风湿病学会',src:'教育机构一览'}},
@@ -1479,7 +1490,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100453').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100552').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1497,7 +1508,7 @@ const procsFor=k=>PROCS.filter(p=>p.spec===k);
 // treatment volumes: proc_<tab>.json, fetched only for the tab in use (すべて: all, when a facility is opened)
 const PSPECS=[...new Set(PROCS.map(p=>p.spec))],procL={};let procReady=false;
 const procOK=k=>!!(procL[k]&&procL[k].ok);
-const loadProc=k=>Promise.all((k?[k]:PSPECS.includes(state.spec)?[state.spec]:state.spec==='all'?PSPECS:[]).filter(s=>PSPECS.includes(s)).map(s=>procL[s]||(procL[s]=fetch('proc_'+s+'.json?v=202612100453').then(r=>r.json()).then(d=>{d.v.forEach(([i,pi,n,rk,prk,dd,pn])=>{const f=F[i];(f.pr||(f.pr=[]))[pi]={n,rk,prk,dd,pn}});procL[s].ok=1;procReady=true;onProc()}).catch(()=>{delete procL[s]}))));
+const loadProc=k=>Promise.all((k?[k]:PSPECS.includes(state.spec)?[state.spec]:state.spec==='all'?PSPECS:[]).filter(s=>PSPECS.includes(s)).map(s=>procL[s]||(procL[s]=fetch('proc_'+s+'.json?v=202612100552').then(r=>r.json()).then(d=>{d.v.forEach(([i,pi,n,rk,prk,dd,pn])=>{const f=F[i];(f.pr||(f.pr=[]))[pi]={n,rk,prk,dd,pn}});procL[s].ok=1;procReady=true;onProc()}).catch(()=>{delete procL[s]}))));
 const pName=p=>EN&&p.labelEn||p.short;
 const focusP=()=>state.sort.startsWith('p:')?+state.sort.slice(2):state.size>=0?state.size:state.po;
 const pv=(f,i)=>f.pr&&f.pr[i];
@@ -1545,6 +1556,7 @@ const SICON={
   diab:SV('<path d="M12 3.2s-6.2 6.8-6.2 11.4a6.2 6.2 0 0 0 12.4 0C18.2 10 12 3.2 12 3.2Z"/><path d="M9.3 15.2a2.8 2.8 0 0 0 2.4 2.6"/>'),
   neuro:SV('<path d="M12 5.6v13.6"/><path d="M12 5.6a2.9 2.9 0 0 0-4.9.8 3 3 0 0 0-2.6 3.9 3.1 3.1 0 0 0 .1 4.6 3 3 0 0 0 3 4.1 2.7 2.7 0 0 0 4.4.2"/><path d="M12 5.6a2.9 2.9 0 0 1 4.9.8 3 3 0 0 1 2.6 3.9 3.1 3.1 0 0 1-.1 4.6 3 3 0 0 1-3 4.1 2.7 2.7 0 0 1-4.4.2"/><path d="M8.3 10.6c1.2 0 2.3.6 2.9 1.7M15.7 10.6c-1.2 0-2.3.6-2.9 1.7M8 15.4c1.4-.2 2.6.4 3.3 1.3M16 15.4c-1.4-.2-2.6.4-3.3 1.3"/>'),
   seikei:SV('<g transform="rotate(-45 12 12)"><path d="M7.2 10H16.8a2.4 2.4 0 1 1 2.5 2 2.4 2.4 0 1 1-2.5 2H7.2a2.4 2.4 0 1 1-2.5-2 2.4 2.4 0 1 1 2.5-2Z"/></g>'),
+  liver:SV('<path d="M3.2 9.6C3.2 6 6.6 4.4 11 4.4c4.6 0 9.8.8 9.8 3.6 0 3.9-5.2 8-10.6 10.9-2 1.1-3.9.4-4.9-1.4C4 15.3 3.2 12.4 3.2 9.6Z"/><path d="M11.6 4.6c-1 3-.8 6.2 1 9"/>'),
   hem:SV('<circle cx="8.6" cy="8.6" r="4.9"/><circle cx="8.6" cy="8.6" r="1.7"/><circle cx="16" cy="16" r="4.4"/><circle cx="16" cy="16" r="1.5"/>'),
   cardio:SV('<path d="M12 20.2s-8-4.8-8-10.6A4.5 4.5 0 0 1 12 6.9a4.5 4.5 0 0 1 8 2.7c0 5.8-8 10.6-8 10.6Z"/><path d="M6.8 12.6h2.6l1.4-2.4 2.2 4.6 1.4-2.2h2.8"/>'),
 };
