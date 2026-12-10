@@ -1379,7 +1379,7 @@ const geoP=fetch('pref.json').then(r=>r.json());
 const dataP=fetch('map.json?v=202612100146').then(r=>r.json());
 let _docsP=null,onDocs=null;
 const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100146')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
-const enP=LANG==='en'?fetch('en.json?v=202612100146').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const enP=LANG==='en'?fetch('en.json?v=202612101100').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
