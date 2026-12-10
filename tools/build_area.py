@@ -210,7 +210,7 @@ for p in range(1, 48):
             cf = [f for f in sf if in_area(f, c)]
             if not cf: continue
             m = MN[c]; ind = MN[c]['parent'] is not None
-            rows.append(f'<tr><td>{"　" if ind else ""}<a href="{m["slug"]}/{k}/">{E(m.get("short", m["name"]))}</a></td><td class="n">{len(cf)}</td><td class="n">{sum(f["cnt"][k] for f in cf)}</td></tr>')
+            rows.append(f'<tr><td>{"　" if ind else ""}<a href="../{m["slug"]}/{k}/">{E(m.get("short", m["name"]))}</a></td><td class="n">{len(cf)}</td><td class="n">{sum(f["cnt"][k] for f in cf)}</td></tr>')
         top = sortf(sf, k)[:30]
         chips = spec_chips(s, [(o, f'../{o["k"]}/', tot(fs, o['k'])[1]) for o in SPECS if tot(fs, o['k'])[0]])
         body = f"""<p class="lead">{E(pn)}で{E(s['label'])}（{E(s['society'])}の認定）が在籍している病院・クリニックを、市区町村ごとにまとめています。</p>{chips}
