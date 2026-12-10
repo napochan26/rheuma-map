@@ -7,10 +7,10 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="全国専門医アトラス">
-<meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器専門医の医療機関マップ">
+<meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・整形外科専門医の医療機関マップ">
 <meta property="og:url" content="https://napochan26.github.io/rheuma-map/">
-<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会・日本神経学会・日本循環器学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医・神経内科専門医・循環器専門医が在籍する医療機関を地図で探せる非営利の情報サイトです。">
-<title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器の専門医がいる病院を地図で探す</title>
+<meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会・日本神経学会・日本循環器学会・日本整形外科学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医・神経内科専門医・循環器専門医・整形外科専門医が在籍する医療機関と、人工膝関節などの手術件数（厚生労働省DPC公開データ）を地図で探せる非営利の情報サイトです。">
+<title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・整形外科の専門医がいる病院を地図で探す</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
@@ -856,6 +856,27 @@ select.pref:hover{border-color:var(--muted)}
 #fchips .chip{height:30px;font-size:12.5px}
 .ft{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:1px 7px;border-radius:var(--r-sm);color:var(--fn);border:1px solid color-mix(in srgb,var(--fn) 35%,transparent);background:color-mix(in srgb,var(--fn) 5%,var(--surface));white-space:nowrap;line-height:1.6}
 .bd{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:1px 7px;border-radius:var(--r-sm);color:var(--ink2);border:1px solid var(--line2);background:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.6}
+.pv{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--ink2)}
+.pv .pl{font-size:11px;font-weight:600;color:var(--s-seikei);border:1px solid color-mix(in srgb,var(--s-seikei) 40%,transparent);border-radius:var(--r-sm);padding:0 6px;line-height:1.6}
+.pv b{font-family:var(--f-data);font-size:15px;font-weight:700;color:var(--ink)}
+.pv em{font-style:normal;color:var(--muted);font-size:11.5px}
+.procs{margin:12px 16px 4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--s-seikei) 4%,var(--surface))}
+.procs h4{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.procs h4 small{font-weight:500;color:var(--muted);font-size:11px}
+.procs .pr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:baseline}
+.procs .pr .pl{font-size:13px;font-weight:600;color:var(--ink)}
+.procs .pr .pn{text-align:right;white-space:nowrap}
+.procs .pr .pn b{font-family:var(--f-data);font-size:22px;font-weight:700;color:var(--s-seikei)}
+.procs .pr .pn span{font-size:12px;color:var(--muted);margin-left:2px}
+.procs .rk{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.procs .rk span{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.procs .rk span b{font-family:var(--f-data);color:var(--ink)}
+.procs .pbar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.procs .pbar i{display:block;height:100%;background:var(--s-seikei)}
+.procs .none{font-size:12px;color:var(--muted)}
+.procs .pmore{margin-top:8px}.procs .pmore summary{cursor:pointer;font-size:11.5px;color:var(--accent);list-style:none}.procs .pmore summary::-webkit-details-marker{display:none}.procs .pmore summary::before{content:'＋ '}.procs .pmore[open] summary::before{content:'－ '}
+.procs p{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
+.procs p a{color:inherit}
 .hinfo{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;align-items:center}
 .hinfo .hs{font-size:11px;color:var(--muted)}
 .qp{display:inline-block;font-size:10.5px;font-weight:500;padding:0 6px;border-radius:var(--r-sm);margin:3px 4px 0 0;color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);line-height:1.7}
@@ -1116,6 +1137,20 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 .stabs.many,:root[lang="en"] .stabs.many{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stabs.many .stab:nth-child(n+4){border-top:1px solid var(--line)}
 .stabs.many .stab:nth-child(3n+1)::before{display:none}
+/* 7+ tabs on phones: two rows of four, icon above the name, so the tab block stays short */
+@media (max-width: 860px){
+  .stabs.many.x7,:root[lang="en"] .stabs.many.x7{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stabs.many.x7 .stab{flex-direction:column;justify-content:center;gap:2px;padding:7px 2px 6px;text-align:center;font-size:12px}
+  .stabs.many.x7 .stab:nth-child(n+4){border-top:0}
+  .stabs.many.x7 .stab:nth-child(-n+4){border-bottom:1px solid var(--line)}
+  .stabs.many.x7 .stab:nth-child(3n+1)::before{display:block}
+  .stabs.many.x7 .stab:nth-child(4n+1)::before{display:none}
+  .stabs.many.x7 .stab .ic{width:28px;height:28px}
+  .stabs.many.x7 .stab .ic svg{width:18px;height:18px}
+  .stabs.many.x7 .stab .tx{align-items:center}
+  .stabs.many.x7 .stab .n{font-size:10.5px}
+  :root[lang="en"] .stabs.many.x7 .stab{font-size:11px}
+}
 /* icon tabs */
 .stab{flex-direction:row;justify-content:flex-start;gap:9px;padding:9px 10px 10px 12px;text-align:left}
 .stab .ic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--c,var(--brand));background:color-mix(in srgb,var(--c,var(--brand)) 10%,var(--surface));transition:background .15s,color .15s}
@@ -1186,6 +1221,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
       </div>
       <label class="toggle"><input type="checkbox" id="sidoOnly"> 指導医が在籍する施設のみ</label>
       <label class="toggle"><input type="checkbox" id="certOnly"> 学会の認定施設（教育・研修施設）のみ</label>
+      <label class="toggle" id="procBox" hidden><input type="checkbox" id="procOnly"> <span id="procLbl"></span></label>
       <div class="hbox">
         <div class="reqhead"><span class="label">病床数・病院の機能で絞り込む</span><button type="button" class="lnk" id="hClear" hidden>解除</button></div>
         <div class="seg" id="bedSeg" role="group" aria-label="病床数"><button type="button" data-b="0" aria-pressed="true">指定なし</button><button type="button" data-b="200" aria-pressed="false">200床以上</button><button type="button" data-b="400" aria-pressed="false">400床以上</button></div>
@@ -1376,10 +1412,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // Load order for speed: map shell first, prefecture outlines + facility pins next. Doctor details (the largest file)
 // are fetched only when needed: first facility opened, first search typed, or after the page has been idle a while.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('map.json?v=202612100146').then(r=>r.json());
+const dataP=fetch('mapc.json?v=202612100318').then(r=>r.json());
+// addresses come in a second file (addr.json) so the pins can be drawn first; filled in when they arrive
+const addrP=dataP.then(()=>fetch('addr.json?v=202612100318')).then(r=>r.json()).catch(()=>null);
 let _docsP=null,onDocs=null;
-const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100146')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
-const enP=LANG==='en'?fetch('en.json?v=202612101100').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
+const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612100318')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
+const enP=LANG==='en'?fetch('en.json?v=202612100318').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
 const DT={
@@ -1401,6 +1439,7 @@ const DT={
   chiiki:{en:{label:'Regional medical support hospital',src:'List of regional medical care support hospitals (MHLW)',note:'Hospitals approved by the prefectural governor'},zh:{label:'地区医疗支援医院',src:'地区医疗支援医院一览（厚生劳动省）',note:'经都道府县知事批准的医院'}},
   gan:{en:{label:'Designated cancer hospital',src:'List of designated cancer care hospitals (MHLW)',note:'Prefectural, regional (incl. special-case) and specific-area designated hospitals'},zh:{label:'癌症诊疗协作基地医院',src:'癌症诊疗协作基地医院等一览表（厚生劳动省）',note:'都道府县・地区（含特例型）・特定领域的基地医院'}},
 };
+DT.seikei_q=DT.seikei;
 if(LANG!=='ja'){const tx=o=>{const v=DT[o.k]&&DT[o.k][LANG];if(v)Object.assign(o,v)};data.specs.forEach(tx);(data.certs||[]).forEach(tx);(data.funcs||[]).forEach(tx);
   if(data.bedsSrc)Object.assign(data.bedsSrc,EN?{src:'Medical Information Net open data (hospital facility records)',license:'Public Data License 1.0'}:{src:'医疗信息网 开放数据（医院设施表）',license:'公共数据利用规约（PDL1.0）'})}
 const FALLBACK=['--s-x1','--s-x2'];
@@ -1409,7 +1448,7 @@ const QUALS=data.specs.map((sp,i)=>Object.assign(sp,{i,bit:1<<i,v:css('--s-'+sp.
 const SPECS=QUALS.filter(q=>!q.extra);
 const MAPMASK=SPECS.reduce((a,s)=>a|s.bit,0);
 const CERTS=data.certs||[];
-const F=data.f.map((r,id)=>({id,n:r[0],a:r[1],p:r[2],lat:r[3],lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:'',pl:' ',g:-1,pj:'',u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
+let _la=0;const F=data.f.map((r,id)=>({id,n:r[0],a:r[1]||'',p:r[2],lat:(_la+=r[3])/1e5,lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:'',pl:' ',g:-1,pj:'',u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
 // name keys for search (with common abbreviations: 医大, 東大 …) and the facility's area
 const UNI={'東京大学':'東大','京都大学':'京大','大阪大学':'阪大','名古屋大学':'名大','九州大学':'九大','北海道大学':'北大','東北大学':'東北大','神戸大学':'神大','千葉大学':'千葉大','慶應義塾大学':'慶応 慶大 慶応義塾','東京医科歯科大学':'医科歯科','東京女子医科大学':'女子医大','日本医科大学':'日医','聖マリアンナ医科大学':'マリアンナ','順天堂大学':'順天堂'};
 const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大').replace(/附属/g,'付属');for(const k in UNI)if(n.includes(k))a+=' '+UNI[k];return a};
@@ -1417,7 +1456,7 @@ const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100146').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612100318').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1428,12 +1467,19 @@ const jaSub=f=>EN&&f.en?`<div class="jan" lang="ja">${esc(f.n)}</div>`:'';
 const md=s=>EN?fd(s).replace(/, \d+$/,''):s.replace(/^\d+年/,'');
 const bits=m=>{let n=0;for(;m;m&=m-1)n++;return n};
 let docsReady=false;
+// Treatment volumes (厚労省 DPC公開データ): meta in map.json, per-hospital numbers in proc.json,
+// fetched only when a tab that has them is opened, a facility is opened, or that sort/filter is used.
+const PROCS=(data.procs||[]).map((p,i)=>Object.assign(p,{i}));
+const procsFor=k=>PROCS.filter(p=>p.spec===k);
+let procP=null,procReady=false;
+const loadProc=()=>PROCS.length?procP||(procP=fetch('proc.json?v=202612100318').then(r=>r.json()).then(d=>{d.v.forEach(([i,pi,n,rk,prk,dd,pn])=>{const f=F[i];(f.pr||(f.pr=[]))[pi]={n,rk,prk,dd,pn}});procReady=true;onProc()}).catch(()=>{})):Promise.resolve();
+const pv=(f,i)=>f.pr&&f.pr[i];
 
 // state: spec = 'all' or a specialty key (#resp etc.); req = qualifications a doctor must also hold
 const saved=store.get('smap')||{};
 const fromHash=location.hash.slice(1);
 const okSpec=k=>k==='all'||SPECS.some(s=>s.k===k);
-const state={area:null,st:null,q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k&&q.extra))),sido:false,cert:false,beds:0,fn:new Set(),inView:true,sort:'count',sel:null,limit:60};
+const state={area:null,st:null,q:'',pref:'',spec:okSpec(fromHash)?fromHash:okSpec(saved.spec)?saved.spec:'all',req:new Set((saved.req||[]).filter(k=>QUALS.some(q=>q.k===k&&q.extra))),sido:false,cert:false,beds:0,fn:new Set(),inView:true,po:-1,sort:'count',sel:null,limit:60};
 const act=()=>state.spec==='all'?SPECS:SPECS.filter(s=>s.k===state.spec);
 const shownMask=()=>act().reduce((a,s)=>a|s.bit,0);
 const reqMask=()=>QUALS.filter(q=>state.req.has(q.k)).reduce((a,q)=>a|q.bit,0)|(state.spec==='all'?0:shownMask());
@@ -1459,7 +1505,7 @@ PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.tex
 // specialty tabs
 const mixBg=()=>SPECS.length>1?`conic-gradient(${SPECS.map((s,i)=>`var(${s.v}) ${i*100/SPECS.length}% ${(i+1)*100/SPECS.length}%`).join(',')})`:'var(--cl)';
 const TABS=[{k:'all',label:tr('すべて'),docs:people('all')},...SPECS.map(s=>({k:s.k,label:SPECS.length>2?s.short:s.label,v:s.v,docs:people(s.k)}))];
-$('#stabs').style.setProperty('--n',TABS.length);$('#stabs').classList.toggle('many',TABS.length>4);
+$('#stabs').style.setProperty('--n',TABS.length);$('#stabs').classList.toggle('many',TABS.length>4);$('#stabs').classList.toggle('x7',TABS.length>6);
 const stabHome=$('#stabs').parentElement,stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el)}else if(el.parentElement!==stabHome)stabHome.prepend(el)}
 placeTabs();stabMQ.addEventListener('change',placeTabs);
@@ -1471,6 +1517,7 @@ const SICON={
   resp:SV('<path d="M12 3.5v7.5"/><path d="M12 11c-1.2.2-2 1-2.4 2M12 11c1.2.2 2 1 2.4 2"/><path d="M9.2 6.8C6.4 7.6 3.8 11.6 3.8 16.4c0 2.2 1.1 3.3 2.7 3.3 2.2 0 3.7-1.3 3.7-3.7V8.3c0-1-.4-1.6-1-1.5Z"/><path d="M14.8 6.8c2.8.8 5.4 4.8 5.4 9.6 0 2.2-1.1 3.3-2.7 3.3-2.2 0-3.7-1.3-3.7-3.7V8.3c0-1 .4-1.6 1-1.5Z"/>'),
   diab:SV('<path d="M12 3.2s-6.2 6.8-6.2 11.4a6.2 6.2 0 0 0 12.4 0C18.2 10 12 3.2 12 3.2Z"/><path d="M9.3 15.2a2.8 2.8 0 0 0 2.4 2.6"/>'),
   neuro:SV('<path d="M12 5.6v13.6"/><path d="M12 5.6a2.9 2.9 0 0 0-4.9.8 3 3 0 0 0-2.6 3.9 3.1 3.1 0 0 0 .1 4.6 3 3 0 0 0 3 4.1 2.7 2.7 0 0 0 4.4.2"/><path d="M12 5.6a2.9 2.9 0 0 1 4.9.8 3 3 0 0 1 2.6 3.9 3.1 3.1 0 0 1-.1 4.6 3 3 0 0 1-3 4.1 2.7 2.7 0 0 1-4.4.2"/><path d="M8.3 10.6c1.2 0 2.3.6 2.9 1.7M15.7 10.6c-1.2 0-2.3.6-2.9 1.7M8 15.4c1.4-.2 2.6.4 3.3 1.3M16 15.4c-1.4-.2-2.6.4-3.3 1.3"/>'),
+  seikei:SV('<g transform="rotate(-45 12 12)"><path d="M7.2 10H16.8a2.4 2.4 0 1 1 2.5 2 2.4 2.4 0 1 1-2.5 2H7.2a2.4 2.4 0 1 1-2.5-2 2.4 2.4 0 1 1 2.5-2Z"/></g>'),
   cardio:SV('<path d="M12 20.2s-8-4.8-8-10.6A4.5 4.5 0 0 1 12 6.9a4.5 4.5 0 0 1 8 2.7c0 5.8-8 10.6-8 10.6Z"/><path d="M6.8 12.6h2.6l1.4-2.4 2.2 4.6 1.4-2.2h2.8"/>'),
 };
 TABS.forEach(t=>{
@@ -1509,13 +1556,13 @@ function setSpec(k){
   state.spec=k;saveState();
   try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k)}catch(e){}
   document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===k));
-  syncChips();
+  syncChips();syncProc();
   const a=act();
   $('#brandSub').textContent=a.length>1?tr('学会認定専門医の所属施設'):T3(a[0].society+' 認定専門医の所属施設',a[0].society+' board-certified specialists',a[0].society+'认定专科医生的所属机构');
   $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):fd(s.asof))).join(EN?' / ':'／');
-  $('#updBox').title=T3('サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、'),
-    'Site updated: the date this site was last updated / Lists fetched: '+QUALS.map(s=>s.society+' list fetched on '+fd(s.asof)+(s.listDate?` (the society’s list is as of ${fd(s.listDate)})`:'')).join('; '),
-    '网站更新：本站最后更新的日期／名单获取：'+QUALS.map(s=>s.society+'名单获取日 '+s.asof+(s.listDate?`（学会名单为${s.listDate}的版本）`:'')).join('，'));
+  $('#updBox').title=T3('サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、'),
+    'Site updated: the date this site was last updated / Lists fetched: '+QUALS.filter(q=>!q.dup).map(s=>s.society+' list fetched on '+fd(s.asof)+(s.listDate?` (the society’s list is as of ${fd(s.listDate)})`:'')).join('; '),
+    '网站更新：本站最后更新的日期／名单获取：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'名单获取日 '+s.asof+(s.listDate?`（学会名单为${s.listDate}的版本）`:'')).join('，'));
   const lg=$('#legend');lg.innerHTML=a.map(s=>`<span style="--c:var(${s.v})"><i></i>${esc(s.label)}</span>`).join('')+
     (a.length>1?`<span><i style="background:${mixBg()}"></i>${T3('複数が在籍','Several specialties','多种专科')}</span>`:'')+
     `<span class="certkey"><b></b>${T3('金の縁 = 学会の認定施設','Gold ring = society-certified facility','金色边框 = 学会认定机构')}</span><span class="sizekey"><b style="width:10px;height:10px"></b><b style="width:16px;height:16px"></b><b style="width:22px;height:22px"></b>${T3('円の大きさ・数字 = 在籍専門医数','Size & number = specialists','圆圈大小・数字 = 专科医生人数')}</span>`;
@@ -1523,8 +1570,8 @@ function setSpec(k){
   refresh(true);if(state.sel!=null)reselect();
 }
 $('#updSite').textContent=fd($('#updSite').textContent);
-$('#srcList').innerHTML=QUALS.map(s=>T3(`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`,`${esc(s.society)} (${esc(fd(s.asof))})`,`${esc(s.society)}（${esc(s.asof)}获取）`)).join(T3('、','; ','；'))+(data.bedsSrc?T3(`、病床数・病院の機能は厚生労働省などの公開データ（詳しくは「このサイトについて」）`,`; beds & hospital types: MHLW and others (see “About”)`,`；床位数和医院功能来自厚生劳动省等的公开数据（详见“关于本站”）`):'');
-$('#srcDlg').innerHTML=QUALS.map(s=>T3(
+$('#srcList').innerHTML=QUALS.filter(q=>!q.dup).map(s=>T3(`${esc(s.society)}「${esc(s.src)}」（${esc(s.asof)}取得）`,`${esc(s.society)} (${esc(fd(s.asof))})`,`${esc(s.society)}（${esc(s.asof)}获取）`)).join(T3('、','; ','；'))+(PROCS.length?T3('、治療実績は厚生労働省 DPC公開データ','; treatment volumes: MHLW DPC open data','；治疗实绩来自厚生劳动省 DPC公开数据'):'')+(data.bedsSrc?T3(`、病床数・病院の機能は厚生労働省などの公開データ（詳しくは「このサイトについて」）`,`; beds & hospital types: MHLW and others (see “About”)`,`；床位数和医院功能来自厚生劳动省等的公开数据（详见“关于本站”）`):'');
+$('#srcDlg').innerHTML=QUALS.filter(q=>!q.dup).map(s=>T3(
     `<li>${esc(s.label)}：${esc(s.society)}「<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>」（${esc(s.asof)}取得${s.listDate?`、学会側の名簿は${esc(s.listDate)}現在`:''}）${s.extra?'。地図上の医師のうち、氏名と'+(s.k==='bronch'?'地方（学会の支部）':'都道府県')+'が名簿と一致した方に「'+esc(s.short)+'」の印を付けています（同姓同名の別人の可能性があります）':''}</li>`,
     `<li>${esc(s.label)}: ${esc(s.society)}, “<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>” (fetched ${esc(fd(s.asof))}${s.listDate?`; the society’s list is as of ${esc(fd(s.listDate))}`:''})${s.extra?'. This list does not include workplaces, so doctors on the map whose name and prefecture match the list are marked “'+esc(s.short)+'” (they may be a different person with the same name)':''}</li>`,
     `<li>${esc(s.label)}：${esc(s.society)}“<a href="${esc(s.srcUrl)}" target="_blank" rel="noopener">${esc(s.src)}</a>”（${esc(s.asof)}获取${s.listDate?`，学会名单为${esc(s.listDate)}的版本`:''}）${s.extra?'。该名单未载明工作单位，因此对地图上姓名和都道府县与名单一致的医生标注“'+esc(s.short)+'”（可能为同名同姓的其他人）':''}</li>`)).join('')
@@ -1535,6 +1582,9 @@ $('#srcDlg').innerHTML=QUALS.map(s=>T3(
   +(data.bedsSrc?T3(`<li>病床数：厚生労働省「<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>」（${esc(data.bedsSrc.license)}）を加工して作成。各病院の許可病床数の合計です。オープンデータに載っていない病院や、名前・位置で照合できなかった病院は病床数を表示していません（病床数で絞り込むと表示されません）</li>`,
     `<li>Beds: processed from the Ministry of Health, Labour and Welfare, “<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>” (${esc(data.bedsSrc.license)}). Total licensed beds of each hospital. Hospitals not in the open data, or not matched by name and location, show no bed count (and are hidden when filtering by beds)</li>`,
     `<li>床位数：根据厚生劳动省“<a href="${esc(data.bedsSrc.srcUrl)}" target="_blank" rel="noopener">${esc(data.bedsSrc.src)}</a>”（${esc(data.bedsSrc.license)}）加工制作，为各医院核准床位数的合计。未收录于开放数据、或无法按名称和位置匹配的医院不显示床位数（按床位数筛选时不显示）</li>`):'')
+  +PROCS.map(p=>T3(`<li>治療実績（${esc(p.label)}）：${esc(p.src)}（<a href="${esc(p.srcUrl)}" target="_blank" rel="noopener">厚生労働省</a>、${esc(p.fy)}＝${esc(p.period)}）を加工して作成。${esc(p.what)}。10件未満の病院は公表されていません。DPCデータを提出していない病院は含まれません。病院名と所在地で地図上の施設と自動で照合しています</li>`,
+    `<li>Treatment volume (${esc(p.labelEn||p.label)}): processed from the MHLW DPC discharge survey (<a href="${esc(p.srcUrl)}" target="_blank" rel="noopener">MHLW</a>, ${esc(p.fy.replace('年度',' fiscal year'))}). ${esc(p.whatEn||'')} Counts under 10 are not published; hospitals that do not submit DPC data are not included. Matched to facilities on the map by name and location</li>`,
+    `<li>治疗实绩（${esc(p.label)}）：根据厚生劳动省DPC公开数据加工制作（<a href="${esc(p.srcUrl)}" target="_blank" rel="noopener">厚生劳动省</a>）</li>`)).join('')
   +FUNCS.map(c=>T3(`<li>${esc(c.label)}：「<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>」（${esc(c.asof)}時点）${c.note?'。'+esc(c.note):''}。病院名と都道府県で地図上の医療機関と自動で照合しています</li>`,
     `<li>${esc(c.label)}: “<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>” (as of ${esc(fd(c.asof))})${c.note?'. '+esc(c.note):''}. Matched automatically to facilities on the map by hospital name and prefecture</li>`,
     `<li>${esc(c.label)}：“<a href="${esc(c.srcUrl)}" target="_blank" rel="noopener">${esc(c.src)}</a>”（截至${esc(c.asof)}）${c.note?'。'+esc(c.note):''}。根据医院名称和都道府县与地图上的医疗机构自动匹配</li>`)).join('');
@@ -1656,6 +1706,7 @@ function matches(f){
   if(!count(f))return false;
   if(state.sido&&!sdOf(f))return false;
   if(state.cert&&!certsAt(f).length)return false;
+  if(state.po>=0&&procReady&&!pv(f,state.po))return false;
   if(state.beds&&f.bd<state.beds)return false;
   if(state.fn.size){for(const i of state.fn)if(!f.fn.includes(i))return false}
   if(state.pref&&f.p!=state.pref)return false;
@@ -1690,6 +1741,7 @@ function visibleList(){
   const c=state.st?L.latLng(state.st.lat,state.st.lng):map.getCenter(),rk=(a,b)=>state.q?a._r-b._r:0;
   if(state.sort==='count')arr=[...arr].sort((a,b)=>rk(a,b)||cntOf(b)-cntOf(a)||sdOf(b)-sdOf(a));
   else if(state.sort==='beds')arr=[...arr].sort((a,b)=>rk(a,b)||b.bd-a.bd||cntOf(b)-cntOf(a));
+  else if(state.sort.startsWith('p:')){const i=+state.sort.slice(2),v=f=>(pv(f,i)||{n:0}).n;arr=[...arr].sort((a,b)=>rk(a,b)||v(b)-v(a)||cntOf(b)-cntOf(a))}
   else if(state.sort==='name')arr=[...arr].sort((a,b)=>rk(a,b)||nm(a).localeCompare(nm(b),EN?'en':'ja'));
   else arr=[...arr].sort((a,b)=>rk(a,b)||map.distance(c,[a.lat,a.lng])-map.distance(c,[b.lat,b.lng]));
   return arr;
@@ -1709,6 +1761,7 @@ function renderList(){
       ${htg?`<div class="depts">${htg}</div>`:''}
       ${ctg?`<div class="depts">${ctg}</div>`:''}
       ${tags.length?`<div class="depts">${tags.join('')}</div>`:''}
+      ${procsFor(state.spec).map(p=>{const v=pv(f,p.i);return v?`<div class="pv"><span class="pl">${esc(EN&&p.labelEn||p.short)}</span><b>${NUM(v.n)}</b>${T3('件/年','/yr','例/年')}<em>${T3(`全国${v.rk}位・県内${v.prk}位`,`#${v.rk} in Japan, #${v.prk} in prefecture`,`全国第${v.rk}・县内第${v.prk}`)}</em></div>`:''}).join('')}
       ${sa.length>1?`<div class="count multi">${sa.map(s=>`<span class="sc" style="--c:var(${s.v})">${esc(s.short)}<b>${specCnt(f,s)}</b></span>`).join('')}${sd?`<span class="sd">${T3('指導医','Instructors','指导医')} ${sd}</span>`:''}</div>`
         :`<div class="count"><b>${n}</b><span>${tr('専門医')}</span>${sd?`<span class="sd">${T3('指導医','Instructors','指导医')} ${sd}</span>`:''}</div>`}`;
     li.onclick=()=>select(f.id,true);li.onkeydown=e=>{if(e.key==='Enter')select(f.id,true)};
@@ -1724,7 +1777,31 @@ function updateStats(){
 }
 function refresh(redraw){state.limit=60;filtered=F.filter(matches);updateStats();if(redraw!==false)drawMarkers();renderList()}
 
+function procHtml(f){
+  const ps=PROCS.filter(p=>pv(f,p.i)||(p.spec===state.spec&&procReady&&f.bd&&specsAt(f).some(s=>s.k===p.spec)));
+  if(!ps.length)return '';
+  const P=ps[0];
+  return `<section class="procs"><h4>${T3('治療実績（厚生労働省 DPC公開データ）','Treatment volume (MHLW DPC open data)','治疗实绩（厚生劳动省 DPC公开数据）')}<small>${esc(T3(P.fy+'・'+P.period,P.fy.replace('年度',' fiscal year'),P.fy))}</small></h4>`+
+    ps.map(p=>{const v=pv(f,p.i);if(!v)return `<div class="pr"><span class="pl">${esc(p.label)}</span><span class="none">${T3('公表値なし（年10件未満、またはデータ提出なし）','Not published (under 10 a year, or no data submitted)','无公布值（每年不足10例或未提交数据）')}</span></div>`;
+      return `<div class="pr"><span class="pl">${esc(EN&&p.labelEn||p.label)}</span><span class="pn"><b>${NUM(v.n)}</b><span>${T3('件/年','/yr','例/年')}</span></span>
+      <span class="pbar" aria-hidden="true"><i style="width:${Math.max(3,Math.min(100,v.n/p.max*100)).toFixed(1)}%"></i></span>
+      <span class="rk"><span>${T3(`全国 <b>${v.rk}</b>位 / ${NUM(p.hospitals)}病院`,`<b>#${v.rk}</b> of ${NUM(p.hospitals)} in Japan`,`全国第 <b>${v.rk}</b> / ${NUM(p.hospitals)}家`)}</span><span>${T3(`${esc(prefName(f.p-1))}内 <b>${v.prk}</b>位 / ${v.pn}病院`,`<b>#${v.prk}</b> of ${v.pn} in ${esc(prefName(f.p-1))}`,`${esc(prefName(f.p-1))}内第 <b>${v.prk}</b> / ${v.pn}家`)}</span>${v.dd?`<span>${T3(`平均在院 <b>${v.dd}</b>日`,`Avg. stay <b>${v.dd}</b> days`,`平均住院 <b>${v.dd}</b>天`)}</span>`:''}</span></div>`}).join('')+
+    `<details class="pmore"><summary>${T3('この数字について','About these numbers','关于这些数字')}</summary><p>${ps.map(p=>T3(esc(p.what)+'。',esc(p.whatEn||'')+' ',esc(p.what)+'。')).join('')}${T3(`全国の順位は件数が公表された${NUM(P.hospitals)}病院の中での順位です（10件未満は非公表）。DPCデータを提出していない病院は含まれません。病院名と所在地で地図上の施設と自動で照合しています。`,`Ranks are among the ${NUM(P.hospitals)} hospitals with published counts (counts under 10 are not published). Hospitals that do not submit DPC data are not included. Matched to facilities on the map automatically by name and location. `,`排名为公布例数的${NUM(P.hospitals)}家医院中的名次（不足10例不公布）。未提交DPC数据的医院不包括在内。`)}${T3('出典：','Source: ','来源：')}<a href="${esc(P.srcUrl)}" target="_blank" rel="noopener">${esc(T3(P.src,'MHLW, DPC discharge survey FY2024',P.src))}</a></p></details></section>`;
+}
+function onProc(){if(state.sel!=null&&!$('#detail').hidden)select(state.sel,false);if(state.po>=0)refresh();else renderList()}
+function syncProc(){
+  const ps=procsFor(state.spec),sel=$('#sort');
+  [...sel.options].filter(o=>o.value.startsWith('p:')).forEach(o=>o.remove());
+  ps.forEach(p=>{const o=document.createElement('option');o.value='p:'+p.i;o.textContent=T3(p.short+'の件数順','Most '+(EN?'knee replacements':p.short),p.short+'例数（多→少）');sel.insertBefore(o,sel.options[1])});
+  if(state.sort.startsWith('p:')&&!ps.some(p=>'p:'+p.i===state.sort)){state.sort='count'}
+  sel.value=state.sort;
+  const P=ps[0];$('#procBox').hidden=!P;
+  if(P){$('#procLbl').textContent=T3(`${P.short}の手術件数が公表されている病院のみ（年10件以上）`,`Only hospitals with published ${EN?'knee replacement':P.short} counts (10+ a year)`,`仅显示公布${P.short}例数的医院（每年10例以上）`);if(state.po>=0&&state.po!==P.i)state.po=-1}else state.po=-1;
+  $('#procOnly').checked=state.po>=0;
+  if(P)loadProc();
+}
 async function select(id,fly){
+  loadProc();
   const prev=state.sel;state.sel=id;const f=F.find(x=>x.id===id);
   [prev,id].forEach(k=>{const m=markers.get(k);const ff=F.find(x=>x.id===k);if(m&&ff)m.setIcon(pinIcon(ff,k===id))});
   if(fly){const m=markers.get(id);if(m)cluster.zoomToShowLayer(m,()=>{});const z=Math.max(map.getZoom(),14),wide=innerWidth>860,tgt=map.unproject(map.project([f.lat,f.lng],z).add([wide?190:0,wide?0:map.getSize().y*.25]),z);if(map.getZoom()<14)map.flyTo(tgt,z,{duration:.6});else map.panTo(tgt)}
@@ -1735,8 +1812,9 @@ async function select(id,fly){
   el.innerHTML=`<header><button class="x" aria-label="${tr('閉じる')}">×</button><h2>${esc(nm(f))}</h2>${jaSub(f)}<div class="meta">${esc(f.a)}</div>${f.bd||f.fn.length?`<div class="hinfo">${f.bd?`<span class="bd">${T3(`病床数 ${NUM(f.bd)}床`,`${NUM(f.bd)} beds`,`床位数 ${NUM(f.bd)}床`)}</span>`:''}${funcTags(f)}</div>`:''}${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Google マップ','Google Maps','Google 地图')}</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Apple マップ','Apple Maps','Apple 地图')}</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>${T3('経路を調べる','Directions','路线')}</a>
    ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>${T3('施設のサイト','Website','机构网站')}</a>`:''}</div></header>
+   ${procHtml(f)}
    ${sa.length>1?`<div class="dtabs" role="tablist" aria-label="${tr('専門医の種類')}"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">${tr('すべて')}<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
-   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
+   <ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit&&!(q.dup&&x[2]&(QUALS.find(z=>z.k===q.dup)||{bit:0}).bit)).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
    <div class="note">${T3(
      `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。`,
      `${sa.map(s=>`${esc(s.label)}s: ${specCnt(f,s)}`).join(', ')}${sd?` (instructors: ${sd})`:''}. A doctor with several qualifications is counted once. Society lists show doctors at one facility only. Please check with the facility before visiting. Names are shown in Japanese as listed. Listed doctors can use “Correct / remove” next to their name.`,
@@ -1830,7 +1908,7 @@ $('#pref').onchange=e=>{state.pref=e.target.value;refresh();
 function zoomPref(){if(!prefLayer)return;const lyr=prefLayer.getLayers().find(l=>l.feature.properties.id==state.pref);if(lyr)map.fitBounds(lyr.getBounds(),{padding:[20,20]})}
 $('#sidoOnly').onchange=e=>{state.sido=e.target.checked;advN();refresh()};
 $('#certOnly').onchange=e=>{state.cert=e.target.checked;advN();refresh()};
-function advN(){const n=(state.sido?1:0)+(state.cert?1:0)+(state.beds?1:0)+state.fn.size+state.req.size;$('#advN').hidden=!n;$('#advN').textContent=n}
+function advN(){const n=(state.sido?1:0)+(state.cert?1:0)+(state.po>=0?1:0)+(state.beds?1:0)+state.fn.size+state.req.size;$('#advN').hidden=!n;$('#advN').textContent=n}
 FUNCS.forEach((fn,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c','var(--fn)');b.setAttribute('aria-pressed','false');b.title=fn.note||'';b.textContent=fn.label;
   b.onclick=()=>{state.fn.has(i)?state.fn.delete(i):state.fn.add(i);syncH();refresh()};$('#fchips').append(b)});
 $('#bedSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.beds=+b.dataset.b;syncH();refresh()});
@@ -1843,11 +1921,13 @@ function syncH(){
 }
 $('#hClear').onclick=()=>{state.beds=0;state.fn.clear();syncH();refresh()};
 $('#inView').onchange=e=>{state.inView=e.target.checked;renderList()};
-$('#sort').onchange=e=>{state.sort=e.target.value;renderList()};
+$('#sort').onchange=e=>{state.sort=e.target.value;if(state.sort.startsWith('p:'))loadProc();renderList()};
+$('#procOnly').onchange=e=>{const P=procsFor(state.spec)[0];state.po=e.target.checked&&P?P.i:-1;advN();loadProc().then(()=>refresh())};
 let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView||state.sort==='near'){state.limit=60;renderList()}},120)});
 
 if(innerWidth<=860)map.setView([36.2,138],4.5);
 setSpec(state.spec);
+addrP.then(A=>{if(!A)return;F.forEach((f,i)=>{f.a=A[i]||'';f.s=(f.n+' '+f.a+(f.en?' '+f.en:'')).toLowerCase()});if(state.q)refresh(false);else renderList();if(state.sel!=null&&!$('#detail').hidden)select(state.sel,false)});
 // 地域別ページからのリンク（?at=緯度,経度[,ズーム]）：その場所の医療機関を開く
 (()=>{const a=new URLSearchParams(location.search).get('at');if(!a)return;const[la,ln,z]=a.split(',').map(Number);if(!isFinite(la)||!isFinite(ln))return;let b=null,bd=1e9;for(const f of filtered){const d=(f.lat-la)**2+(f.lng-ln)**2;if(d<bd){bd=d;b=f}}map.setView([la,ln],z||(b&&bd<1e-8?15:14));if(b&&bd<1e-8)loadDocs().then(()=>setTimeout(()=>select(b.id,true),0))})();
 addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'all';if(okSpec(k)&&k!==state.spec)setSpec(k)});
