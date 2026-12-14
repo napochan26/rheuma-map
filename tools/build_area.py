@@ -24,7 +24,7 @@ PREFS = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 �
 REGIONS = [('北海道・東北', 1, 7), ('関東', 8, 14), ('中部', 15, 23), ('近畿', 24, 30), ('中国', 31, 35), ('四国', 36, 39), ('九州・沖縄', 40, 47)]
 COLOR = {'rheum': '#0B6A73', 'resp': '#C8502A', 'diab': '#A8326E', 'neuro': '#2D7D46', 'cardio': '#B3122E', 'seikei': '#86592D', 'hem': '#8A3FA0', 'liver': '#A8660C'}
 SCHEMA_SPEC = {'rheum': 'Rheumatologic', 'resp': 'Pulmonary', 'diab': 'Endocrine', 'neuro': 'Neurologic', 'cardio': 'Cardiovascular', 'seikei': 'Musculoskeletal', 'hem': 'Hematologic', 'liver': 'Gastroenterologic'}
-SPECS = [dict(s, bit=1 << i) for i, s in enumerate(M['specs']) if not s.get('extra')]
+SPECS = [dict(s, bit=1 << i) for i, s in enumerate(M['specs']) if not s.get('extra') and not s.get('fac')]  # fac tabs (産科) are facilities, not doctors: no area pages
 CERTS, FUNCS = M['certs'], M['funcs']
 
 def E(s): return html.escape(str(s), quote=True)
