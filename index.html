@@ -1216,6 +1216,76 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 :root[lang="en"] .stab .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width: 600px){.stab{gap:6px;padding:8px 6px 9px 8px;font-size:12.5px}.stab .ic{width:30px;height:30px}.stab .ic svg{width:19px;height:19px}:root[lang="en"] .stab{font-size:11px;padding-inline:5px;gap:5px}:root[lang="en"] .stab .ic{width:26px;height:26px}:root[lang="en"] .stab .ic svg{width:17px;height:17px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- 2026-12-26: 現在地・スマホの一覧シート ---------- */
+.geo{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.geo:hover{background:var(--paper);border-color:var(--muted)}
+.geo svg{width:18px;height:18px;color:var(--accent);flex:none}
+.geo[aria-busy="true"]{opacity:.6;cursor:progress}
+.geomsg{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);background:var(--accent-soft);border-radius:var(--r-sm);padding:7px 10px}
+.fbtn{display:none}
+.nscope{margin-right:4px}
+.docs .fixb{border-color:transparent;background:none;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.grab{display:none}
+@media (max-width: 860px){
+  html,body{height:100%;overflow:hidden}
+  .app{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;position:relative;overflow:hidden}
+  header.bar{position:relative;top:auto;flex:none;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px;border-bottom:0}
+  .stabtop{flex:none;display:flex;flex-direction:column;position:relative;z-index:1040}
+  .stabtop .search{order:-1;margin-top:2px;margin-bottom:8px}
+  .stabtop .search input{height:46px;font-size:16px}
+  .mapwrap .geo{position:absolute;right:12px;bottom:24px;z-index:900;width:auto;min-height:42px;padding:0 16px 0 12px;border-radius:21px;box-shadow:0 2px 10px rgba(10,22,35,.22)}
+  .stabtop .scope,.stabtop .geomsg{order:1;margin:8px 16px}
+  .stabtop .stabs{border-top:1px solid var(--line)}
+  .stabtop .stabs.many.x7 .stab{min-height:46px;padding:5px 1px 5px;gap:1px}
+  .stabtop .stabs.many.x7 .stab .ic{width:22px;height:22px}
+  .stabtop .stabs.many.x7 .stab .ic svg{width:15px;height:15px}
+  .stabtop .stabs.many.x7 .stab .n{display:none}
+  :root[lang="en"] .stabtop .stabs.many.x7 .stab{font-size:10px;letter-spacing:-.2px}
+  main.mapwrap{flex:1 1 0;height:auto;min-height:0;margin-bottom:calc(var(--mb,300px) - 12px)}
+  .leaflet-control-zoom,.mapwrap .szc{display:none}
+  aside.panel{position:absolute;left:0;right:0;bottom:0;height:var(--sh,300px);z-index:1045;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;box-shadow:0 -4px 20px rgba(10,22,35,.16);transition:height .22s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+  aside.panel.drag{transition:none}
+  aside.panel[data-s="peek"]{overflow:hidden}
+  .grab{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;width:100%;height:24px;border:0;padding:0;background:var(--surface);cursor:grab;touch-action:none}
+  .grab::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--line2)}
+  .grab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+  .summary{position:sticky;top:24px;z-index:4;background:var(--surface);padding-top:0;padding-bottom:8px;gap:8px;touch-action:none;white-space:nowrap}
+  .summary b{font-size:18px}
+  .summary > span{flex:none}.summary > label{margin-left:auto;font-size:0;min-width:0;flex:0 1 auto}
+  .summary select{width:100%;margin:0;text-overflow:ellipsis;font-size:13px;min-height:40px}
+  .fbtn{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:20px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+  .fbtn[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .fbtn i{font-style:normal;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;text-align:center;padding:0 4px}
+  .fbtn i[hidden]{display:none}
+  aside.panel > *{flex:none}.grab{order:-3}.summary{order:-2}.controls{order:-1}
+  .controls{display:none;padding-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  aside.panel.filt .controls{display:flex}
+  .controls .szc{position:static;margin:0;box-shadow:none;background:none;border:0;padding:0;align-self:stretch}
+  .controls .szc .t{font-size:12.5px;color:var(--ink)}
+  .controls .szc button{font-size:13px;padding:8px}
+  .item h3{font-size:16px}
+  .item .addr{font-size:13px}
+  footer.src .upd{margin:0 0 10px;order:0}
+  .detail{height:var(--dh,56dvh);max-height:none;z-index:1100;border-radius:14px 14px 0 0;overscroll-behavior:contain;transition:height .22s ease}
+  .detail.drag{transition:none}
+  .detail header{padding:20px 20px 12px;touch-action:none}
+  .detail header .x{width:40px;height:40px}
+  .detail header .more1{display:none}
+  .detail h2{font-size:18px;margin-right:48px}
+  .detail .sub{padding:0 20px 14px;border-bottom:1px solid var(--line)}
+  .btn{height:40px;font-size:13px}
+}
+@media (max-width: 860px) and (max-height: 520px){
+  .stabtop .stabs.many.x7.x9{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .stabtop .stabs.many.x7 .stab{border:0!important}
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce){aside.panel,.detail{transition:none}}
+@media (min-width: 861px){.detail .sub{padding:0 24px 16px;border-bottom:1px solid var(--line)}}
+.detail header{border-bottom:0}
+.detail .sub .actions{margin-top:10px}
+.detail .jump{margin-top:12px;font-size:13px}
+#dproc{scroll-margin-top:90px}
 </style>
 
 </head>
@@ -1250,7 +1320,8 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 
   <div class="stabtop" id="stabTop"></div>
 
-  <aside class="panel">
+  <aside class="panel" id="panel">
+    <button type="button" class="grab" id="grab" aria-label="一覧の高さを変える"></button>
     <div class="controls">
       <div class="stabs" id="stabs" role="tablist" aria-label="専門医の種類"></div>
       <div class="search">
@@ -1259,6 +1330,8 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
         <button class="clear" id="qClear" aria-label="検索語を消す" hidden>✕</button>
         <div class="sugg" id="sugg" role="listbox" aria-label="検索候補" hidden></div>
       </div>
+      <button type="button" class="geo" id="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg><span>現在地から近い順に探す</span></button>
+      <p class="geomsg" id="geoMsg" role="status" hidden></p>
       <div class="scope" id="scope" hidden></div>
       <div class="row">
         <select class="pref" id="pref" aria-label="都道府県"><option value="">全国</option></select>
@@ -1285,8 +1358,8 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
       </div>
       </div></details>
     </div>
-    <div class="summary"><span><b id="nRes">0</b> 施設</span>
-      <label>並び順 <select id="sort" aria-label="並び順"><option value="count">専門医の多い順</option><option value="beds">病床数の多い順</option><option value="name">施設名順</option><option value="near">地図の中心から近い順</option></select></label></div>
+    <div class="summary"><span><span class="nscope" id="nScope"></span><b id="nRes">0</b> 施設</span>
+      <label>並び順 <select id="sort" aria-label="並び順"><option value="count">専門医の多い順</option><option value="beds">病床数の多い順</option><option value="name">施設名順</option><option value="near">地図の中心から近い順</option></select></label><button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="panel"><span>絞り込み</span><i id="fbtnN" hidden></i></button></div>
     <ul class="list" id="list" aria-label="検索結果"></ul>
     <footer class="src">
       <div class="srclinks"><button type="button" class="lnk" data-about="purpose">このサイトについて</button><button type="button" class="lnk strong" data-about="optout">掲載の停止・訂正のご依頼</button><a class="lnk" href="area/">地域から探す（一覧）</a><button type="button" class="srcmin" id="srcMin" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></button></div>
@@ -1367,6 +1440,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
     'あわせ持つ資格で絞り込む':['Doctors who also hold','按兼有的资格筛选'],
     '解除':['Clear','清除'],
     'さらに絞り込む':['More filters','更多筛选'],
+    '現在地から近い順に探す':['Find near me','从当前位置由近到远查找'],'絞り込み':['Filters','筛选'],'一覧の高さを変える':['Resize the list','调整列表高度'],
     '指導医・認定施設・病床数・病院の機能':['Instructors, certified sites, beds, hospital type','指导医・认定机构・床位数・医院功能'],
     'あわせ持つ資格・指導医・認定施設・病床数':['Other qualifications, instructors, certified sites, beds','兼有资格・指导医・认定机构・床位数'],
     '指導医が在籍する施設のみ':['Only facilities with an instructor (指導医)','仅显示有指导医的机构'],
@@ -1610,7 +1684,7 @@ const TABS=[{k:'all',label:tr('すべて'),docs:people('all')},...SPECS.map(s=>(
 $('#stabs').style.setProperty('--n',TABS.length);$('#stabs').classList.toggle('many',TABS.length>4);$('#stabs').classList.toggle('x7',TABS.length>6);$('#stabs').classList.toggle('x8',TABS.length>7);$('#stabs').classList.toggle('x9',TABS.length>8);
 const stabHome=$('#stabs').parentElement,searchEl=stabHome.querySelector('.search'),stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');// スマホでは検索欄も地図の上に置き、最初の画面で見つけられるようにする
-  if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el,searchEl)}else if(el.parentElement!==stabHome)stabHome.prepend(el,searchEl)}
+  if(stabMQ.matches){if(el.parentElement!==$('#stabTop')){$('#stabTop').append(el,searchEl,$('#geoMsg'),$('#scope'));document.querySelector('footer.src').prepend($('#updBox'));document.querySelector('.mapwrap').append($('#geo'))}}else if(el.parentElement!==stabHome){stabHome.prepend(el,searchEl,$('#geoMsg'),$('#scope'));document.querySelector('.util-in .lead').after($('#updBox'));searchEl.after($('#geo'))}}
 placeTabs();stabMQ.addEventListener('change',placeTabs);
 // specialty tab icons (line drawings, 24×24, coloured by the tab colour)
 const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -1667,6 +1741,8 @@ function setSpec(k){
   const a=act();
   if(isFac(k))loadOb();
   $('#obBox').hidden=!isFac(k);$('#sidoLbl').hidden=$('#certLbl').hidden=isFac(k);if(!isFac(k))state.ob.clear();if(isFac(k)){state.sido=state.cert=false;$('#sidoOnly').checked=$('#certOnly').checked=false}
+  else if(a.every(s=>s.noSido)){$('#sidoLbl').hidden=true;state.sido=false;$('#sidoOnly').checked=false}// 名簿に指導医の情報がない専門
+  advN();
   $('#sort').querySelector('option[value=count]').textContent=isFac(k)?T3('分娩件数の多い順','Most births','分娩例数（多→少）'):tr('専門医の多い順');
   $('#sDocL').textContent=isFac(k)?T3('無痛分娩に対応','Epidural available','可无痛分娩'):tr('専門医');$('#sSidoL').textContent=isFac(k)?T3('ハイリスク分娩加算','High-risk delivery','高危分娩加算'):tr('うち指導医');
   $('#brandSub').textContent=isFac(k)?T3('厚生労働省「出産なび」掲載の分娩施設','Maternity facilities listed on MHLW Shussan Navi','厚生劳动省“出产导航”收录的分娩机构'):a.length>1?tr('学会認定専門医の所属施設'):T3(a[0].society+' 認定専門医の所属施設',a[0].society+' board-certified specialists',a[0].society+'认定专科医生的所属机构');
@@ -1882,7 +1958,7 @@ function visibleList(){
   return arr;
 }
 function renderList(){
-  const arr=visibleList();$('#nRes').textContent=NUM(arr.length);
+  const arr=visibleList();$('#nRes').textContent=NUM(arr.length);$('#nScope').textContent=state.inView?T3('地図内','On map:','地图内'):'';
   const ul=$('#list');ul.innerHTML='';
   if(!arr.length&&state.q&&!docsReady&&_docsP){ul.innerHTML=`<li class="empty">${T3('医師名を読み込んでいます…','Loading doctors…','正在加载医生信息…')}</li>`;return}
   if(!arr.length){ul.innerHTML=`<li class="empty">${T3('条件に合う施設がありません。<br>地図を広げるか、検索条件を変えてください。','No facilities match.<br>Zoom out the map or change the filters.','没有符合条件的机构。<br>请缩小地图或更改筛选条件。')}</li>`;return}
@@ -1937,6 +2013,8 @@ function onProc(){if(state.size>=0)drawMarkers();if(state.sel!=null&&!$('#detail
 const szCtl=L.control({position:'topleft'});
 szCtl.onAdd=()=>{const d=L.DomUtil.create('div','szc');L.DomEvent.disableClickPropagation(d);d.hidden=true;return d};
 szCtl.addTo(map);
+// スマホでは地図の上に重ねず、絞り込みの中に置く
+const szEl=szCtl.getContainer(),szHome=szEl.parentElement,placeSz=()=>stabMQ.matches?document.querySelector('.controls').append(szEl):szHome.append(szEl);placeSz();stabMQ.addEventListener('change',placeSz);
 function syncSize(){
   const ps=procsFor(state.spec),P=ps[0],el=szCtl.getContainer();
   if(state.size>=0&&PROCS[state.size].spec!==state.spec)state.size=-1;
@@ -1973,21 +2051,21 @@ async function select(id,fly){
   [prev,id].forEach(k=>{const m=markers.get(k);const ff=F.find(x=>x.id===k);if(m&&ff)m.setIcon(pinIcon(ff,k===id))});
   if(fly){const m=markers.get(id);if(m)cluster.zoomToShowLayer(m,()=>{});const z=Math.max(map.getZoom(),14),wide=innerWidth>860,tgt=map.unproject(map.project([f.lat,f.lng],z).add([wide?190:0,wide?0:map.getSize().y*.25]),z);if(map.getZoom()<14)map.flyTo(tgt,z,{duration:.6});else map.panTo(tgt)}
   const gq=encodeURIComponent(f.n+' '+f.a.replace(/\s/g,''));
-  const el=$('#detail');el.hidden=false;if(innerWidth<=860&&fly)window.scrollTo({top:0,behavior:'smooth'});
+  const el=$('#detail');el.hidden=false;if(fly&&prev!==id){el.scrollTop=0;if(stabMQ.matches)el.style.removeProperty('--dh')}
   if(!docsReady){el.innerHTML='<header><h2>'+esc(nm(f))+'</h2>'+jaSub(f)+'<div class="meta">'+T3('医師情報を読み込んでいます…','Loading doctors…','正在加载医生信息…')+'</div></header>';await loadDocs();if(state.sel!==id)return}
   const sa=specsAt(f),SM=shownMask(),RM=reqMask(),docs=f.d.filter(x=>personOK(x[2],SM,RM)),n=cntOf(f),sd=sdOf(f);
-  el.innerHTML=`<header><button class="x" aria-label="${tr('閉じる')}">×</button><h2>${esc(nm(f))}</h2>${jaSub(f)}<div class="meta">${esc(f.a)}</div>${codeHtml(f)}${f.bd||f.fn.length?`<div class="hinfo">${f.bd?`<span class="bd">${T3(`病床数 ${NUM(f.bd)}床`,`${NUM(f.bd)} beds`,`床位数 ${NUM(f.bd)}床`)}</span>`:''}${funcTags(f)}</div>`:''}${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
+  el.innerHTML=`<header><button class="x" aria-label="${tr('閉じる')}">×</button><h2>${esc(nm(f))}</h2>${jaSub(f)}<div class="meta">${esc(f.a)}</div></header><div class="sub">${codeHtml(f)}${f.bd||f.fn.length?`<div class="hinfo">${f.bd?`<span class="bd">${T3(`病床数 ${NUM(f.bd)}床`,`${NUM(f.bd)} beds`,`床位数 ${NUM(f.bd)}床`)}</span>`:''}${funcTags(f)}</div>`:''}${certsAt(f).length?`<div class="certs">${certTags(f)}</div>`:''}
    <div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Google マップ','Google Maps','Google 地图')}</a><a class="btn" href="https://maps.apple.com/?q=${encodeURIComponent(f.n)}&ll=${f.lat},${f.lng}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${T3('Apple マップ','Apple Maps','Apple 地图')}</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h12M12 6l6 6-6 6"/></svg>${T3('経路を調べる','Directions','路线')}</a>
-   ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>${T3('施設のサイト','Website','机构网站')}</a>`:''}</div></header>
-   ${procHtml(f)}
-   ${(obSz()||state.spec==='all')?obHtml(f):''}
+   ${f.u?`<a class="btn" href="${esc(f.u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>${T3('施設のサイト','Website','机构网站')}</a>`:''}</div>${!obSz()&&docs.length>4?`<button type="button" class="lnk jump" hidden>${T3('治療件数を見る ↓','See treatment volumes ↓','查看治疗例数 ↓')}</button>`:''}</div>
+   ${obSz()?procHtml(f)+obHtml(f):''}
    ${obSz()?`<div class="note">${T3('お産の受け入れ状況や費用は時期によって変わります。受診前に施設へご確認ください。','Availability and costs change; please check with the facility.','分娩接收情况和费用可能变化，请事先向机构确认。')}</div>`:''}
    ${obSz()?'':sa.length>1?`<div class="dtabs" role="tablist" aria-label="${tr('専門医の種類')}"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">${tr('すべて')}<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
    ${obSz()?'':`<ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"${x===hlDoc?' class="hl"':''}><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit&&!(q.dup&&x[2]&(QUALS.find(z=>z.k===q.dup)||{bit:0}).bit)).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
    <div class="note">${T3(
      `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。`,
      `${sa.map(s=>`${esc(s.label)}s: ${specCnt(f,s)}`).join(', ')}${sd?` (instructors: ${sd})`:''}. A doctor with several qualifications is counted once. Society lists show doctors at one facility only. Please check with the facility before visiting. Names are shown in Japanese as listed. Listed doctors can use “Correct / remove” next to their name.`,
-     `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指导医 ${sd} 名）`:''}。拥有多项资格的医生只计为1人。学会名单中，在多处任职的医生只登记在1家机构。就诊前请向机构确认。医生姓名按名单原文以日文显示。名单中的医生本人可通过姓名旁的“更正・删除”提出申请。`)}<button type="button" class="lnk" data-about="optout">${T3('掲載の停止・訂正について','About removal & corrections','关于停止刊登・更正')}</button></div>`}`;
+     `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指导医 ${sd} 名）`:''}。拥有多项资格的医生只计为1人。学会名单中，在多处任职的医生只登记在1家机构。就诊前请向机构确认。医生姓名按名单原文以日文显示。名单中的医生本人可通过姓名旁的“更正・删除”提出申请。`)}<button type="button" class="lnk" data-about="optout">${T3('掲載の停止・訂正について','About removal & corrections','关于停止刊登・更正')}</button></div>`}${obSz()?'':`<div id="dproc">${procHtml(f)}</div>`+(state.spec==='all'?obHtml(f):'')}`;
+  const jp=el.querySelector('.jump'),dp=$('#dproc');if(jp){jp.hidden=!dp||!dp.innerHTML.trim();jp.onclick=()=>dp.scrollIntoView({block:'start',behavior:'smooth'})}
   el.querySelectorAll('.dtab').forEach(t=>t.onclick=()=>{const k=t.dataset.sp;
     el.querySelectorAll('.dtab').forEach(x=>x.setAttribute('aria-selected',x===t));
     el.querySelectorAll('.docs li').forEach(li=>li.hidden=!!k&&!(+li.dataset.m&+k))});
@@ -2020,7 +2098,7 @@ const N={};F.forEach(f=>{if(!count(f))return;const ks=['p'+f.p,'m'+f.p+f.pj],c=f
 AREAS.forEach(a=>{a.n=N[a.k+a.p+(a.k==='m'?a.ja:'')]||0;a.lab=EN?a.en+(a.k==='m'?', '+PREF_EN[a.p-1]:''):ZH?(a.k==='m'?prefName(a.p-1)+' ':'')+a.ja:(a.k==='m'?PREFS[a.p-1]+' ':'')+a.ja});}
 let STN=null,stP=null;
 const loadSt=()=>stP||(stP=fetch('stations.json').then(r=>r.json()).then(d=>{STN=d.s.map(s=>({ja:s[0],r:rv(rz(s[1])).replace(/\s+/g,''),rd:s[1],ok:s[5],lat:s[2],lng:s[3],m:d.m[s[4]]}));sugg()}).catch(()=>{}));
-const stLab=s=>EN?(s.ok?s.rd+' Sta.':s.ja+'駅'):ZH?s.ja+'站':s.ja+'駅';
+const stLab=s=>s.geo?T3('現在地','your location','当前位置'):EN?(s.ok?s.rd+' Sta.':s.ja+'駅'):ZH?s.ja+'站':s.ja+'駅';
 const stSub=s=>EN?(s.ok?s.ja+'駅 · ':s.rd+' · ')+s.m[1]+', '+PREF_EN[s.m[2]-1]:prefName(s.m[2]-1)+' '+s.m[0];
 let SG=[],sgI=-1;
 function sugg(){
@@ -2056,7 +2134,7 @@ function openDoc(f,x){$('#q').blur();closeSugg();hlDoc=x;
 function closeSugg(){$('#sugg').hidden=true;sgI=-1}
 $('#sugg').addEventListener('mousedown',e=>e.preventDefault());
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)SG[+b.dataset.i]()});
-$('#q').addEventListener('focus',()=>{loadSt();loadSearch();sugg();if(innerWidth<=860)setTimeout(()=>$('.search').scrollIntoView({block:'start',behavior:'smooth'}),250)});
+$('#q').addEventListener('focus',()=>{loadSt();loadSearch();sugg();});
 $('#q').addEventListener('blur',()=>setTimeout(closeSugg,150));
 $('#q').addEventListener('keydown',e=>{const box=$('#sugg');if(box.hidden)return;const bs=[...box.querySelectorAll('button')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sgI=(sgI+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===sgI));bs[sgI].scrollIntoView({block:'nearest'})}
@@ -2066,16 +2144,18 @@ $('#q').addEventListener('keydown',e=>{const box=$('#sugg');if(box.hidden)return
 let stMarker=null;
 function setScope(o){
   closeSugg();$('#q').value='';$('#qClear').hidden=true;state.q='';
+  if(state.st&&!o.st){if(state.sort==='near'){state.sort='count';$('#sort').value='count'}state.inView=true;$('#inView').checked=true}
   state.area=o.area||null;state.st=o.st||null;
   if(stMarker){map.removeLayer(stMarker);stMarker=null}
   if(state.st){stMarker=L.marker([state.st.lat,state.st.lng],{icon:L.divIcon({className:'',html:'<div class="stpin"></div>',iconSize:[18,18]}),zIndexOffset:9999,interactive:false}).addTo(map);
     state.sort='near';$('#sort').value='near';state.inView=false;$('#inView').checked=false}
+  $('#sort').querySelector('option[value=near]').textContent=state.st?T3('近い順','Nearest','由近到远'):tr('地図の中心から近い順');
   const sc=$('#scope');
   if(!state.area&&!state.st){sc.hidden=true;sc.innerHTML=''}
-  else{const lab=state.area?T3(`${state.area.lab} の施設`,`In ${state.area.lab}`,`${state.area.lab} 的机构`):T3(`${stLab(state.st)} から近い順`,`Nearest to ${stLab(state.st)}`,`距${stLab(state.st)}由近到远`);
-    sc.innerHTML=`<button type="button" title="${esc(tr('解除'))}">${state.area?IC.place:IC.st}<span>${esc(lab)}</span><span class="x" aria-hidden="true">✕</span></button>`;sc.hidden=false;
+  else{const lab=state.area?T3(`${state.area.lab} の施設`,`In ${state.area.lab}`,`${state.area.lab} 的机构`):T3(`${stLab(state.st)}から近い順`,`Nearest to ${stLab(state.st)}`,`距${stLab(state.st)}由近到远`);
+    sc.innerHTML=`<button type="button" title="${esc(tr('解除'))}">${state.area||state.st.geo?IC.place:IC.st}<span>${esc(lab)}</span><span class="x" aria-hidden="true">✕</span></button>`;sc.hidden=false;
     sc.querySelector('button').onclick=()=>setScope({})}
-  refresh();
+  refresh();map.invalidateSize({pan:false});
   if(state.area&&filtered.length)map.fitBounds(L.latLngBounds(filtered.map(f=>[f.lat,f.lng])).pad(.1),{maxZoom:14});
   else if(state.st){const near=[...filtered].sort((a,b)=>map.distance([state.st.lat,state.st.lng],[a.lat,a.lng])-map.distance([state.st.lat,state.st.lng],[b.lat,b.lng])).slice(0,8);
     map.fitBounds(L.latLngBounds([[state.st.lat,state.st.lng],...near.map(f=>[f.lat,f.lng])]).pad(.15),{maxZoom:15})}
@@ -2083,8 +2163,8 @@ function setScope(o){
 const kmTo=f=>{const d=map.distance([state.st.lat,state.st.lng],[f.lat,f.lng]);return d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'};
 
 function fitIfSearch(){if(state.q&&filtered.length&&filtered.length<400){map.fitBounds(L.latLngBounds(filtered.map(f=>[f.lat,f.lng])).pad(.15),{maxZoom:14})}}
-$('#pref').onchange=e=>{state.pref=e.target.value;refresh();
-  if(state.pref)zoomPref();else map.setView([36.5,137.5],5)};
+$('#pref').onchange=e=>{state.pref=e.target.value;advN();refresh();
+  if(state.pref)zoomPref();else if(stabMQ.matches)map.fitBounds([[30.8,129.5],[45.4,145.6]]);else map.setView([36.5,137.5],5)};
 function zoomPref(){if(!prefLayer)return;const lyr=prefLayer.getLayers().find(l=>l.feature.properties.id==state.pref);if(lyr)map.fitBounds(lyr.getBounds(),{padding:[20,20]})}
 $('#sidoOnly').onchange=e=>{state.sido=e.target.checked;advN();refresh()};
 $('#certOnly').onchange=e=>{state.cert=e.target.checked;advN();refresh()};
@@ -2092,7 +2172,7 @@ OBF.forEach(x=>{const b=document.createElement('button');b.type='button';b.class
   b.onclick=()=>{state.ob.has(x.k)?state.ob.delete(x.k):state.ob.add(x.k);syncOb();refresh()};$('#obChips').append(b)});
 function syncOb(){[...$('#obChips').children].forEach(b=>b.setAttribute('aria-pressed',state.ob.has(b.dataset.k)));$('#obClear').hidden=!state.ob.size;advN()}
 $('#obClear').onclick=()=>{state.ob.clear();syncOb();refresh()};
-function advN(){const n=state.ob.size+(state.sido?1:0)+(state.cert?1:0)+(state.po>=0?1:0)+(state.beds?1:0)+state.fn.size+state.req.size;$('#advN').hidden=!n;$('#advN').textContent=n}
+function advN(){const n=state.ob.size+(state.sido?1:0)+(state.cert?1:0)+(state.po>=0?1:0)+(state.beds?1:0)+state.fn.size+state.req.size;$('#advN').hidden=!n;$('#advN').textContent=n;const m=n+(state.pref?1:0);$('#fbtnN').hidden=!m;$('#fbtnN').textContent=m}
 FUNCS.forEach((fn,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.style.setProperty('--c','var(--fn)');b.setAttribute('aria-pressed','false');b.title=fn.note||'';b.textContent=fn.label;
   b.onclick=()=>{state.fn.has(i)?state.fn.delete(i):state.fn.add(i);syncH();refresh()};$('#fchips').append(b)});
 $('#bedSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.beds=+b.dataset.b;syncH();refresh()});
@@ -2109,7 +2189,44 @@ $('#sort').onchange=e=>{state.sort=e.target.value;if(state.sort.startsWith('p:')
 $('#procSel').onchange=e=>{state.po=+e.target.value;advN();loadProc().then(()=>refresh())};
 let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView||state.sort==='near'){state.limit=60;renderList()}},120)});
 
-if(innerWidth<=860)map.setView([36.2,138],4.5);
+
+// 現在地：押したときだけ端末に尋ねる。位置は画面の中で距離を計算するために使い、保存しない
+$('#geo').onclick=()=>{
+  const b=$('#geo'),msg=t=>{$('#geoMsg').textContent=t;$('#geoMsg').hidden=!t};msg('');
+  const ng=()=>{b.removeAttribute('aria-busy');msg(T3('現在地を取得できませんでした。端末の設定で位置情報を許可するか、地名・駅名で検索してください。','Could not get your location. Allow location access, or search by place or station.','无法获取当前位置。请允许使用位置信息，或按地名・车站名搜索。'))};
+  if(!navigator.geolocation)return ng();
+  b.setAttribute('aria-busy','true');
+  navigator.geolocation.getCurrentPosition(p=>{b.removeAttribute('aria-busy');$('#q').blur();setScope({st:{geo:1,lat:p.coords.latitude,lng:p.coords.longitude}});if(stabMQ.matches)sheet('half')},ng,{timeout:12000,maximumAge:60000});
+};
+// スマホの一覧シート：地図の下から引き出す（peek＝件数だけ / half / full）
+const panelEl=$('#panel'),SHEETS=['peek','half','full'];
+function sheetH(){const H=document.querySelector('.app').clientHeight,top=$('#stabTop').getBoundingClientRect().bottom,room=H-top;return {peek:76,half:Math.max(150,Math.round(room*.47)),full:Math.max(200,room-6)}}
+let sheetS='half';
+function sheet(k){sheetS=k;const h=sheetH(),r=document.documentElement.style;panelEl.dataset.s=k;r.setProperty('--sh',h[k]+'px');r.setProperty('--mb',(k==='peek'?h.peek:h.half)+'px');if(k==='peek'){panelEl.scrollTop=0;setFilt(false)}
+  $('#grab').setAttribute('aria-expanded',k!=='peek')}
+function setFilt(on){panelEl.classList.toggle('filt',on);$('#fbtn').setAttribute('aria-expanded',on);$('#fbtn span').textContent=on?T3('結果を見る','Show results','查看结果'):T3('絞り込み','Filters','筛选');if(on){$('#adv').open=true;panelEl.scrollTop=0}}
+$('#fbtn').onclick=()=>{const on=!panelEl.classList.contains('filt');setFilt(on);sheet(on?'full':'half')};
+// 指の動きで高さを変える。el＝動かす枠、cur＝今の高さ、set＝動かしている間、end＝離したとき（v＝速さ）
+function dragY(el,start,set,end){let y0=null,h0,yl,tl,v,mv;
+  el.addEventListener('pointerdown',e=>{if(!stabMQ.matches||e.target.closest('select,a,.x,.fbtn'))return;h0=start(e);if(h0==null)return;y0=yl=e.clientY;tl=e.timeStamp;v=0;mv=false});
+  addEventListener('pointermove',e=>{if(y0==null)return;const d=y0-e.clientY;if(!mv&&Math.abs(d)<5)return;mv=true;const dt=e.timeStamp-tl;if(dt>0)v=(yl-e.clientY)/dt;yl=e.clientY;tl=e.timeStamp;set(h0+d)});
+  const up=()=>{if(y0==null)return;y0=null;end(mv,v)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+{const cur=()=>panelEl.getBoundingClientRect().height;
+ const start=()=>cur(),set=h=>{const m=sheetH();panelEl.classList.add('drag');document.documentElement.style.setProperty('--sh',Math.min(m.full,Math.max(m.peek,h))+'px')};
+ let dragged=false;
+ const end=(mv,v)=>{panelEl.classList.remove('drag');dragged=mv;if(!mv)return;const m=sheetH(),h=cur();let k;
+   if(Math.abs(v)>.5){const o=SHEETS.filter(x=>v>0?m[x]>h:m[x]<h);k=v>0?o[0]:o[o.length-1]}
+   sheet(k||SHEETS.reduce((a,b)=>Math.abs(m[b]-h)<Math.abs(m[a]-h)?b:a))};
+ dragY($('#grab'),start,set,end);dragY(document.querySelector('.summary'),start,set,end);
+ $('#grab').onclick=()=>{if(dragged){dragged=false;return}sheet({peek:'half',half:'full',full:'half'}[sheetS])};
+ const D=$('#detail');let dh;
+ dragY(D,e=>e.target.closest('header')?dh=D.getBoundingClientRect().height:null,h=>{dh=h;D.classList.add('drag');D.style.setProperty('--dh',Math.min(innerHeight*.92,Math.max(80,h))+'px')},
+  (mv,v)=>{D.classList.remove('drag');if(!mv)return;const H=innerHeight;
+   if(dh<H*.36||(v<-.6&&dh<H*.6)){D.style.removeProperty('--dh');D.querySelector('.x').click()}
+   else if(v>.5||(v>-.5&&dh>H*.72))D.style.setProperty('--dh',H*.92+'px');else D.style.removeProperty('--dh')});
+ const fit=()=>{if(stabMQ.matches)sheet(sheetS)};fit();addEventListener('resize',fit);stabMQ.addEventListener('change',fit);new ResizeObserver(fit).observe($('#stabTop'));
+ new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('#map'))}
+if(stabMQ.matches){map.invalidateSize({pan:false});map.fitBounds([[30.8,129.5],[45.4,145.6]],{animate:false})}
 setSpec(state.spec);
 addrP.then(A=>{if(!A)return;F.forEach((f,i)=>{f.a=A[i]||'';f.s=nv(f.n+' '+f.a+(f.en?' '+f.en:''))});if(state.q)refresh(false);else renderList();if(state.sel!=null&&!$('#detail').hidden)select(state.sel,false)});
 // 地域別ページからのリンク（?at=緯度,経度[,ズーム]）：その場所の医療機関を開く
