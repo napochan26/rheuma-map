@@ -1087,6 +1087,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 .sugg .tx small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sugg .cnt{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-family:var(--f-data)}
 .sugg .all{justify-content:center;color:var(--accent);font-size:12.5px;font-weight:700;border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+.item .hit{font-size:12.5px;color:var(--accent)}.docs li.hl{background:var(--accent-soft);scroll-margin-bottom:24px}
 .sugg .none{padding:10px;color:var(--muted);font-size:12.5px}
 .search{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .scope{display:flex;gap:6px;flex-wrap:wrap}
@@ -1106,8 +1107,8 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 @media (max-width: 860px){
   body{overflow:auto}
   .app{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
-  header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:900;display:flex;flex-wrap:wrap;align-items:center;border-top:3px solid var(--brand);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));row-gap:6px}
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:901;background:var(--surface)}
+  header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:1050;display:flex;flex-wrap:wrap;align-items:center;border-top:3px solid var(--brand);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));row-gap:6px}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:1051;background:var(--surface)}
   .util,.util-in{display:contents}
   .lead,.hnav{display:none}
   .mast{order:1;flex:1;height:auto;padding:0;gap:12px;min-width:0}
@@ -1128,6 +1129,9 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
   .stabtop{display:block;grid-row:2;background:var(--surface);border-bottom:1px solid var(--line);padding:0 max(0px,env(safe-area-inset-left,0px))}
   .stabtop .stabs{margin:0;border-bottom:0}
   .stabtop .stab{min-height:50px}
+  .stabtop .search{margin:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .lang button{width:40px;height:32px}
+  .summary select{min-height:36px}
   main.mapwrap{grid-row:3;height:52vh;min-height:300px}
   aside.panel{grid-row:4;border-right:0}
   .controls{padding-top:16px}
@@ -1221,7 +1225,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
     <div class="util"><div class="util-in">
       <p class="lead">学会の公開名簿にもとづく、非営利の医療機関情報サイト</p>
       <div class="upd" id="updBox" title="サイト更新日：このサイトを最後に更新した日／名簿取得日：学会の検索システムから専門医の情報を取得した日">
-        <span>サイト更新</span><b id="updSite">2026年12月14日</b>
+        <span>サイト更新</span><b id="updSite">2026年12月26日</b>
         <span>名簿取得</span><b id="updData"></b>
       </div>
       <nav class="hnav" aria-label="サイト内リンク">
@@ -1455,6 +1459,11 @@ const rv=s=>s.replace(/ou/g,'o').replace(/uu/g,'u').replace(/oo/g,'o').replace(/
 const PSUF=new Set(['shi','ku','ken','to','fu','cho','machi','mura','son','gun','city','ward','prefecture','pref','town','village','district']);
 // a romaji word must start at a word boundary (umeda ≠ kumeda); Japanese text: plain substring
 const hasTok=(s,w)=>/^[\x00-\x7f]+$/.test(w)?(' '+s).replace(/[^a-z0-9]/g,' ').includes(' '+w.replace(/[^a-z0-9]/g,' ').trim()):s.includes(w);
+// 検索用に文字をそろえる：全角・半角、異体字（髙→高、﨑→崎、齋→斉 …）、ヶ/ケ。表示には使わない
+const VAR={};('高髙 崎﨑嵜埼碕 斉斎齋齊 辺邉邊 浜濱濵 沢澤 広廣 島嶋嶌 国國圀 真眞 徳德 桑桒 栄榮 恵惠 桜櫻 瀬瀨 薮藪籔 吉𠮷 館舘 静靜 条條 竜龍 寿壽 曽曾 昇曻 徹徹 塩鹽 関關 薗園 滝瀧 渕淵渊 峰峯 梅楳 蔵藏 桧檜 穂穗 円圓 黒黑 尾尾 富冨 角⻆ 隆隆 祐祐 祥祥 琢琢 将將 弥彌 応應 学學 会會 万萬 槙槇 芦蘆 柳栁 松枩 鉄鐵 亀龜 実實 礼禮 豊豐 兎兔 巌巖 晃晄 節節 与與 剣劍 渋澁 沼沼 秋穐 熊熊 飯飯 羽羽 脇𦚰 覚覺 遥遙 達達 顕顯 総總 郷鄕 予豫 聡聰 桐桐 児兒 仏佛 伝傳 団團 樹樹 発發 禎禎 福福 靖靖 都都 益益 逸逸 緑綠 産產 清淸 青靑 教敎 歩步 頼賴 焼燒 勲勳 尭堯 凛凜 遠逺 籠篭 諌諫 灘灘 秀秀 ケヶヵ ノ之').split(' ').forEach(g=>{const c=[...g];c.slice(1).forEach(x=>{if(x!==c[0])VAR[x]=c[0]})});
+const nv=s=>[...String(s||'').normalize('NFKC').toLowerCase()].map(c=>VAR[c]||c).join('');
+// 医師名の検索キー：空白を除く。旧姓などの併記「坂田（柳元）麻実子」は「坂田麻実子」「柳元麻実子」でも当たるようにする
+function nameKeys(n){const a=nv(n).replace(/\s+/g,''),m=a.match(/^(.*?)\((.+?)\)(.*)$/);return m?[m[1]+m[3],m[2]+m[3],a]:[a]}
 const NUM=n=>n.toLocaleString(EN?'en-US':'ja-JP');
 // Site settings: fill in before public launch.
 // api: 訂正・削除依頼の受付窓口（Google Apps Script のウェブアプリ URL）。空のときはメールで受け付ける。
@@ -1464,11 +1473,11 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 // Load order for speed: map shell first, prefecture outlines + facility pins next. Doctor details (the largest file)
 // are fetched only when needed: first facility opened, first search typed, or after the page has been idle a while.
 const geoP=fetch('pref.json').then(r=>r.json());
-const dataP=fetch('mapc.json?v=202612140323').then(r=>r.json());
+const dataP=fetch('mapc.json?v=20261226123718').then(r=>r.json());
 // addresses come in a second file (addr.json) so the pins can be drawn first; filled in when they arrive
-const addrP=dataP.then(()=>fetch('addr.json?v=202612140323')).then(r=>r.json()).catch(()=>null);
+const addrP=dataP.then(()=>fetch('addr.json?v=20261226123718')).then(r=>r.json()).catch(()=>null);
 let _docsP=null,onDocs=null;
-const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=202612140323')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
+const loadDocs=()=>_docsP||(_docsP=dataP.then(()=>fetch('doctors.json?v=20261226123718')).then(r=>r.json()).then(det=>{onDocs&&onDocs(det);return det}));
 const enP=LANG==='en'?fetch('en.json?v=202612140323').then(r=>r.json()).catch(()=>null):Promise.resolve(null);
 const data=await dataP;
 // English / Chinese names for the specialties, certifications and hospital types in map.json
@@ -1537,15 +1546,15 @@ function obHtml(f){const o=f.ob;if(!o)return '';const j=o.jala,yn=(v,a,b)=>v?`<s
    `分娩例数、无痛分娩、围产期中心、医生数来自厚生劳动省“出产导航”（各机构填报）。例数以区间公布，地图上的数字为区间中值。无痛分娩实数为机构向JALA登记的一年实绩。高危分娩管理加算表示是否已向地方厚生局申报。数据自动匹配，可能有误，就诊前请向机构确认。`)}</p></details></section>`}
 
 const CERTS=data.certs||[];
-let _la=0;const F=data.f.map((r,id)=>({id,n:r[0],a:r[1]||'',p:r[2],lat:(_la+=r[3])/1e5,lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:'',pl:' ',g:-1,pj:'',u:'',d:null,s:(r[0]+' '+r[1]).toLowerCase(),_n:0,_sd:0,_sc:[]}));
+let _la=0;const F=data.f.map((r,id)=>({id,n:r[0],a:r[1]||'',p:r[2],lat:(_la+=r[3])/1e5,lng:r[4],cb:r[5],dl:r[6].map(i=>data.depts[i]),ct:r[7]||[],bd:r[8]||0,fn:r[9]||[],en:'',pl:' ',g:-1,pj:'',u:'',d:null,s:nv(r[0]+' '+r[1]),dk:null,_n:0,_sd:0,_sc:[]}));
 // name keys for search (with common abbreviations: 医大, 東大 …) and the facility's area
 const UNI={'東京大学':'東大','京都大学':'京大','大阪大学':'阪大','名古屋大学':'名大','九州大学':'九大','北海道大学':'北大','東北大学':'東北大','神戸大学':'神大','千葉大学':'千葉大','慶應義塾大学':'慶応 慶大 慶応義塾','東京医科歯科大学':'医科歯科','東京女子医科大学':'女子医大','日本医科大学':'日医','聖マリアンナ医科大学':'マリアンナ','順天堂大学':'順天堂'};
 const ALIAS=n=>{let a=n.replace(/医科大学/g,'医大').replace(/大学/g,'大').replace(/附属/g,'付属');for(const k in UNI)if(n.includes(k))a+=' '+UNI[k];return a};
-{const ens=await enP;if(ens)F.forEach((f,i)=>{f.en=ens[i]||'';if(f.en)f.s+=' '+f.en.toLowerCase()})}
+{const ens=await enP;if(ens)F.forEach((f,i)=>{f.en=ens[i]||'';if(f.en)f.s+=' '+nv(f.en)})}
 F.forEach(f=>{f.nk=rz(f.n+' '+ALIAS(f.n)+' '+f.en).replace(/[ヶケ]/g,'ケ')});
 // place data for romaji/area search: fetched shortly after start (or when the search box is used)
 let SD=null,sdP=null;
-function loadSearch(){return sdP||(sdP=fetch('search.json?v=202612140323').then(r=>r.json()).then(d=>{SD=d;
+function loadSearch(){return sdP||(sdP=fetch('search.json?v=20261226130000').then(r=>r.json()).then(d=>{SD=d;
   F.forEach((f,i)=>{const g=d.g[i]||[-1,''],parts=[d.prefRomaji[f.p-1]||'',g[0]>=0?d.places[g[0]]:'',g[1]];f.g=g[0];f.pj=g[0]>=0?d.placesJa[g[0]]||'':'';
     f.pl=rv(' '+parts.join(' ')+' '+parts.map(x=>x.replace(/ /g,'')).join(' ')+' ')});
   if(state.q){QC=null;refresh()}if(typeof sugg==='function')sugg()}).catch(()=>{}))}
@@ -1599,8 +1608,9 @@ PREFS.forEach((p,i)=>{const o=document.createElement('option');o.value=i+1;o.tex
 const MS=SPECS.filter(s=>!s.fac),mixBg=()=>MS.length>1?`conic-gradient(${MS.map((s,i)=>`var(${s.v}) ${i*100/MS.length}% ${(i+1)*100/MS.length}%`).join(',')})`:'var(--cl)';
 const TABS=[{k:'all',label:tr('すべて'),docs:people('all')},...SPECS.map(s=>({k:s.k,label:SPECS.length>2?s.short:s.label,v:s.v,docs:s.fac?F.filter(f=>f.cb.some(([m])=>m&s.bit)).length:people(s.k),fac:s.fac}))];
 $('#stabs').style.setProperty('--n',TABS.length);$('#stabs').classList.toggle('many',TABS.length>4);$('#stabs').classList.toggle('x7',TABS.length>6);$('#stabs').classList.toggle('x8',TABS.length>7);$('#stabs').classList.toggle('x9',TABS.length>8);
-const stabHome=$('#stabs').parentElement,stabMQ=matchMedia('(max-width: 860px)');
-function placeTabs(){const el=$('#stabs');if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el)}else if(el.parentElement!==stabHome)stabHome.prepend(el)}
+const stabHome=$('#stabs').parentElement,searchEl=stabHome.querySelector('.search'),stabMQ=matchMedia('(max-width: 860px)');
+function placeTabs(){const el=$('#stabs');// スマホでは検索欄も地図の上に置き、最初の画面で見つけられるようにする
+  if(stabMQ.matches){if(el.parentElement!==$('#stabTop'))$('#stabTop').append(el,searchEl)}else if(el.parentElement!==stabHome)stabHome.prepend(el,searchEl)}
 placeTabs();stabMQ.addEventListener('change',placeTabs);
 // specialty tab icons (line drawings, 24×24, coloured by the tab colour)
 const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -1648,6 +1658,7 @@ function syncChips(){
 $('#reqClear').onclick=()=>{state.req.clear();saveState();syncChips();refresh(true);if(state.sel!=null)reselect()};
 function saveState(){store.set('smap',{spec:state.spec,req:[...state.req]})}
 function reselect(){const f=F[state.sel];if(!cntOf(f)){$('#detail').hidden=true;state.sel=null;renderList()}else select(state.sel,false)}
+const dnum=s=>{const m=/(\d+)年(\d+)月(\d+)日/.exec(s||'');return m?m[1]*1e4+m[2]*100+ +m[3]:0};
 function setSpec(k){
   state.spec=k;saveState();
   try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k)}catch(e){}
@@ -1659,7 +1670,8 @@ function setSpec(k){
   $('#sort').querySelector('option[value=count]').textContent=isFac(k)?T3('分娩件数の多い順','Most births','分娩例数（多→少）'):tr('専門医の多い順');
   $('#sDocL').textContent=isFac(k)?T3('無痛分娩に対応','Epidural available','可无痛分娩'):tr('専門医');$('#sSidoL').textContent=isFac(k)?T3('ハイリスク分娩加算','High-risk delivery','高危分娩加算'):tr('うち指導医');
   $('#brandSub').textContent=isFac(k)?T3('厚生労働省「出産なび」掲載の分娩施設','Maternity facilities listed on MHLW Shussan Navi','厚生劳动省“出产导航”收录的分娩机构'):a.length>1?tr('学会認定専門医の所属施設'):T3(a[0].society+' 認定専門医の所属施設',a[0].society+' board-certified specialists',a[0].society+'认定专科医生的所属机构');
-  $('#updData').textContent=a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):fd(s.asof))).join(EN?' / ':'／');
+  const ds=a.map(s=>s.asof).sort((x,y)=>dnum(x)-dnum(y));
+  $('#updData').textContent=a.length>1&&stabMQ.matches?fd(ds[0])+T3('〜',' – ','～')+md(ds[ds.length-1]):a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):fd(s.asof))).join(EN?' / ':'／');
   $('#updBox').title=T3('サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、'),
     'Site updated: the date this site was last updated / Lists fetched: '+QUALS.filter(q=>!q.dup).map(s=>s.society+' list fetched on '+fd(s.asof)+(s.listDate?` (the society’s list is as of ${fd(s.listDate)})`:'')).join('; '),
     '网站更新：本站最后更新的日期／名单获取：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'名单获取日 '+s.asof+(s.listDate?`（学会名单为${s.listDate}的版本）`:'')).join('，'));
@@ -1828,20 +1840,25 @@ function matches(f){
   if(state.fn.size){for(const i of state.fn)if(!f.fn.includes(i))return false}
   if(state.pref&&f.p!=state.pref)return false;
   if(state.area&&!inArea(f,state.area))return false;
-  f._r=0;
+  f._r=0;f._hit=[];
   if(state.q){const Q=qPrep(),nk=Q.t.every(w=>hasTok(f.nk,rz(w).replace(/[ヶケ]/g,'ケ')));
     if(nk)f._r=0;
     else if(Q.pt.length&&Q.t.every((w,i)=>Q.pt[i]&&f.pl.includes(' '+Q.pt[i])))f._r=1;
-    else if(Q.t.every((w,i)=>f.s.includes(w)||(Q.pt[i]&&f.pl.includes(' '+Q.pt[i]))))f._r=(Q.t.every(w=>(f.n+' '+f.a).toLowerCase().includes(w)))?2:3;
-    else return false}
+    else if(Q.t.every(w=>f.s.includes(w)))f._r=2;
+    else if((f._hit=docHits(f,Q.t)).length)f._r=3;
+    else{ // 地名や診療科＋医師名（例：世田谷 山田）。残りの語は同じ1人の医師に当たる必要がある
+      const rest=Q.t.filter((w,i)=>!(f.s.includes(w)||(Q.pt[i]&&f.pl.includes(' '+Q.pt[i]))||(f.dp&&f.dp.includes(w))));
+      if(rest.length&&(rest.length===Q.t.length||!(f._hit=docHits(f,rest)).length))return false;f._r=4}}
   return true;
 }
 let filtered=[];
+// 語をすべて含む医師（いまのタブ・絞り込みで表示される人だけ）
+function docHits(f,ws){if(!f.dk)return [];const SM=shownMask(),RM=reqMask();return f.d.filter((x,i)=>personOK(x[2],SM,RM)&&f.dk[i].some(k=>ws.every(w=>k.includes(w))))}
 // query tokens: a facility matches by name, place (romaji), address or doctor name; f._r ranks them in that order
 let QC=null;
 function qPrep(){
   if(QC&&QC.q===state.q)return QC;
-  let t=state.q.toLowerCase().replace(/\s+/g,' ').split(' ').filter(Boolean);
+  let t=nv(state.q).replace(/\s+/g,' ').split(' ').filter(Boolean);
   let pt=t.map(w=>/^[\x00-\x7f\u00c0-\u024f\u1e00-\u1eff]+$/.test(w)?rv(rz(w).replace(/\s+/g,'')):'');
   // drop "shi", "ku", "city" … when other words are given
   const keep=t.map((w,i)=>!(pt[i]&&PSUF.has(pt[i])&&t.length>1));t=t.filter((w,i)=>keep[i]);pt=pt.filter((w,i)=>keep[i]);
@@ -1867,6 +1884,7 @@ function visibleList(){
 function renderList(){
   const arr=visibleList();$('#nRes').textContent=NUM(arr.length);
   const ul=$('#list');ul.innerHTML='';
+  if(!arr.length&&state.q&&!docsReady&&_docsP){ul.innerHTML=`<li class="empty">${T3('医師名を読み込んでいます…','Loading doctors…','正在加载医生信息…')}</li>`;return}
   if(!arr.length){ul.innerHTML=`<li class="empty">${T3('条件に合う施設がありません。<br>地図を広げるか、検索条件を変えてください。','No facilities match.<br>Zoom out the map or change the filters.','没有符合条件的机构。<br>请缩小地图或更改筛选条件。')}</li>`;return}
   const frag=document.createDocumentFragment();
   arr.slice(0,state.limit).forEach(f=>{
@@ -1875,7 +1893,7 @@ function renderList(){
     const tags=(state.spec==='all'?sa.map(s=>`<span class="tag s" style="--c:var(${s.v})">${esc(s.short)}</span>`):[]).concat(
       (state.spec==='rheum'?f.dl:[]).slice(0,4).map(d=>`<span class="tag">${esc(d)}</span>`));
     const ctg=certTags(f),htg=bedTag(f)+funcTags(f);
-    li.innerHTML=`<h3>${esc(nm(f))}</h3>${jaSub(f)}<div class="addr">${state.st?`<b class="dist">${kmTo(f)}</b> `:''}${esc(f.a)}</div>
+    li.innerHTML=`<h3>${esc(nm(f))}</h3>${jaSub(f)}${state.q&&f._hit.length?`<div class="hit">${T3('医師','Doctor','医生')}: ${f._hit.slice(0,3).map(x=>`<b>${esc(x[0])}</b>`).join('、')}${f._hit.length>3?T3(` ほか${f._hit.length-3}名`,` +${f._hit.length-3}`,` 等${f._hit.length}名`):''}</div>`:''}<div class="addr">${state.st?`<b class="dist">${kmTo(f)}</b> `:''}${esc(f.a)}</div>
       ${htg?`<div class="depts">${htg}</div>`:''}
       ${ctg?`<div class="depts">${ctg}</div>`:''}
       ${tags.length?`<div class="depts">${tags.join('')}</div>`:''}
@@ -1965,7 +1983,7 @@ async function select(id,fly){
    ${(obSz()||state.spec==='all')?obHtml(f):''}
    ${obSz()?`<div class="note">${T3('お産の受け入れ状況や費用は時期によって変わります。受診前に施設へご確認ください。','Availability and costs change; please check with the facility.','分娩接收情况和费用可能变化，请事先向机构确认。')}</div>`:''}
    ${obSz()?'':sa.length>1?`<div class="dtabs" role="tablist" aria-label="${tr('専門医の種類')}"><button type="button" class="dtab" role="tab" aria-selected="true" data-sp="">${tr('すべて')}<span class="n">${n}</span></button>${sa.map(s=>`<button type="button" class="dtab" role="tab" aria-selected="false" data-sp="${s.bit}" style="--c:var(${s.v})"><i></i>${esc(s.label)}<span class="n">${specCnt(f,s)}</span></button>`).join('')}</div>`:''}
-   ${obSz()?'':`<ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit&&!(q.dup&&x[2]&(QUALS.find(z=>z.k===q.dup)||{bit:0}).bit)).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
+   ${obSz()?'':`<ul class="docs">${docs.map(x=>`<li data-m="${x[2]}"${x===hlDoc?' class="hl"':''}><div><div class="nm">${esc(x[0])}</div><div>${QUALS.filter(q=>x[2]&q.bit&&!(q.dup&&x[2]&(QUALS.find(z=>z.k===q.dup)||{bit:0}).bit)).map(q=>`<span class="qp" style="--c:var(${q.v})">${esc(q.short)}</span>`).join('')}</div>${x[1]?`<div class="dp">${T3('リウマチ学会名簿の所属','Department in JCR list','风湿病学会名单中的科室')}: ${esc(x[1])}</div>`:''}</div><div class="rt">${x[3]&SM?`<span class="badge" title="${esc(SPECS.filter(s=>x[3]&s.bit&SM).map(s=>T3(s.short+'の指導医',s.short+' instructor',s.short+'指导医')).join('・'))}">${T3('指導医','Instructor','指导医')}</span>`:''}<button type="button" class="fixb" data-fix="${f.d.indexOf(x)}" title="${T3('ご本人の方：掲載の訂正・削除を依頼','For the doctor: request a correction or removal','医生本人：申请更正・删除')}">${T3('訂正・削除','Correct / remove','更正・删除')}</button></div></li>`).join('')}</ul>
    <div class="note">${T3(
      `${sa.map(s=>`${esc(s.label)} ${specCnt(f,s)} 名`).join('、')}${sd?`（指導医 ${sd} 名）`:''}。複数の資格を持つ医師は1人として数えています。学会名簿では複数所属の医師は1施設のみ掲載されています。受診前に施設へご確認ください。掲載されている医師ご本人は、お名前の横の「訂正・削除」から依頼できます。`,
      `${sa.map(s=>`${esc(s.label)}s: ${specCnt(f,s)}`).join(', ')}${sd?` (instructors: ${sd})`:''}. A doctor with several qualifications is counted once. Society lists show doctors at one facility only. Please check with the facility before visiting. Names are shown in Japanese as listed. Listed doctors can use “Correct / remove” next to their name.`,
@@ -1983,6 +2001,7 @@ $('#qClear').onclick=()=>{$('#q').value='';$('#qClear').hidden=true;state.q='';c
 // ---- unified search: suggestions for places, stations and facilities ----
 const IC={place:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   st:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 16.5v0M15 16.5v0" stroke-linecap="round"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.500-6s6.700 2 7.500 6"/></svg>',
   fac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21V8l8-5 8 5v13"/><path d="M12 9v6M9 12h6M4 21h16"/></svg>'};
 const titleR=r=>r.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ').replace(/ (Shi|Ku|Cho|Machi|Mura|Son|Gun|Ken|To|Fu)\b/g,(m,x)=>'-'+x.toLowerCase());
 // areas: prefectures, municipalities (wards), and designated cities as a whole (川崎市 = all its wards)
@@ -2015,15 +2034,25 @@ function sugg(){
   const ar=(AREAS||[]).filter(a=>a.n&&(ascii?romOK(a.r):a.ja.replace(/[ヶケ]/g,'ケ').includes(qj))).sort((a,b)=>b.n-a.n).slice(0,4);
   let st=[];if(STN){const j=toks.join('');st=STN.filter(s=>ascii?s.r.startsWith(j):s.ja.replace(/[ヶケ]/g,'ケ').startsWith(qj.replace(/駅$/,''))).sort((a,b)=>(a.ja.length-b.ja.length)||(a.r.length-b.r.length)).slice(0,4)}else loadSt();
   const fa=F.filter(f=>count(f)&&q.split(' ').every(w=>hasTok(f.nk,rz(w).replace(/[ヶケ]/g,'ケ')))).sort((a,b)=>cntOf(b)-cntOf(a)).slice(0,5);
+  // 医師：いまの専門タブや絞り込みに関係なく探し、選んだら表示できる状態に切り替える
+  const dw=nv(raw).split(/\s+/).filter(Boolean),dr=[];
+  if(docsReady&&!ascii&&dw.join('').length>1){const j=dw.join('');for(const f of F)f.dk.forEach((ks,i)=>{if(ks.some(k=>dw.every(w=>k.includes(w))))dr.push([f,f.d[i],ks.includes(j)?0:ks.some(k=>k.startsWith(j))?1:2])});dr.sort((a,b)=>a[2]-b[2])}
   SG=[];let h='';
   const grp=(title,items,fn)=>{if(!items.length)return;h+=`<h4>${title}</h4>`;items.forEach(x=>{const o=fn(x);SG.push(o.go);h+=`<button type="button" role="option" data-i="${SG.length-1}"><span class="ic">${o.ic}</span><span class="tx"><b>${esc(o.t)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}</span>${o.c?`<span class="cnt">${o.c}</span>`:''}</button>`})};
   grp(T3('地名','Places','地名'),ar,a=>({ic:IC.place,t:a.lab,c:T3(`${a.n}施設`,`${a.n} facilities`,`${a.n}家`),go:()=>setScope({area:a})}));
   grp(T3('駅','Stations','车站'),st,s=>({ic:IC.st,t:stLab(s),s:stSub(s),go:()=>setScope({st:s})}));
-  grp(T3('施設','Facilities','医疗机构'),fa,f=>({ic:IC.fac,t:nm(f),s:(EN&&f.en?f.n+' · ':'')+f.a,c:T3(`${cntOf(f)}名`,`${cntOf(f)} doctors`,`${cntOf(f)}名`),go:()=>{closeSugg();select(f.id,true)}}));
+  grp(T3('施設','Facilities','医疗机构'),fa,f=>({ic:IC.fac,t:nm(f),s:(EN&&f.en?f.n+' · ':'')+f.a,c:T3(`${cntOf(f)}名`,`${cntOf(f)} doctors`,`${cntOf(f)}名`),go:()=>{$('#q').blur();closeSugg();select(f.id,true)}}));
+  grp(T3(`医師${dr.length>6?`（${NUM(dr.length)}名中6名）`:''}`,'Doctors','医生'),dr.slice(0,6),([f,x])=>({ic:IC.doc,t:x[0],s:nm(f)+' · '+SPECS.filter(s=>x[2]&s.bit).map(s=>s.short).join('・'),go:()=>openDoc(f,x)}));
+  if(!docsReady&&!ascii)h+=`<div class="none">${T3('医師名を読み込んでいます…','Loading doctors…','正在加载医生信息…')}</div>`;
   const n=filtered.length;
   h+=`<button type="button" class="all" data-i="${SG.length}">${T3(`「${esc(raw)}」を含むすべての施設を表示（${n}件）`,`Show all results for “${esc(raw)}” (${n})`,`显示包含“${esc(raw)}”的全部结果（${n}家）`)}</button>`;SG.push(()=>closeSugg());
   box.innerHTML=h;box.hidden=false;sgI=-1;
 }
+let hlDoc=null; // 検索で選んだ医師（詳細で強調する）
+function openDoc(f,x){$('#q').blur();closeSugg();hlDoc=x;
+  if(!personOK(x[2],shownMask(),reqMask())){state.req.clear();setSpec('all')}
+  count(f);select(f.id,true).then(()=>{// 治療実績が後から入ると位置がずれるので、少し待ってもう一度合わせる
+    const go=()=>{const li=$('#detail .docs li.hl');if(li&&hlDoc===x&&state.sel===f.id)li.scrollIntoView({block:'end'})};go();setTimeout(go,1200)})}
 function closeSugg(){$('#sugg').hidden=true;sgI=-1}
 $('#sugg').addEventListener('mousedown',e=>e.preventDefault());
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)SG[+b.dataset.i]()});
@@ -2082,7 +2111,7 @@ let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(state.inView
 
 if(innerWidth<=860)map.setView([36.2,138],4.5);
 setSpec(state.spec);
-addrP.then(A=>{if(!A)return;F.forEach((f,i)=>{f.a=A[i]||'';f.s=(f.n+' '+f.a+(f.en?' '+f.en:'')).toLowerCase()});if(state.q)refresh(false);else renderList();if(state.sel!=null&&!$('#detail').hidden)select(state.sel,false)});
+addrP.then(A=>{if(!A)return;F.forEach((f,i)=>{f.a=A[i]||'';f.s=nv(f.n+' '+f.a+(f.en?' '+f.en:''))});if(state.q)refresh(false);else renderList();if(state.sel!=null&&!$('#detail').hidden)select(state.sel,false)});
 // 地域別ページからのリンク（?at=緯度,経度[,ズーム]）：その場所の医療機関を開く
 (()=>{const a=new URLSearchParams(location.search).get('at');if(!a)return;const[la,ln,z]=a.split(',').map(Number);if(!isFinite(la)||!isFinite(ln))return;let b=null,bd=1e9;for(const f of filtered){const d=(f.lat-la)**2+(f.lng-ln)**2;if(d<bd){bd=d;b=f}}map.setView([la,ln],z||(b&&bd<1e-8?15:14));if(b&&bd<1e-8)loadDocs().then(()=>setTimeout(()=>select(b.id,true),0))})();
 addEventListener('hashchange',()=>{const k=location.hash.slice(1)||'all';if(okSpec(k)&&k!==state.spec)setSpec(k)});
@@ -2193,7 +2222,7 @@ $('#loading').remove();
 })();
 // AIチャットから施設を地図で開くための入口
 window.SMAP={name:id=>F[id]?nm(F[id]):'',show(id){const f=F[id];if(!f)return;if(!filtered.includes(f)&&state.spec!=='all'){const t=document.querySelector('.stab[data-k="all"]');if(t)t.click();else setSpec('all')}count(f);select(id,true)}};
-onDocs=(det=>{if(docsReady)return;det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2],x[3]]);f.s+=' '+f.d.map(x=>x[0].replace(/\s/g,'')+' '+x[1]).join(' ').toLowerCase()});docsReady=true;if(state.q)refresh()});
+onDocs=(det=>{if(docsReady)return;det.forEach(([u,ds],i)=>{const f=F[i];f.u=u;f.d=ds.map(x=>[x[0],x[1]<0?'':data.depts[x[1]],x[2],x[3]]);f.dk=f.d.map(x=>nameKeys(x[0]));f.dp=nv(f.d.map(x=>x[1]).join(' '))});docsReady=true;if(state.q){refresh();fitIfSearch()}if(typeof sugg==='function')sugg()});
 if(_docsP)_docsP.then(onDocs);
 // prefetch doctor details only when the visitor starts searching, or after 15 s idle on a fast connection
 $('#q').addEventListener('focus',loadDocs,{once:true});

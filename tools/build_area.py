@@ -106,6 +106,8 @@ table{width:100%;border-collapse:collapse;background:var(--surface);border:1px s
 .grid.big{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.grid.big a{flex-direction:column;gap:2px;padding:12px 16px;font-weight:700;font-size:16px}
 .reg{margin:18px 0 6px;font-size:15px;color:var(--muted)}"""
 
+CUR = ' aria-current="page"'
+
 def page(path, title, desc, h1, body, crumbs, color=None, ld=None):
     """path: area/ からの相対ディレクトリ（'' = area/）。crumbs: [(name, dir or None)]"""
     depth = path.count('/') + 2 if path else 1
@@ -116,7 +118,7 @@ def page(path, title, desc, h1, body, crumbs, color=None, ld=None):
     lds = [bl] + ([ld] if ld else [])
     def rel(u): return up + u[len(BASE):] if u.startswith(BASE) else u
     bc = '<nav class="bc" aria-label="パンくずリスト"><ol>' + ''.join(
-        f'<li>{E(n) if k == len(items) - 1 else f"<a href=\"{E(rel(u))}\">{E(n)}</a>"}</li>' for k, (n, u) in enumerate(items)) + '</ol></nav>'
+        '<li>' + (E(n) if k == len(items) - 1 else f'<a href="{E(rel(u))}">{E(n)}</a>') + '</li>' for k, (n, u) in enumerate(items)) + '</ol></nav>'
     srcs = '、'.join(f'{E(s["society"])}「<a href="{E(s["srcUrl"])}" rel="nofollow noopener" target="_blank">{E(s["src"])}</a>」（{E(s["asof"])}取得）' for s in SPECS)
     h = f"""<!doctype html>
 <html lang="ja">
@@ -158,7 +160,8 @@ def card(f, s, up):
     others = [f'{o["short"]} {f["cnt"][o["k"]]}名' for o in SPECS if o['k'] != k and f['cnt'][o['k']]]
     tags = ''.join(f'<span class="tag g">{E(t)}</span>' for t in certs_of(f, k)) + ''.join(f'<span class="tag">{E(FUNCS[x]["label"])}</span>' for x in f['fn'] if x < len(FUNCS)) + (f'<span class="tag">病床 {num(f["bd"])}床</span>' if f['bd'] else '')
     from urllib.parse import quote
-    return f"""<li class="card"><h3>{E(f['n'])}</h3><p class="ad">{E(f['a'])}</p><p class="ct">{E(s['label'])} {line}{'　ほか ' + E('・'.join(others)) if others else ''}</p>{f'<div class="tags">{tags}</div>' if tags else ''}<div class="ln"><a href="{up}?at={f['lat']},{f['lng']}#{k}">地図で見る・医師名</a><a href="https://www.google.com/maps/search/?api=1&amp;query={E(quote(f['n'] + ' ' + re.sub(r'\s', '', f['a'])))}" rel="nofollow noopener" target="_blank">Google マップ</a>{f'<a href="{E(f["u"])}" rel="nofollow noopener" target="_blank">施設のサイト</a>' if f['u'] else ''}</div></li>"""
+    gq = E(quote(f['n'] + ' ' + re.sub(r'\s', '', f['a'])))
+    return f"""<li class="card"><h3>{E(f['n'])}</h3><p class="ad">{E(f['a'])}</p><p class="ct">{E(s['label'])} {line}{'　ほか ' + E('・'.join(others)) if others else ''}</p>{f'<div class="tags">{tags}</div>' if tags else ''}<div class="ln"><a href="{up}?at={f['lat']},{f['lng']}#{k}">地図で見る・医師名</a><a href="https://www.google.com/maps/search/?api=1&amp;query={gq}" rel="nofollow noopener" target="_blank">Google マップ</a>{f'<a href="{E(f["u"])}" rel="nofollow noopener" target="_blank">施設のサイト</a>' if f['u'] else ''}</div></li>"""
 
 def org_ld(fs, s, name):
     els = []
@@ -174,7 +177,7 @@ def sortf(fs, k): return sorted(fs, key=lambda f: (-f['cnt'][k], -f['sd'][k], f[
 def spec_chips(cur, links):
     """links: [(spec, href, count)]"""
     return '<nav class="chips" aria-label="専門医の種類">' + ''.join(
-        f'<a class="chip" href="{E(h)}" style="--c:{COLOR.get(s["k"], "#0B6A73")}"{" aria-current=\"page\"" if s is cur else ""}>{E(s["label"])} <b>{n}名</b></a>' for s, h, n in links) + '</nav>'
+        f'<a class="chip" href="{E(h)}" style="--c:{COLOR.get(s["k"], "#0B6A73")}"{CUR if s is cur else ""}>{E(s["label"])} <b>{n}名</b></a>' for s, h, n in links) + '</nav>'
 
 # ---- 書き出し ----
 # 前回の内容と同じページは sitemap の更新日を変えない

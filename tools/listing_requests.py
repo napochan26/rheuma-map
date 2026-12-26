@@ -140,7 +140,7 @@ def bump_cache(root):
         return
     s = open(p, encoding='utf-8').read()
     v = datetime.datetime.now(JST).strftime('%Y%m%d%H%M%S')
-    s2 = re.sub(r"(fetch\('(?:map|doctors)\.json\?v=)\d+", lambda mm: mm.group(1) + v, s)
+    s2 = re.sub(r"(fetch\('(?:mapc?|addr|doctors)\.json\?v=)\d+", lambda mm: mm.group(1) + v, s)
     if s2 != s:
         open(p, 'w', encoding='utf-8').write(s2)
 
