@@ -1747,7 +1747,7 @@ function setSpec(k){
   $('#sDocL').textContent=isFac(k)?T3('無痛分娩に対応','Epidural available','可无痛分娩'):tr('専門医');$('#sSidoL').textContent=isFac(k)?T3('ハイリスク分娩加算','High-risk delivery','高危分娩加算'):tr('うち指導医');
   $('#brandSub').textContent=isFac(k)?T3('厚生労働省「出産なび」掲載の分娩施設','Maternity facilities listed on MHLW Shussan Navi','厚生劳动省“出产导航”收录的分娩机构'):a.length>1?tr('学会認定専門医の所属施設'):T3(a[0].society+' 認定専門医の所属施設',a[0].society+' board-certified specialists',a[0].society+'认定专科医生的所属机构');
   const ds=a.map(s=>s.asof).sort((x,y)=>dnum(x)-dnum(y));
-  $('#updData').textContent=a.length>1&&stabMQ.matches?fd(ds[0])+T3('〜',' – ','～')+md(ds[ds.length-1]):a.map(s=>(a.length>1?s.short+' ':'')+(a.length>1?md(s.asof):fd(s.asof))).join(EN?' / ':'／');
+  $('#updData').textContent=fd(ds[0])+(ds[0]===ds[ds.length-1]?'':T3('〜',' – ','～')+md(ds[ds.length-1]));// 専門ごとの日付は title と「このサイトについて」に載せる
   $('#updBox').title=T3('サイト更新日：このサイトを最後に更新した日／名簿取得日：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'の名簿を取得した日 '+s.asof+(s.listDate?`（学会側の名簿は${s.listDate}現在）`:'')).join('、'),
     'Site updated: the date this site was last updated / Lists fetched: '+QUALS.filter(q=>!q.dup).map(s=>s.society+' list fetched on '+fd(s.asof)+(s.listDate?` (the society’s list is as of ${fd(s.listDate)})`:'')).join('; '),
     '网站更新：本站最后更新的日期／名单获取：'+QUALS.filter(q=>!q.dup).map(s=>s.society+'名单获取日 '+s.asof+(s.listDate?`（学会名单为${s.listDate}的版本）`:'')).join('，'));
