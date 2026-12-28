@@ -92,7 +92,7 @@ CSS = """:root{--paper:#F3F5F4;--surface:#fff;--ink:#16252D;--muted:#5B6B72;--li
 @media (prefers-color-scheme:dark){:root{--paper:#0F171B;--surface:#152128;--ink:#E4ECEC;--muted:#93A4A9;--line:#24343B;--accent:#4FB8BF;--soft:#163A3E}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif}
 a{color:var(--accent)}.top{background:var(--surface);border-bottom:1px solid var(--line)}.top div{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
-.brand{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 @media (prefers-color-scheme:dark){.btn{color:#06262A}}.btn.o{background:transparent;color:var(--accent);border:1px solid var(--line)}
 main{max-width:960px;margin:0 auto;padding:14px 18px 40px}.bc{font-size:13px;color:var(--muted);margin:2px 0 10px}.bc a{color:var(--muted)}.bc ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}.bc li:not(:last-child)::after{content:"›";margin-left:4px}
 h1{font-size:clamp(21px,4.4vw,28px);line-height:1.4;margin:6px 0 8px;border-left:6px solid var(--c);padding-left:12px}h2{font-size:19px;margin:28px 0 10px}h3{font-size:16.5px;margin:0 0 2px;line-height:1.5}
@@ -127,6 +127,7 @@ def page(path, title, desc, h1, body, crumbs, color=None, ld=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{E(canon)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canon)}"><meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,7 +136,7 @@ def page(path, title, desc, h1, body, crumbs, color=None, ld=None):
 {''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in lds)}
 </head>
 <body{f' style="--c:{color}"' if color else ''}>
-<header class="top"><div><a class="brand" href="{up}">{SITE}</a><a class="btn" href="{up}">地図で探す</a></div></header>
+<header class="top"><div><a class="brand" href="{up}"><img src="{up}atlas.svg" alt="" width="87" height="26">{SITE}</a><a class="btn" href="{up}">地図で探す</a></div></header>
 <main>
 {bc}
 <h1>{E(h1)}</h1>

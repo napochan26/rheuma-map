@@ -10,6 +10,8 @@
 <meta property="og:title" content="全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・肝臓・心臓血管外科・脳神経外科・整形外科・形成外科・甲状腺外科専門医の医療機関マップ">
 <meta property="og:url" content="https://napochan26.github.io/rheuma-map/">
 <meta name="description" content="全国専門医アトラスは、日本リウマチ学会・日本呼吸器学会・日本糖尿病学会・日本神経学会・日本循環器学会・日本血液学会・日本肝臓学会・心臓血管外科専門医認定機構・日本脳神経外科学会・日本整形外科学会・日本形成外科学会・日本内分泌外科学会などの公開名簿をもとに、全国のリウマチ専門医・呼吸器専門医・糖尿病専門医・神経内科専門医・循環器専門医・血液専門医・肝臓専門医・心臓血管外科専門医・脳神経外科専門医・整形外科専門医・形成外科専門医・内分泌外科専門医が在籍する医療機関と、人工関節・脊椎の手術、カテーテル治療、肝がん治療などの年間件数（厚生労働省DPC公開データ）、お産ができる施設の分娩件数・無痛分娩・ハイリスク分娩の体制（厚生労働省「出産なび」ほか）を地図で探せる非営利の情報サイトです。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>全国専門医アトラス｜リウマチ・呼吸器・糖尿病・神経内科・循環器・血液・肝臓・心臓血管外科・脳神経外科・整形外科・形成外科・甲状腺外科の専門医がいる病院・お産ができる施設を地図で探す</title>
 <style>
 /* required styles */
@@ -699,7 +701,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    ========================================================================== */
 :root{
   --paper:#F3F5F7; --surface:#FFFFFF; --ink:#18232E; --ink2:#34414D; --muted:#5F6B77; --line:#DFE4E9; --line2:#C9D1D9;
-  --brand:#0F2C4C; --brand-ink:#FFFFFF; --brand2:#163A60;
+  --logo:#1557C9; --logo2:#FF6B4A; --brand:#0F2C4C; --brand-ink:#FFFFFF; --brand2:#163A60;
   --accent:#1D5394; --accent-ink:#FFFFFF; --accent-soft:#EBF1F8;
   --sea:#DCE5EC; --land:#FFFFFF; --border:#A9B6C1; --muni:#D3DBE2; --rail:#4A5A62; --rail2:#8A979C; --tile-filter:none;
   --s-rheum:#0B6E78; --s-resp:#C4532C; --s-diab:#A3336C; --s-neuro:#2D7D46; --s-cardio:#B3122E; --s-sogo:#5E4BA8; --s-naika:#557230; --s-seikei:#86592D; --s-hem:#8A3FA0; --s-liver:#A8660C; --s-obst:#C24275; --s-bronch:#2D6A98; --s-cvs:#8E2F45; --s-dept:#3F6B7A; --s-nsurg:#4B4FA6; --s-prs:#3B6FB6; --s-endo:#1E7F72; --s-x1:#6B5BA8; --s-x2:#7A8A3A; --cl:#1F3550; --cl-ink:#FFFFFF;
@@ -714,7 +716,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0E151C; --surface:#141E27; --ink:#E3E9EF; --ink2:#C3CCD5; --muted:#8E9BA8; --line:#243240; --line2:#33465A;
-  --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
+  --logo:#8DB6FF; --logo2:#FF9A7D; --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
   --accent:#7FB0E8; --accent-ink:#0B1A2B; --accent-soft:#16283B;
   --sea:#0A1117; --land:#18232D; --border:#3C4D5E; --muni:#2A3846; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
   --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-liver:#E9AE57; --s-obst:#F28DB5; --s-bronch:#7FB6E0; --s-cvs:#E58FA2; --s-dept:#8FBCCB; --s-nsurg:#A9ACF0; --s-prs:#86B0EE; --s-endo:#63CDBD; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
@@ -722,7 +724,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35); --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0E151C; --surface:#141E27; --ink:#E3E9EF; --ink2:#C3CCD5; --muted:#8E9BA8; --line:#243240; --line2:#33465A;
-  --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
+  --logo:#8DB6FF; --logo2:#FF9A7D; --brand:#1E4570; --brand-ink:#F1F5F9; --brand2:#26548A;
   --accent:#7FB0E8; --accent-ink:#0B1A2B; --accent-soft:#16283B;
   --sea:#0A1117; --land:#18232D; --border:#3C4D5E; --muni:#2A3846; --rail:#A9B8BE; --rail2:#6F8189; --tile-filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95);
   --s-rheum:#4FB8BF; --s-resp:#F08A5D; --s-diab:#EE86B6; --s-neuro:#6FCF8E; --s-cardio:#F2687E; --s-sogo:#B29CF0; --s-naika:#A9C46A; --s-seikei:#D9A570; --s-hem:#D39AE6; --s-liver:#E9AE57; --s-obst:#F28DB5; --s-bronch:#7FB6E0; --s-cvs:#E58FA2; --s-dept:#8FBCCB; --s-nsurg:#A9ACF0; --s-prs:#86B0EE; --s-endo:#63CDBD; --s-x1:#A596E0; --s-x2:#B5C46A; --cl:#C4D2DF; --cl-ink:#0E151C; --gold:#E0B44A; --fn:#8DB4E0;
@@ -755,8 +757,8 @@ header.bar{grid-column:1/-1;background:var(--surface);border-bottom:1px solid va
 .hnav a:hover,.hnav button:hover{background:rgba(255,255,255,.08)}
 .mast{display:flex;align-items:center;gap:24px;height:58px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
-.mark{width:32px;height:32px;flex:none}
-.brand h1{display:flex;align-items:center;gap:16px;margin:0;font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:.08em;line-height:1.2;white-space:nowrap;color:var(--ink)}
+.logo{height:36px;width:auto;aspect-ratio:394/118;flex:none;margin-top:-4px}.logo .lw{stroke:var(--logo)}.logo .lp{stroke:var(--logo2)}
+.brand h1{display:flex;align-items:center;gap:16px;margin:0;font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.06em;line-height:1.2;white-space:nowrap;color:var(--ink)}
 .brand small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:400;padding-left:16px;border-left:1px solid var(--line2);line-height:1.5}
 :root[lang="en"] .brand h1{letter-spacing:.005em}
 .stats{margin-left:auto;display:flex;align-items:stretch}
@@ -1103,8 +1105,9 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
   .upd span{opacity:1}
   .upd b{color:var(--ink2);margin-right:8px}
   .brand{gap:10px}
-  .mark{width:30px;height:30px}
-  .brand h1{font-size:17px;letter-spacing:.06em}
+  .logo{height:29px;margin-top:-3px}
+  .brand h1{font-size:13.5px;letter-spacing:.03em}
+  :root[lang="en"] .brand h1{font-size:12.5px;white-space:normal;line-height:1.2;max-width:8.5em}
   .stats{display:flex}
   .stat{padding:0 0 0 12px;border-left:0}
   .stat:nth-child(n+2){display:none}
@@ -1231,6 +1234,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
   .stabtop .sp{flex:none;min-height:40px;border-radius:20px;padding:0 13px}
   .stabtop .spx{width:auto;margin:0 2px 0 6px}
 }
+@media (max-width: 350px){.logo{height:25px}.brand{gap:8px}.brand h1{font-size:12px;white-space:normal;max-width:6em;line-height:1.25}}
 </style>
 
 </head>
@@ -1252,7 +1256,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
     </div></div>
     <div class="mast">
       <div class="brand">
-        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="5" fill="var(--brand)"/><path d="M18 6.8c-4.6 0-8 3.4-8 7.8 0 5.7 8 14.6 8 14.6s8-8.9 8-14.6c0-4.4-3.4-7.8-8-7.8Z" fill="#fff"/><path d="M16.6 11h2.8v2.6H22v2.8h-2.6V19h-2.8v-2.6H14v-2.8h2.6Z" fill="var(--brand)"/></svg>
+        <svg class="logo" viewBox="0 0 394 118" aria-hidden="true"><g fill="none" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><g class="lw"><circle cx="44" cy="72" r="36"/><path d="M80 36v56q0 16 14 16"/><path d="M138 10v80q0 18 18 18M122 38h34M184 10v80q0 18 16 18"/><circle cx="264" cy="72" r="36"/><path d="M300 36v56q0 16 14 16"/><path d="M383 50C379 41 370 36 358 36c-14 0-23 7-23 17.500 0 11 10 15 24 18s25 8 25 18.500S373 108 358 108c-13 0-22-5-26-14"/></g><path class="lp" stroke-width="9.500" d="M44 58.500v27M30.500 72h27"/></g></svg>
         <h1>全国専門医アトラス<small id="brandSub">学会認定専門医の所属施設</small></h1>
       </div>
       <div class="stats">
