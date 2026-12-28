@@ -1647,7 +1647,7 @@ for(const g in GRP){const d=document.createElement('div');d.className='sps';d.da
     b.innerHTML=`<i></i>${s.k==='obst'?T3('お産の施設','Childbirth','分娩机构'):esc(s.short)}<span class="n">${NUM(s.fac?F.filter(f=>f.cb.some(([m])=>m&s.bit)).length:PPL[SPECS.indexOf(s)])}</span>`;
     b.title=esc(s.label);b.onclick=()=>setSpec(state.spec===s.k?g:s.k);d.append(b)});
   if(g==='sur'){const x=document.createElement('div');x.className='exts';d.append(x);const p=document.createElement('span');p.className='spx';p.textContent=T3('学会サイトで探す','Search on society sites','在学会网站查找');x.append(p);
-    EXT.filter(e=>!SPECS.some(s=>s.short===e[0])).forEach(([ja,en,zh,u])=>{const a=document.createElement('a');a.className='sp ext';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=T3(ja,en,zh);x.append(a)})}
+    EXT.filter(e=>!(e[0]==='脳神経外科'&&SPECS.some(s=>s.k==='nsurg'))).forEach(([ja,en,zh,u])=>{const a=document.createElement('a');a.className='sp ext';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=T3(ja,en,zh);x.append(a)})}
   st.append(d)}}
 const stabHome=$('#stabs').parentElement,searchEl=stabHome.querySelector('.search'),stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');// スマホでは検索欄も地図の上に置き、最初の画面で見つけられるようにする
