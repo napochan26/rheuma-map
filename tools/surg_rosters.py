@@ -6,6 +6,8 @@
   jsprs.json   日本形成外科学会 専門医一覧（https://jsprs.or.jp/general/specialist/ が読む JSON）
   jcvs_l.html  心臓血管外科専門医認定機構 専門医一覧（https://jcvs.jp/list/list-1/）
   jaes_l.html  日本内分泌外科学会 専門医一覧（https://jaes.umin.jp/nintei/specialist_senmoni_ichiran.html）
+  geo.json     座標が空欄の施設の位置（国土地理院 住所検索の結果 {所在地: [緯度, 経度, 見出し]}）
+  nou/         日本脳神経外科学会 専門医地図の施設別ページ（あるときだけ取り込む。公開には学会の許可が必要）
 医療情報ネットCSV: 病院・診療所の施設票（厚生労働省オープンデータ、PDL1.0）。所在地と座標に使う。
 
 何度実行しても同じ結果になる（自分のビットを消してから入れ直す）。施設は末尾に足すだけで、
@@ -26,12 +28,15 @@ NEW = [
          srcUrl='https://jsprs.or.jp/general/specialist/', noSido=True, surgical=True),
     dict(k='endo', label='内分泌外科専門医', short='甲状腺外科', society='日本内分泌外科学会', src='専門医・指導医一覧',
          srcUrl='https://jaes.umin.jp/nintei/specialist_senmoni_ichiran.html', surgical=True),
+    dict(k='nsurg', label='脳神経外科専門医', short='脳神経外科', society='日本脳神経外科学会', src='脳神経外科学会専門医地図',
+         srcUrl='https://www.jnss.or.jp/jns_web/jsp_pub/map.jsp', noSido=True, surgical=True),
 ]
 CORP = re.compile(r'(地方独立行政法人|独立行政法人|国立病院機構|地域医療機能推進機構|労働者健康安全機構|JCHO|国立大学法人|公立大学法人|学校法人|国家公務員共済組合連合会|社会福祉法人|恩賜財団|公益財団法人|公益社団法人|一般財団法人|一般社団法人|財団法人|社団法人|特定医療法人|社会医療法人|医療法人|医療生活協同組合|日本赤十字社|\(医\)|\(社\)|\(財\)|\(医社\)|\(株\))')
 
 
 # 本院の名前が大学名から決まらないもの・旧名称
-ALIAS_RAW = {'日本大学医学部': '日本大学医学部附属板橋病院', '東邦大学医学部': '東邦大学医療センター大森病院', '東京大学': '東京大学医学部附属病院', '東京大学医学部': '東京大学医学部附属病院',
+ALIAS_RAW = {'東邦大学医学部脳神経外科学講座 (大森)': '東邦大学医療センター大森病院', '東邦大学医学部医学科脳神経外科学講座 (佐倉)': '東邦大学医療センター佐倉病院', '東京大学医科学研究所脳腫瘍外科': '東京大学医科学研究所附属病院',
+             '日本大学医学部': '日本大学医学部附属板橋病院', '東邦大学医学部': '東邦大学医療センター大森病院', '東京大学': '東京大学医学部附属病院', '東京大学医学部': '東京大学医学部附属病院',
              '獨協医科大学越谷病院': '獨協医科大学埼玉医療センター', '防衛医科大学校': '防衛医科大学校病院', '東京女子医科大学東医療センター': '東京女子医科大学附属足立医療センター',
              '草津総合病院': '淡海医療センター', '昭和大学病院': '昭和医科大学病院', '昭和大学横浜市北部病院': '昭和医科大学横浜市北部病院', '昭和大学藤が丘病院': '昭和医科大学藤が丘病院',
              '昭和大学': '昭和医科大学病院', '昭和大学医学部': '昭和医科大学病院', '昭和大学江東豊洲病院': '昭和医科大学江東豊洲病院', '東京医科歯科大学': '東京科学大学病院', '東京医科歯科大学病院': '東京科学大学病院',
@@ -66,12 +71,12 @@ def keys(raw):
     if m:
         out.append(nz(c[m.end():]))
     # 大学の講座・診療科名は、その大学の本院とみなす
-    m = re.match(r'^(.+?大学)(?:$|大学院|医学部|医学系|病院|附属病院|付属病院|医学研究|心臓|血管|形成|外科|乳腺|第)', nz(s))
+    m = re.match(r'^(.+?大学)(?:$|大学院|医学部|医学系|病院|附属病院|付属病院|医学研究|心臓|血管|形成|外科|乳腺|第|脳|神経|救急|リハ)', nz(s))
     if m and not re.search(r'(センター|分院|(?<!附属)(?<!付属)(?<!大学)(?<!医学部)病院)', nz(s)[m.end(1):]):
         u = m.group(1)
-        out += [u + x for x in ('病院', '医学部附属病院', '医学部付属病院', '附属病院', '付属病院')]
+        out += [u + x for x in ('病院', '医学部附属病院', '医学部付属病院', '附属病院', '付属病院', '')]
     # 末尾の診療科・部署名を外す
-    d = re.sub(r'(病院|医療センター|クリニック)(心臓血管|血管|形成|胸部|外科|乳腺|内分泌|耳鼻|頭頸部|頭頚部|泌尿器|美容).*$', r'\1', nz(c))
+    d = re.sub(r'(病院|医療センター|クリニック)(心臓血管|血管|形成|胸部|外科|乳腺|内分泌|耳鼻|頭頸部|頭頚部|泌尿器|美容|脳|脊髄|脊椎|神経|救急|総合診療|リハ|内科|放射線|健診).*$', r'\1', nz(c))
     out.append(d)
     out.append(nz(re.sub(r'(センター)病院$', r'\1', d) if d.endswith('センター病院') else re.sub(r'センター$', 'センター病院', d)))
     if nz(s) in ALIAS:
@@ -99,6 +104,25 @@ def km(a, b):
     return math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
 
 
+def nou(d):
+    """脳神経外科：施設番号ごとのページ → (都道府県, 住所, 施設名, 氏名, False)"""
+    ken = {int(k): PREFS.index(v) + 1 for k, v in json.load(open(os.path.join(d, 'ken.json'), encoding='utf-8')).items()}  # 学会サイト独自の県番号
+    out = []
+    for p, i, n in json.load(open(os.path.join(d, 'list.json'), encoding='utf-8')):
+        f = os.path.join(d, i + '.html')
+        if not os.path.exists(f):
+            continue
+        p = ken[p]
+        t = re.sub(r'(?s)<(script|style).*?</\1>', '', open(f, encoding='utf-8').read())
+        c = [[re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', '', x))).strip() for x in re.findall(r'(?s)<t[dh][^>]*>(.*?)</t[dh]>', r)] for r in re.findall(r'(?s)<tr[^>]*>(.*?)</tr>', t)]
+        adr = next((x[1] for x in c if len(x) > 1 and x[0] == '住所'), '')
+        h = next((q for q, x in enumerate(c) if x and x[0] == '氏名'), None)
+        for x in c[h + 1:] if h is not None else []:
+            if x and x[0] and len(x) <= 3:
+                out.append((p, adr, n, x[0], False))
+    return out
+
+
 def rosters(d):
     """→ {spec: [(都道府県番号, 市区町村 or '', 施設名, 氏名, 指導医か)]}"""
     rd = lambda n: open(os.path.join(d, n), encoding='utf-8').read()
@@ -107,6 +131,8 @@ def rosters(d):
     txt = lambda c: html.unescape(re.sub(r'<[^>]+>', '', c)).strip()
     trs = lambda t: [re.findall(r'<td[^>]*>(.*?)</td>', r, re.S) for r in re.findall(r'<tr[^>]*>(.*?)</tr>', t, re.S)]
     out = {'prs': [], 'cvs': [], 'endo': []}
+    if os.path.exists(os.path.join(d, 'nou', 'list.json')):
+        out['nsurg'] = nou(os.path.join(d, 'nou'))
     for x in json.loads(rd('jsprs.json')):
         o, c = (x['nameOffice'] or '').strip(), x['shikuchosonOffice'] or ''
         out['prs'].append((P.get(x['todofukenOffice'], 0), '' if c == 'なし' else c, '' if re.search('退職|^なし$', o) else o, x['name'], False))
@@ -139,6 +165,7 @@ def main(src, od, asof):
         if i is None:
             m['specs'].append({}); i = len(m['specs']) - 1
         m['specs'][i] = dict(s, asof=asof); s['bit'] = 1 << i
+    cities, memo = sorted({nz(n) for n in sr['placesJa'] if n}, key=len, reverse=True), {}
     clear = ~sum(s['bit'] for s in NEW)
     for r in det:
         r[1] = [d for d in ([x[0], x[1], x[2] & clear, x[3] & clear] for x in r[1]) if d[2]]
@@ -148,6 +175,8 @@ def main(src, od, asof):
         for k in keys(r[0])[:3]:
             if i not in idx[r[2], k]:
                 idx[r[2], k].append(i)
+    gp = os.path.join(src, 'geo.json')
+    geo = json.load(open(gp, encoding='utf-8')) if os.path.exists(gp) else {}
     oidx, OD, by_pref = collections.defaultdict(list), [], collections.defaultdict(list)
     for f in sorted(glob.glob(os.path.join(od, '**', '*facility_info*.csv'), recursive=True)):
         beds = None
@@ -155,7 +184,9 @@ def main(src, od, asof):
             try:
                 la, ln = float(x['所在地座標（緯度）']), float(x['所在地座標（経度）'])
             except ValueError:
-                continue
+                la = ln = 0
+            if la < 1 and x['所在地'] in geo:  # 座標が空欄の施設は、国土地理院の住所検索で補ったものを使う
+                la, ln = geo[x['所在地']][:2]
             if not (24 < la < 46 and 122 < ln < 146):
                 continue
             beds = beds or [c for c in x if '床' in c and '合計' in c]
@@ -224,18 +255,46 @@ def main(src, od, asof):
                 in_city[p, city] = [j for j in by_pref[p] if nz(city) in nz(OD[j][1])]
             full = nz(name)
             o = [j for j in in_city[p, city] if (core in OD[j][7] or (len(OD[j][7]) >= 6 and not OD[j][7].isascii() and not re.match('[a-z]', OD[j][7]) and OD[j][7] in full))]
-            if len(o) == 1:
+            if len(o) == 1 and not ('病院' in name and '病院' not in re.sub('病院サテライト', '', OD[o[0]][0])):
                 return add_od(o[0])
         return None
 
+    def by_addr(p, adr, name):
+        """番地まで一致し、名前も似ている施設"""
+        from merge_facs import alike, num_sig
+        if not sig:
+            for i, r in enumerate(F[:n0]):
+                sig[r[2], num_sig(r[1])].append((0, i))
+            for j, o in enumerate(OD):
+                sig[o[2], num_sig(o[1])].append((1, j))
+        q = num_sig(adr)
+        nm = re.sub('(.{4,})(脳神経外科|脳外科|神経内科)$', r'\1', nfkc(name))
+        head = nz(adr)[:3]
+        for want in (0, 1):
+            L = [x for t, x in sig.get((p, q), []) if t == want and len(q) >= 2 and head in nz((F if want == 0 else OD)[x][1]) and alike((F if want == 0 else OD)[x][0], nm)]
+            if L:
+                return max(L, key=lambda i: len(det[i][1])) if want == 0 else add_od(L[0])
+
+    sig, n0 = collections.defaultdict(list), len(F)
     R, miss, audit = rosters(src), {}, collections.Counter()
-    for s in NEW:
+    for s in [s for s in NEW if s['k'] in R]:
         k, b, st, ms, seen = s['k'], s['bit'], collections.Counter(), collections.Counter(), set()
         for p, city, off, name, sido in R[k]:
             st['total'] += 1
             if not off or not p:
                 st['nofac'] += 1; continue
-            i = find(p, city, off)
+            if k == 'nsurg':  # 住所が分かる：市区町村で絞り、だめなら番地で探す
+                adr, city = city, next((q for q in cities if nz(city).startswith(q)), '')
+                q = (p, adr, off)
+                if q not in memo:
+                    memo[q] = find(p, city, off)
+                    if memo[q] is None:
+                        memo[q] = by_addr(p, adr, off)
+                    if memo[q] is None and off.endswith('脳神経外科'):
+                        memo[q] = find(p, city, off[:-5])
+                i = memo[q]
+            else:
+                i = find(p, city, off)
             if i is None:
                 st['nogeo'] += 1; ms[PREFS[p - 1] + ' ' + city + ' ' + off] += 1; continue
             st['mapped'] += 1
