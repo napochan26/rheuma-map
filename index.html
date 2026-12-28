@@ -1212,7 +1212,7 @@ dialog#fix{width:min(580px,calc(100vw - 32px));max-height:min(90vh,920px);paddin
 .sp[aria-selected="true"] i{background:#fff}.sp[aria-selected="true"] .n{color:inherit}
 .spx{flex:none;align-self:center;font-size:12px;color:var(--muted);margin:2px 0 0;width:100%}
 .sp.dep{font-weight:500}.sp.dep:not([aria-selected="true"]){color:var(--ink2)}
-.dnote{padding:10px 16px 12px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink2);background:color-mix(in srgb,var(--s-dept) 6%,var(--surface))}.dnote p{margin:0 0 6px}.dnote a{color:var(--accent)}.dacts{padding:12px 16px 0}
+.obsw .seg{grid-template-columns:1fr 1fr}.obsw{padding:10px 16px;border-bottom:1px solid var(--line)}.dnote{padding:10px 16px 12px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink2);background:color-mix(in srgb,var(--s-dept) 6%,var(--surface))}.dnote p{margin:0 0 6px}.dnote a{color:var(--accent)}.dacts{padding:12px 16px 0}
 .seg button:focus-visible,.sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sp[aria-selected="true"]{color:#0A1117}:root:not([data-theme="light"]) .sp[aria-selected="true"] i{background:#0A1117}}
 :root[data-theme="dark"] .sp[aria-selected="true"]{color:#0A1117}:root[data-theme="dark"] .sp[aria-selected="true"] i{background:#0A1117}
@@ -1663,10 +1663,10 @@ const MS=SPECS.filter(s=>!s.fac),mixBg=()=>MS.length>1?`conic-gradient(${MS.map(
 [['all',tr('すべて')],['int',T3('内科系','Medical','内科系')],['sur',T3('外科系','Surgical','外科系')]].forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.dataset.g=k;b.textContent=t;b.setAttribute('role','tab');b.onclick=()=>setSpec(k);seg.append(b)});st.append(seg);
 for(const g in GRP){const d=document.createElement('div');d.className='sps';d.dataset.g=g;d.hidden=true;
   GRP[g].forEach(s=>{const b=document.createElement('button');b.type='button';b.className='sp';b.dataset.k=s.k;b.setAttribute('role','tab');b.style.setProperty('--c',`var(${s.v})`);
-    b.innerHTML=`<i></i>${s.k==='obst'?T3('お産の施設','Childbirth','分娩机构'):esc(s.short)}<span class="n">${NUM(s.fac?F.filter(f=>f.cb.some(([m])=>m&s.bit)).length:PPL[SPECS.indexOf(s)])}</span>`;
-    b.title=esc(s.label);b.onclick=()=>setSpec(state.spec===s.k?g:s.k);d.append(b)});
+    b.innerHTML=`<i></i>${s.fac?esc(deptOf('obg').short):`${esc(s.short)}<span class="n">${NUM(PPL[SPECS.indexOf(s)])}</span>`}`;// 産婦人科は「お産ができる施設」と「産婦人科のある施設」を一覧の上で切り替える（obSwitch）
+    b.title=s.fac?deptOf('obg').short:esc(s.label);b.onclick=()=>setSpec(state.spec===s.k||(s.fac&&state.spec==='obg')?g:s.k);d.append(b)});
   if(g==='sur'){const x=document.createElement('div');x.className='exts';d.append(x);const p=document.createElement('span');p.className='spx';p.textContent=T3('施設だけ探す（専門医の名簿なし）','Facilities only (no specialist list)','仅查机构（无专科医生名单）');x.append(p);
-    DEPTS.forEach(e=>{const a=document.createElement('button');a.type='button';a.className='sp dep';a.dataset.k=e.k;a.setAttribute('role','tab');a.style.setProperty('--c','var(--s-dept)');a.textContent=e.short;a.title=e.label;a.onclick=()=>setSpec(state.spec===e.k?'sur':e.k);x.append(a)})}
+    DEPTS.filter(e=>e.k!=='obg').forEach(e=>{const a=document.createElement('button');a.type='button';a.className='sp dep';a.dataset.k=e.k;a.setAttribute('role','tab');a.style.setProperty('--c','var(--s-dept)');a.textContent=e.short;a.title=e.label;a.onclick=()=>setSpec(state.spec===e.k?'sur':e.k);x.append(a)})}
   st.append(d)}}
 const stabHome=$('#stabs').parentElement,searchEl=stabHome.querySelector('.search'),stabMQ=matchMedia('(max-width: 860px)');
 function placeTabs(){const el=$('#stabs');// スマホでは検索欄も地図の上に置き、最初の画面で見つけられるようにする
@@ -1705,7 +1705,7 @@ function setSpec(k){
   try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k)}catch(e){}
   const g=grpOf(k);document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x.dataset.g===g));
   document.querySelectorAll('.sps').forEach(d=>d.hidden=d.dataset.g!==g);
-  document.querySelectorAll('.sp[data-k]').forEach(x=>{const on=x.dataset.k===k;x.setAttribute('aria-selected',on);if(on&&stabMQ.matches){const p=x.closest('.sps');p.scrollLeft=x.offsetLeft-p.offsetLeft-(p.clientWidth-x.offsetWidth)/2}});
+  document.querySelectorAll('.sp[data-k]').forEach(x=>{const on=x.dataset.k===(k==='obg'?'obst':k);x.setAttribute('aria-selected',on);if(on&&stabMQ.matches){const p=x.closest('.sps');p.scrollLeft=x.offsetLeft-p.offsetLeft-(p.clientWidth-x.offsetWidth)/2}});
   {const o=$('#sort').querySelector('option[value=count]');o.hidden=o.disabled=D;if(D&&!/^(near|name)$/.test(state.sort))state.sort='beds',state.dsort=true;else if(!D&&state.dsort)state.sort='count',state.dsort=false}
   if(D){loadDept(k);state.cert=false;$('#certOnly').checked=false}
   syncChips();syncProc();syncSize();
@@ -1946,7 +1946,7 @@ function visibleList(){
 }
 function renderList(){
   const arr=visibleList();$('#nRes').textContent=NUM(arr.length);$('#nScope').textContent=state.inView?T3('地図内','On map:','地图内'):'';
-  const ul=$('#list');ul.innerHTML='';const D=deptOf(state.spec);if(D){ul.append(deptNote(D));if(!D.h||(state.clin&&!D.c)){const li=document.createElement('li');li.className='empty';li.textContent=D.err?T3('データを読み込めませんでした。科をもう一度選んでください。','Could not load. Please select the specialty again.','无法加载，请重新选择科室。'):T3('施設を読み込んでいます…','Loading facilities…','正在加载机构…');ul.append(li);if(!D.h)return}}
+  const ul=$('#list');ul.innerHTML='';const D=deptOf(state.spec);if(isFac(state.spec)||state.spec==='obg')ul.append(obSwitch());if(D){ul.append(deptNote(D));if(!D.h||(state.clin&&!D.c)){const li=document.createElement('li');li.className='empty';li.textContent=D.err?T3('データを読み込めませんでした。科をもう一度選んでください。','Could not load. Please select the specialty again.','无法加载，请重新选择科室。'):T3('施設を読み込んでいます…','Loading facilities…','正在加载机构…');ul.append(li);if(!D.h)return}}
   if(!arr.length&&state.q&&!docsReady&&_docsP){ul.insertAdjacentHTML('beforeend',`<li class="empty">${T3('医師名を読み込んでいます…','Loading doctors…','正在加载医生信息…')}</li>`);return}
   if(!arr.length){ul.insertAdjacentHTML('beforeend',`<li class="empty">${T3('条件に合う施設がありません。<br>地図を広げるか、検索条件を変えてください。','No facilities match.<br>Zoom out the map or change the filters.','没有符合条件的机构。<br>请缩小地图或更改筛选条件。')}</li>`);return}
   const frag=document.createDocumentFragment();
@@ -2034,6 +2034,8 @@ const codeHtml=f=>{if(!CODE)return '<div class="mcode"></div>';const c=CODE[f.ba
   return `<div class="mcode">${T3('医療機関コード','Medical institution code','医疗机构代码')} <b>${c7}</b>　<span class="q" title="${esc(tip)}">${T3('10桁','10-digit','10位')} ${c10}</span>${c.endsWith('!')?T3('（休止中）',' (suspended)','（停诊中）'):''}</div>`};
 // 専門医の名簿がない科：一覧の先頭の説明と、詳細の説明
 const deptLink=d=>`<a href="${d.u}" target="_blank" rel="noopener">${T3('学会のサイト','the society’s website','学会网站')}</a>`;
+function obSwitch(){const li=document.createElement('li');li.className='obsw';li.innerHTML=`<div class="seg" role="group">${[['obst',T3('お産ができる施設','Childbirth','可分娩')],['obg',T3('産婦人科のある施設','All OB/GYN','设有妇产科')]].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${state.spec===k}">${t}</button>`).join('')}</div>`;
+  li.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(state.spec!==b.dataset.v)setSpec(b.dataset.v)});return li}
 function deptNote(d){const li=document.createElement('li');li.className='dnote';
   li.innerHTML=`<p>${T3(`<b>${d.ja}を届け出ている施設</b>です。専門医がいるとは限りません。専門医は${deptLink(d)}で確認できます。`,`<b>Facilities registered for ${d.en}.</b> This does not mean a board-certified specialist works there. Check specialists on ${deptLink(d)}.`,`<b>已申报${d.zh}的机构</b>，不代表有专科医生在职。专科医生请在${deptLink(d)}确认。`)}</p><label class="toggle"><input type="checkbox"${state.clin?' checked':''}> ${T3('診療所も表示','Include clinics','同时显示诊所')}${d.nc?`（${NUM(d.nc)}）`:''}</label>`;
   li.querySelector('input').onchange=e=>{state.clin=e.target.checked;saveState();loadDept(d.k);refresh(true)};return li}
