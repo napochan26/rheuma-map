@@ -1773,36 +1773,40 @@ const GSI='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_bl
 const gsi=(k,ext)=>L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/'+k+'/{z}/{x}/{y}.'+ext,{maxNativeZoom:18,maxZoom:18,attribution:GSI});
 // Modern vector basemap (OpenFreeMap "liberty", free, no key) with railways and stations emphasised.
 const JA=['coalesce',['get','name:ja'],['get','name']];
-const RAIL='#4B5563';
+const RAIL='#4B5563',SUBWAY='#2F6FB5';// 地上の鉄道は濃い灰色、地下鉄・路面電車などは青
 function tuneStyle(m){
-  for(const ly of (m.getStyle().layers||[])){
+  const LY=m.getStyle().layers||[],top=(LY.find(l=>l.type==='symbol')||{}).id;
+  for(const ly of LY){
     const id=ly.id, sl=ly['source-layer']||'', f=JSON.stringify(ly.filter||'');
     try{
       if(ly.type==='symbol'&&ly.layout&&ly.layout['text-field']&&/name/.test(JSON.stringify(ly.layout['text-field']))&&sl!=='housenumber')m.setLayoutProperty(id,'text-field',JA);
       if(ly.type==='line'&&sl==='transportation'&&/"(rail|transit)"/.test(f)){
         m.setLayerZoomRange(id,6,24);
+        if(/^tunnel_transit/.test(id)&&top)m.moveLayer(id,top);// 地下鉄は道路の上に描く
         if(ly.paint&&ly.paint['line-dasharray'])m.setPaintProperty(id,'line-width',['interpolate',['linear'],['zoom'],9,0,10,.8,14,2.2,18,5]);
-        else{m.setPaintProperty(id,'line-color',RAIL);m.setPaintProperty(id,'line-width',['interpolate',['linear'],['zoom'],6,.6,10,1.8,14,3.6,18,7]);m.setPaintProperty(id,'line-opacity',/tunnel/.test(id)?.45:1)}
+        else{m.setPaintProperty(id,'line-color',/transit/.test(id)?SUBWAY:RAIL);m.setPaintProperty(id,'line-width',['interpolate',['linear'],['zoom'],6,.6,10,1.8,14,3.6,18,7]);m.setPaintProperty(id,'line-opacity',/transit/.test(id)?.8:/tunnel/.test(id)?.45:1)}
       }
-      if(ly.type==='symbol'&&sl==='poi'&&/railway|station|transit/.test(f+id)){
-        m.setLayerZoomRange(id,12,24);
-        m.setLayoutProperty(id,'text-size',['interpolate',['linear'],['zoom'],12,11.5,16,14.5]);
-        m.setPaintProperty(id,'text-color','#111827');m.setPaintProperty(id,'text-halo-color','#ffffff');m.setPaintProperty(id,'text-halo-width',1.6);
-      }
+      if(ly.type==='symbol'&&sl==='poi'&&ly.filter)m.setFilter(id,['all',ly.filter,['!=',['get','class'],'railway']]);
     }catch(e){}
   }
+  // 駅名（ほかの文字より優先して表示）
+  try{m.addLayer({id:'atlas-station',type:'symbol',source:'openmaptiles','source-layer':'poi',minzoom:11,filter:['==',['get','class'],'railway'],
+    layout:{'text-field':['case',['==',['slice',['to-string',JA],-1],'駅'],JA,['concat',JA,'駅']],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11,11,14,13,17,15],'icon-image':'railway','icon-size':.8,'text-anchor':'top','text-offset':[0,.6],'text-max-width':10,'text-optional':false,'symbol-sort-key':['get','rank']},
+    paint:{'text-color':'#111827','text-halo-color':'#ffffff','text-halo-width':1.8}})}catch(e){}
 }
-// 背景は軽い地理院タイル。文字のくっきりしたベクター地図（約1.3MB）は、選んだときだけ読み込む
-const PALE=gsi('pale','png').setOpacity(.6).addTo(map),PHOTO=gsi('seamlessphoto','jpg'),VEC=L.layerGroup();
+// 標準は路線・駅を強調したベクター地図。読み込み（約1.1MB）は最初の表示が終わってから行い、それまでは軽い地理院タイルを出しておく
+const PALE=gsi('pale','png'),PHOTO=gsi('seamlessphoto','jpg'),HOLD=gsi('pale','png'),VEC=L.layerGroup([HOLD]).addTo(map);
 const addJs=u=>new Promise((ok,ng)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ng;document.head.append(e)});
 let vecP=null;
-map.on('baselayerchange',e=>{if(e.layer!==VEC||vecP)return;
+function loadVec(){if(vecP||!map.hasLayer(VEC))return;
   const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre-gl.css';document.head.append(l);
   vecP=addJs('vendor/maplibre-gl.js').then(()=>addJs('vendor/leaflet-maplibre-gl.js')).then(()=>{
     const v=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',localIdeographFontFamily:'"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif',maxZoom:19});
-    v.on('add',()=>{const gm=v.getMaplibreMap();if(!gm)return;const go=()=>tuneStyle(gm);if(gm.isStyleLoaded())go();else gm.once('style.load',go)});VEC.addLayer(v)
-  }).catch(()=>{vecP=null;map.removeLayer(VEC);PALE.addTo(map)})});
-const BASES={[tr('標準')]:PALE,[tr('航空写真')]:PHOTO,[T3('ベクター地図（高精細）','Vector map (detailed)','矢量地图（高清）')]:VEC};
+    v.on('add',()=>{const gm=v.getMaplibreMap();if(!gm)return;const go=()=>tuneStyle(gm);if(gm.isStyleLoaded())go();else gm.once('style.load',go);gm.once('load',()=>VEC.removeLayer(HOLD))});VEC.addLayer(v)
+  }).catch(()=>{vecP=null})}
+map.on('baselayerchange',e=>{if(e.layer===VEC)loadVec()});
+{const go=()=>window.requestIdleCallback?requestIdleCallback(loadVec,{timeout:2500}):setTimeout(loadVec,800);if(document.readyState==='complete')go();else addEventListener('load',go)}
+const BASES={[tr('標準')]:VEC,[T3('淡色地図（軽量）','Pale map (light)','浅色地图（轻量）')]:PALE,[tr('航空写真')]:PHOTO};
 L.control.layers(BASES,null,{position:'topleft',collapsed:true}).addTo(map);
 let COL={};function readColors(){COL={border:css('--border'),land:css('--land'),muni:css('--muni'),rail:css('--rail'),rail2:css('--rail2')};SPECS.forEach(s=>COL[s.k]=css(s.v))}readColors();
 let prefLayer=null;const landR=L.canvas({padding:.3});
